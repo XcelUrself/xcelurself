@@ -105,7 +105,7 @@
       pc:null,
       pc19:"Excel 2019 : l'édition dédiée est fournie. Elle ne contient pas les questions qui demandent les fonctions FILTRE, UNIQUE et TRIER (138 questions au lieu de 145).",
       old:"Excel 2016 ou plus ancien n'est pas pris en charge : la simulation demande Excel 2021 ou Microsoft 365 (ou Excel 2019 avec l'édition dédiée).",
-      mac:"Sur Mac, le fonctionnement reste à confirmer : demandez-moi avant de commander. La simulation est conçue pour Excel sous Windows.",
+      mac:"Les fichiers sont prévus pour Windows uniquement.",
       web:"Excel en ligne n'est pas pris en charge : vos stagiaires doivent ouvrir les fichiers dans l'application Excel.",
       nsp:"Vérifiez la version d'Excel de vos stagiaires avant de commander : Excel 2021 ou Microsoft 365 sous Windows (Excel 2019 avec l'édition dédiée)."
     };
@@ -119,7 +119,7 @@
     if(r.devis){
       w.appendChild(el('p','k','Ma recommandation'));
       w.appendChild(el('h3','','Une offre sur devis'));
-      w.appendChild(el('p','','Votre situation sort de la grille standard : '+r.why.map(function(x){return x.charAt(0).toLowerCase()+x.slice(1);}).join(', ')+'. Nous construisons ensemble une offre adaptée (volume, sites, durée, nom de votre organisme).'));
+      w.appendChild(el('p','','Votre situation sort de la grille standard : '+r.why.map(function(x){return x.charAt(0).toLowerCase()+x.slice(1);}).join(', ')+'. Nous construisons ensemble une offre adaptée (volume, sites, durée, fichiers avec le nom de votre organisme).'));
       var act=el('div','actions'); act.appendChild(cta('Demander un devis','Orga : demande devis','Demande de devis : Simulation Excel','Offre sur devis')); w.appendChild(act);
     }else{
       var m=r.main;
