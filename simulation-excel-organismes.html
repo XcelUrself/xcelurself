@@ -137,7 +137,7 @@ tr:last-child td{border-bottom:0}
 td.n{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
 .note{font-size:.8rem;color:var(--muted);margin-top:.9rem;max-width:720px}
 
-.pilot{display:grid;grid-template-columns:1.3fr 1fr;gap:2rem 3rem;align-items:center;background:var(--ink);color:#fff;border-radius:18px;padding:2.4rem}
+.pilot{display:grid;grid-template-columns:1.3fr 1fr;gap:2rem 3rem;align-items:start;background:var(--ink);color:#fff;border-radius:18px;padding:2.4rem}
 .pilot h2{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3vw,2.5rem);font-weight:700;line-height:1.05;margin-bottom:.6rem}
 .pilot p{color:rgba(255,255,255,.86);font-size:.92rem}
 .pilot ul{list-style:none;display:grid;gap:.5rem;margin:0}
@@ -326,7 +326,7 @@ dialog.lb::backdrop{background:rgba(26,23,20,.82)}
 .rdv-line{margin-top:1.2rem;font-size:.9rem;color:var(--ink2)}
 .pilot .btn-ghost,.final .btn-ghost{color:#fff;border-color:#fff}
 @media (hover:hover) and (pointer:fine){.pilot .btn-ghost:hover,.final .btn-ghost:hover{background:#fff;color:var(--ink)}}
-.pilot .cta{gap:.8rem}
+.pilot .cta{gap:.8rem}.pilot .pgrp+.pgrp{margin-top:1rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,.2)}.pilot .pgrp h3{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--pink);margin:0 0 .5rem}
 @media(max-width:700px){.mbar .btn{padding:.85rem .6rem;font-size:.74rem;white-space:nowrap}.mbar .btn-ghost{flex:.9}}
 
 /* ===== Retours de testeurs ===== */
@@ -603,14 +603,28 @@ dialog.lb::backdrop{background:rgba(26,23,20,.82)}
         <p>Le test de positionnement Excel (25 questions), pour une session de 15 stagiaires au plus : vous jugez sur pièces, avec vos propres stagiaires, avant de choisir une licence.</p>
       </div>
       <div>
-        <ul>
-          <li>Sans engagement : vous testez avant de choisir une licence</li>
-          <li>En échange : un retour d'usage court et les codes résultat de vos stagiaires. Un témoignage n'est publié qu'avec votre accord écrit</li>
-          <li>Prérequis : Excel 2021 ou Microsoft 365, sous Windows</li>
-          <li>À la fin de l'essai : un compte rendu de votre promo, global (sans noms) ou détaillé (par stagiaire), selon votre choix</li>
-          <li>Vos stagiaires me transmettent leur code résultat (prénom, nom, score) : je ne l'utilise que pour l'essai et le point final, puis je le supprime à la fin de l'essai</li>
-          <li>À la fin, je vous propose la formule qui correspond à votre volume</li>
-        </ul>
+        <div class="pgrp">
+          <h3>Vous recevez</h3>
+          <ul>
+            <li>À la fin de l'essai : un compte rendu de votre promo, global (sans noms) ou détaillé (par stagiaire), selon votre choix</li>
+            <li>À la fin, je vous propose la formule qui correspond à votre volume</li>
+          </ul>
+        </div>
+        <div class="pgrp">
+          <h3>En échange</h3>
+          <ul>
+            <li>Un retour d'usage court et les codes résultat de vos stagiaires (prénom, nom, score)</li>
+            <li>Je n'utilise les codes que pour l'essai et le point final, puis je les supprime à la fin de l'essai</li>
+            <li>Un témoignage n'est publié qu'avec votre accord écrit</li>
+          </ul>
+        </div>
+        <div class="pgrp">
+          <h3>Pour commencer</h3>
+          <ul>
+            <li>Sans engagement : vous testez avant de choisir une licence</li>
+            <li>Prérequis : Excel 2021 ou Microsoft 365, sous Windows</li>
+          </ul>
+        </div>
         <div class="cta" style="margin-top:1.4rem">
           <a class="btn btn-primary" data-forms href="#" data-umami-event="Orga : demande pilote">Essayer le test</a>
           <a class="btn btn-ghost" href="https://calendly.com/xcelurself/formationsmicrosoft" target="_blank" rel="noopener" data-umami-event="Orga : pilote rdv">Réserver un échange de 20 min</a>
