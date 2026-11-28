@@ -53,7 +53,7 @@
     if(why.length) return {devis:true,why:why};
     var opts=[], pk=packs(V);
     opts.push({name:'Packs de stagiaires',price:pk.price,detail:pk.label+' · '+pk.cap+' stagiaires · valables 12 mois'});
-    opts.push({name:'Licence annuelle',price:P.annuelle,detail:'Stagiaires illimités, un site · 12 mois'});
+    opts.push({name:'Licence annuelle',price:P.annuelle,detail:'Stagiaires illimités (300 codes par tableau de bord), un site · 12 mois'});
     if((a.dur==='3')&&V<=P.sessionMax) opts.push({name:'Session de 3 mois',price:P.session,detail:'Une promotion, '+P.sessionMax+' stagiaires au plus'});
     opts.sort(function(x,y){return x.price-y.price;});
     return {devis:false,main:opts[0],other:opts[1]};
@@ -119,7 +119,7 @@
     if(r.devis){
       w.appendChild(el('p','k','Ma recommandation'));
       w.appendChild(el('h3','','Une offre sur devis'));
-      w.appendChild(el('p','','Votre situation sort de la grille standard : '+r.why.map(function(x){return x.charAt(0).toLowerCase()+x.slice(1);}).join(', ')+'. Nous construisons ensemble une offre adaptée (volume, sites, durée, fichiers à votre nom).'));
+      w.appendChild(el('p','','Votre situation sort de la grille standard : '+r.why.map(function(x){return x.charAt(0).toLowerCase()+x.slice(1);}).join(', ')+'. Nous construisons ensemble une offre adaptée (volume, sites, durée, nom de votre organisme).'));
       var act=el('div','actions'); act.appendChild(cta('Demander un devis','Orga : demande devis','Demande de devis : Simulation Excel','Offre sur devis')); w.appendChild(act);
     }else{
       var m=r.main;
