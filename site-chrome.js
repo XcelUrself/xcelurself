@@ -94,3 +94,4 @@ var n=document.querySelector('nav');if(n)addEventListener('scroll',function(){n.
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.remove('on');});var a=map[e.target.id];if(a){a.classList.add('on');if(a.scrollIntoView&&a.parentNode.scrollWidth>a.parentNode.clientWidth)a.parentNode.scrollTo({left:a.offsetLeft-24,behavior:'smooth'});}}});},{rootMargin:'-40% 0px -55% 0px'});
   Object.keys(map).forEach(function(id){io.observe(document.getElementById(id));});
 })();
+
