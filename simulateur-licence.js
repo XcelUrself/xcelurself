@@ -103,7 +103,7 @@
   function compat(){
     var m={
       pc:null,
-      pc19:"Excel 2019 : l'édition dédiée est fournie. Elle ne contient pas les questions qui demandent les fonctions FILTRE, UNIQUE et TRIER (138 questions au lieu de 145).",
+      pc19:"Excel 2019 : l'édition dédiée est fournie, avec 145 questions, dont 8 propres à cette édition.",
       old:"Excel 2016 ou plus ancien n'est pas pris en charge : la simulation demande Excel 2021 ou Microsoft 365 (ou Excel 2019 avec l'édition dédiée).",
       mac:"Les fichiers sont prévus pour Windows uniquement.",
       web:"Excel en ligne n'est pas pris en charge : vos stagiaires doivent ouvrir les fichiers dans l'application Excel.",
