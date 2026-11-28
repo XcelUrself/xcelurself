@@ -47,3 +47,21 @@
   var drawer=document.getElementById('drawer');
   if(drawer){var d=document.createElement('button');d.type='button';d.className='d-aide';d.setAttribute('data-umami-event','Menu : aide');d.textContent='Une question ? Aide rapide';d.addEventListener('click',function(){if(window.closeD)closeD();window.openAide();});var cta=drawer.querySelector('.d-cta');drawer.insertBefore(d,cta||null);}
 })();
+
+/* Flèche « remonter » : ajoutée sur les pages qui n'en ont pas */
+(function(){
+  if(document.getElementById('totop'))return;
+  var b=document.createElement('button');b.type='button';b.id='totop';b.className='tt-inj';b.setAttribute('aria-label','Remonter en haut de la page');b.setAttribute('data-umami-event','Remonter en haut');
+  b.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>';
+  document.body.appendChild(b);
+  var on=false;function upd(){var s=window.scrollY>window.innerHeight*.8;if(s!==on){on=s;b.classList.toggle('show',s);}}
+  window.addEventListener('scroll',upd,{passive:true});upd();
+  b.addEventListener('click',function(){window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
+})();
+
+/* Mobile : la flèche reste visible (en transparence) dès qu'on a défilé, vers le bas comme vers le haut */
+(function(){
+  var root=document.documentElement,on=false;
+  function upd(){var s=window.innerWidth<=800&&window.scrollY>window.innerHeight*.8;if(s!==on){on=s;root.classList.toggle('tt-on',s);}}
+  window.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();
+})();

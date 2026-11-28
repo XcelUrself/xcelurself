@@ -274,3 +274,18 @@ dialog.aide::backdrop{background:rgba(26,23,20,.55)}
 .drawer .d-aide::before{content:'?';display:inline-grid;place-items:center;width:1.5rem;height:1.5rem;border:2px solid var(--ink);border-radius:50%;font-family:'Montserrat',sans-serif;font-size:.8rem;font-weight:800}
 body:has(.drawer.open) #aide-fab,body:has(.drawer.open) #totop{display:none}
 @media (prefers-reduced-motion:reduce){dialog.aide[open]{animation:none}.aide-b::after{transition:none}}
+
+/* ===== Mobile : flèche « remonter » discrète sur toutes les pages ===== */
+@media(max-width:800px){
+  #totop{background:rgba(43,39,36,.5)!important;border-color:rgba(255,255,255,.55)!important;box-shadow:none!important;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+  html.tt-on #totop,#totop.show{opacity:.55!important;visibility:visible!important;transform:none!important}
+  html.tt-on #totop:active,html.tt-on #totop:focus-visible{opacity:1!important}
+  body:has(.mbar) #totop{--fab-b:84px}
+}
+.tt-inj{display:none}
+@media(max-width:800px){.tt-inj{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:var(--fab-b,18px);z-index:850;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;border:2px solid rgba(255,255,255,.55);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s ease,transform .3s cubic-bezier(.23,1,.32,1)}
+.tt-inj.show{visibility:visible;transform:none}
+.tt-inj:focus-visible{outline:3px solid #FE3A7E;outline-offset:3px}
+body:has(.drawer.open) .tt-inj{display:none}}
+@media(prefers-reduced-motion:reduce){.tt-inj{transition:none}}
+@media(max-width:800px){#aide-fab{opacity:.8;min-height:44px;width:44px}}
