@@ -461,10 +461,10 @@ dialog.lb::backdrop{background:rgba(26,23,20,.82)}
         <div class="xrib" aria-hidden="true"><span>Fichier</span><span class="on">Accueil</span><span>Insertion</span><span>Mise en page</span><span>Formules</span><span>Données</span><span>Révision</span><span>Affichage</span><span>Aide</span></div>
         <div class="xfx" aria-hidden="true"><span class="nb">A1</span><i>fx</i><span id="xfx"></span></div>
         <div class="tview" id="vview" role="tabpanel" aria-labelledby="vt0"><span class="fict">Exemple : identités inventées, pas de vraies personnes</span>
-          <div class="tstage" data-w="1198" data-h="672" data-max="1.7"><img src="img/tour-accueil.webp?v=3" width="1198" height="672" decoding="async" alt="Écran d'accueil du fichier de simulation : bannière, présentation du parcours, menu de navigation avec progression, réglages du prénom et du nom, du mode et de la série."/><i class="hl"></i></div>
+          <div class="tstage" data-w="1216" data-h="784" data-max="1.3"><img src="img/tour-accueil.webp?v=5" width="1216" height="784" decoding="async" alt="Écran d'accueil du fichier de simulation : bannière, présentation du parcours, menu de navigation avec progression, réglages du prénom et du nom, du mode et de la série, et mention d'information sur les données personnelles."/><i class="hl"></i></div>
           <div class="tstage" data-w="1198" data-h="935" data-max="1.7"><img src="img/simulation-question-tcd.webp?v=3" width="1198" height="935" loading="lazy" decoding="async" alt="Écran d'une question : créer un tableau croisé dynamique, avec le menu de gauche et la progression du parcours."/><i class="hl"></i></div>
-          <div class="tstage" data-w="1270" data-h="972" data-max="1.6"><img src="img/tour-bilan.webp?v=2" width="1270" height="972" loading="lazy" decoding="async" alt="Écran du bilan : score sur 1000, niveau, réussite par domaine, radar de profil, plan de révision et code résultat à envoyer au formateur."/><i class="hl"></i></div>
-          <div class="tstage" data-w="1304" data-h="953" data-max="1.6"><img src="img/tour-certificat.webp?v=2" width="1304" height="953" loading="lazy" decoding="async" alt="Écran du certificat d'entraînement : nom du stagiaire, score sur 1000, niveau estimé, nombre de questions et réussite par domaine."/><i class="hl"></i></div>
+          <div class="tstage" data-w="927" data-h="812" data-max="1.3"><img src="img/tour-bilan.webp?v=4" width="927" height="812" decoding="async" alt="Écran du bilan : score sur 1000, niveau, réussite par domaine, radar de profil, plan de révision et code résultat à envoyer au formateur."/><i class="hl"></i></div>
+          <div class="tstage" data-w="1236" data-h="770" data-max="1.3"><img src="img/tour-certificat.webp?v=5" width="1236" height="770" decoding="async" alt="Écran du certificat d'entraînement : prénom et nom du stagiaire, score sur 1000, niveau estimé, nombre de questions et réussite par domaine."/><i class="hl"></i></div>
           <div class="tstage" data-w="1249" data-h="1004" data-max="1.6"><img src="img/tour-niveaux.webp?v=2" width="1249" height="1004" loading="lazy" decoding="async" alt="Écran « Les certifications Excel en bref » : fonctionnement d'un test adaptatif, les cinq niveaux de la simulation et conseils pour le jour J."/><i class="hl"></i></div>
         </div>
         <div class="xsheets" id="xsheets" aria-hidden="true"><span class="on">Accueil</span><span>Question</span><span>Bilan</span><span>Certificat</span><span>Repères</span></div>
@@ -903,9 +903,11 @@ dialog.lb::backdrop{background:rgba(26,23,20,.82)}
     var SC=[
       {shots:[
         {r:null,t:"Dès l'ouverture : un écran d'accueil, pas une feuille de calcul. Menu, progression et réglages sont toujours à portée."},
-        {r:[226,108,630,228],l:"Page d'accueil",t:"Une vraie page d'accueil : le stagiaire sait ce qu'il va faire avant de commencer."},
-        {r:[0,60,200,525],l:"Menu et progression",t:"Un menu de navigation (Accueil, Question en cours, Bilan, Correction…) et une checklist de préparation qui se coche au fil des réglages."},
-        {r:[876,108,330,540],l:"Réglages",t:"Prénom et nom, mode (Examen ou Entraînement) et série se règlent ici. Aucune macro : tout est dans les cellules."}]},
+        {r:[218,90,650,450],l:"Page d'accueil",t:"Une vraie page d'accueil : le stagiaire sait ce qu'il va faire avant de commencer."},
+        {r:[0,62,198,420],l:"Menu et progression",t:"Un menu de navigation (Accueil, Question en cours, Bilan, Correction…) et une checklist de préparation qui se coche au fil des réglages."},
+        {r:[906,112,276,76],l:"Prénom et nom",t:"Le stagiaire écrit d'abord son prénom et son nom : sans eux, les questions du test ne sont pas accessibles."},
+        {r:[906,226,276,262],l:"Réglages",t:"Mode (Examen ou Entraînement), niveau visé et série se règlent ici. Aucune macro : tout est dans les cellules."},
+        {r:[236,656,612,66],l:"Données personnelles",t:"Une mention d'information rappelle que le prénom et le nom figurent dans le code résultat, que le fichier n'envoie rien tout seul et que l'organisme décide de l'usage et de la durée de conservation."}]},
       {shots:[
         {r:null,t:"Une question à la fois, dans de vraies cellules : le stagiaire manipule vraiment Excel."},
         {r:[226,108,660,620],l:"Vraies cellules",t:"Il crée son tableau croisé dynamique sur la feuille, puis reporte le résultat dans la case orange."},
@@ -913,17 +915,17 @@ dialog.lb::backdrop{background:rgba(26,23,20,.82)}
         {r:[876,108,330,490],l:"Difficulté adaptative",t:"Le parcours s'adapte à chaque réponse, avec un repère de temps : environ 60 minutes."}]},
       {shots:[
         {r:null,t:"À la dernière question, le bilan s'affiche tout de suite."},
-        {r:[248,196,616,160],l:"Score et niveau",t:"Le score sur 1000 et le niveau, avec un message personnalisé."},
-        {r:[900,92,314,364],l:"Radar de profil",t:"Un radar de profil par domaine, face au seuil de maîtrise de 80 %."},
-        {r:[248,354,616,262],l:"4 domaines",t:"Les quatre domaines : maîtrisé, à consolider, à revoir, avec accès aux erreurs."},
-        {r:[248,614,616,262],l:"Plan de révision",t:"Un plan de révision sur mesure : chaque point faible renvoie vers la formation ou la fiche qui correspond."},
-        {r:[900,482,314,322],l:"Code résultat",t:"Un code résultat à envoyer au formateur : prénom et nom, score et réussites, rien d'autre."}]},
+        {r:[168,134,432,70],l:"Score et niveau",t:"Le score sur 1000 et le niveau, avec un message personnalisé au prénom du stagiaire."},
+        {r:[626,64,218,250],l:"Radar de profil",t:"Un radar de profil par domaine, face au seuil de maîtrise de 80 %."},
+        {r:[168,246,432,184],l:"4 domaines",t:"Les quatre domaines : maîtrisé, à consolider, à revoir, avec accès aux erreurs."},
+        {r:[168,426,432,192],l:"Plan de révision",t:"Un plan de révision sur mesure : chaque point faible renvoie vers la formation ou la fiche qui correspond."},
+        {r:[626,334,218,230],l:"Code résultat",t:"Un code résultat à envoyer au formateur : prénom et nom, score et réussites, rien d'autre."}]},
       {shots:[
         {r:null,t:"Chaque stagiaire repart avec un certificat d'entraînement personnalisé."},
-        {r:[247,114,946,196],l:"Certificat d'entraînement",t:"Un certificat d'entraînement au nom du stagiaire, aux couleurs du fichier."},
-        {r:[247,328,946,80],l:"Score, niveau, questions",t:"Le score sur 1000, le niveau estimé et le nombre de questions traitées."},
-        {r:[494,430,462,52],l:"Domaines et distinctions",t:"La réussite par domaine et des distinctions, comme « Question Expert réussie »."},
-        {r:[330,508,780,78],l:"Mention claire",t:"Mention explicite : score indicatif, non affilié à un organisme certificateur, document qui n'est pas une certification."}]},
+        {r:[218,92,982,206],l:"Certificat d'entraînement",t:"Un certificat d'entraînement au prénom et au nom du stagiaire, aux couleurs du fichier."},
+        {r:[238,326,942,80],l:"Score, niveau, questions",t:"Le score sur 1000, le niveau estimé et le nombre de questions traitées."},
+        {r:[490,428,460,52],l:"Domaines et distinctions",t:"La réussite par domaine et des distinctions, comme « Question Expert réussie »."},
+        {r:[326,508,780,76],l:"Mention claire",t:"Mention explicite : score indicatif, non affilié à un organisme certificateur, document qui n'est pas une certification. La ligne « Licence : … » porte le nom de l'organisme."}]},
       {shots:[
         {r:null,t:"Un écran pédagogique explique le principe du test adaptatif et les niveaux."},
         {r:[248,276,746,130],l:"Test adaptatif",t:"Le principe du test adaptatif expliqué simplement : questions plus difficiles si l'on réussit, plus simples sinon."},
@@ -940,7 +942,7 @@ dialog.lb::backdrop{background:rgba(26,23,20,.82)}
       var iw=+stage.dataset.w,ih=+stage.dataset.h,mx=+stage.dataset.max||2,vw=view.clientWidth,vh=view.clientHeight,hl=stage.querySelector('.hl'),s,cx,cy;
       if(!vw||!vh)return;
       if(!r){s=Math.min(vw/iw,vh/ih)*.98;cx=iw/2;cy=ih/2;stage.classList.remove('focus');}
-      else{s=Math.min(vw*.92/r[2],vh*.92/r[3],mx);cx=r[0]+r[2]/2;cy=r[1]+r[3]/2;
+      else{s=Math.min(vw*.92/r[2],vh*.92/r[3],mx);cx=r[0]+r[2]/2;cy=r[1]+r[3]/2;var hw=vw/(2*s),hh=vh/(2*s);cx=iw>2*hw?Math.min(Math.max(cx,hw),iw-hw):iw/2;cy=ih>2*hh?Math.min(Math.max(cy,hh),ih-hh):ih/2;
         hl.style.left=r[0]+'px';hl.style.top=r[1]+'px';hl.style.width=r[2]+'px';hl.style.height=r[3]+'px';hl.setAttribute('data-label',label||'');stage.classList.add('focus');}
       stage.style.setProperty('--s',s);
       stage.classList.toggle('zoom',!!animate&&!reduce);
