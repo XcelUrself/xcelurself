@@ -329,7 +329,7 @@ dialog.lb::backdrop{background:rgba(26,23,20,.82)}
 .rdv-line{margin-top:1.2rem;font-size:.9rem;color:var(--ink2)}
 .pilot .btn-ghost,.final .btn-ghost{color:#fff;border-color:#fff}
 @media (hover:hover) and (pointer:fine){.pilot .btn-ghost:hover,.final .btn-ghost:hover{background:#fff;color:var(--ink)}}
-.pilot .cta{gap:.8rem}.pilot .pgrp+.pgrp{margin-top:1rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,.2)}.pilot .pgrp h3{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--pink);margin:0 0 .5rem}
+.pilot .cta{gap:.8rem}.pilot .pex{margin-top:1rem;font-size:.85rem}.pilot .pex a{color:#fff;text-decoration:underline;text-underline-offset:3px}.pilot .pgrp+.pgrp{margin-top:1rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,.2)}.pilot .pgrp h3{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--pink);margin:0 0 .5rem}
 @media(max-width:700px){.mbar .btn{padding:.85rem .6rem;font-size:.74rem;white-space:nowrap}.mbar .btn-ghost{flex:.9}}
 
 /* ===== Retours de testeurs ===== */
@@ -405,7 +405,7 @@ dialog.lb::backdrop{background:rgba(26,23,20,.82)}
       <div><dt>Pour qui</dt><dd>Organismes de formation, formateurs, CFA, écoles et entreprises qui forment.</dd></div>
       <div><dt>Ce que c'est</dt><dd>Un test de positionnement Excel (25 questions, environ 40 minutes) ; avec la licence, la simulation d'entraînement et un tableau de bord formateur. Dans Excel, sans macro.</dd></div>
       <div><dt>Essai gratuit</dt><dd>Jusqu'à 15 stagiaires, sans engagement.</dd></div>
-      <div><dt>Licence</dt><dd>À partir de 125 € HT.</dd></div>
+      <div><dt>Licence</dt><dd>À partir de 125 € HT (dès 18 € HT par stagiaire avec le pack 25).</dd></div>
       <div><dt>Ensuite</dt><dd>Je réponds personnellement sous 48 h ouvrées.</dd></div>
     </dl>
   </div>
@@ -524,11 +524,11 @@ dialog.lb::backdrop{background:rgba(26,23,20,.82)}
     <div class="items">
       <div class="item rv"><b>Du premier test à l'entraînement</b><span>En plus du positionnement, vos stagiaires disposent d'une simulation adaptative de 35 questions (environ 60 minutes), en mode Entraînement ou Examen, avec correction, plan de révision et certificat d'entraînement.</span></div>
       <div class="item rv"><b>Moins de saisie, aucune copie à corriger à la main</b><span>Chaque stagiaire vous envoie son code, vous le collez dans le tableau de bord. Vous obtenez les résultats par stagiaire, la vue du groupe et les notions à travailler en priorité.</span></div>
-      <div class="item rv"><b>Des éléments à joindre à votre suivi</b><span>Un rapport d'une page, à imprimer ou à exporter en PDF, présente les résultats du groupe pour votre financeur ou votre dossier qualité.</span></div>
+      <div class="item rv"><b>Des éléments à joindre à votre suivi</b><span>Un rapport d'une page, à imprimer ou à exporter en PDF, présente les résultats du groupe pour votre financeur ou votre dossier qualité. <a href="exemple-rapport-promo.pdf" data-umami-event="Orga : exemple de rapport (licence)">Voir un exemple (PDF, données fictives)</a>.</span></div>
       <div class="item rv"><b>Avec le nom de votre organisme</b><span>Il apparaît en mention « Licence : … » dans le fichier, et votre logo peut remplacer ma photo. Mon nom et XcelUrself y restent.</span></div>
       <div class="item rv"><b>D'une promo à l'autre</b><span>La formule Annuelle couvre un nombre illimité de stagiaires sur un site pendant 12 mois. Pour les stagiaires illimités, un fichier tableau de bord reçoit jusqu'à 300 codes ; au-delà, utilisez un autre fichier. Les packs se répartissent entre plusieurs groupes, dans la limite des stagiaires achetés, pendant 12 mois. La formule Session couvre un groupe de 15 stagiaires au plus, pendant 3 mois. Mises à jour et assistance par e-mail sont comprises pendant la licence.</span></div>
     </div>
-    <p class="note rv" style="margin-top:1.2rem">Le référentiel Qualiopi demande de déterminer les procédures de positionnement et d'évaluation à l'entrée, et d'évaluer l'atteinte des objectifs : cet outil peut y contribuer. Les scores restent indicatifs, et le certificat d'entraînement n'est pas une certification officielle.</p>
+    <p class="note rv" style="margin-top:1.2rem">Le référentiel Qualiopi demande de déterminer les procédures de positionnement et d'évaluation à l'entrée, et d'évaluer l'atteinte des objectifs : cet outil peut y contribuer. Les scores restent indicatifs, et le certificat d'entraînement n'est pas une certification officielle. Guide : <a href="positionnement-entree-formation-excel.html" data-umami-event="Orga : guide positionnement">organiser le positionnement à l'entrée d'une formation Excel</a>.</p>
   </div>
 </section>
 
@@ -554,7 +554,7 @@ dialog.lb::backdrop{background:rgba(26,23,20,.82)}
   </div>
 </section>
 
-<style>.cmp-wrap{overflow-x:auto;border:1px solid var(--bd);border-radius:12px;background:var(--white)}.cmp{width:100%;border-collapse:collapse;font-size:.88rem;min-width:560px}.cmp th,.cmp td{padding:.8rem 1rem;text-align:left;border-bottom:1px solid var(--bd);vertical-align:top}.cmp thead th{font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--bg2)}.cmp thead th.lic{background:var(--ink);color:#fff}.cmp tbody th{font-weight:600}.cmp th small{display:block;margin-top:.25rem;font-weight:400;font-size:.8rem;line-height:1.4;color:var(--muted);text-transform:none;letter-spacing:0}.cmp thead th small{font-size:.72rem;font-weight:500;text-transform:none;letter-spacing:0}.cmp thead th.lic small{color:#e8dfd4}.cmp td.y{font-weight:800;color:var(--sage)}.cmp td.n{color:var(--muted)}.cmp td:nth-child(2),.cmp td:nth-child(3),.cmp thead th:nth-child(2),.cmp thead th:nth-child(3){width:24%}.cmp tbody tr:last-child>*{border-bottom:0}.cmp td:nth-child(3){background:rgba(31,122,100,.05)}@media(max-width:700px){.cmp-wrap{overflow:visible;border:0;background:none}.cmp{display:block;min-width:0}.cmp thead{display:none}.cmp tbody{display:grid;gap:.7rem}.cmp tbody tr{display:block;background:var(--white);border:1px solid var(--bd);border-radius:14px;padding:.95rem 1.05rem}.cmp tbody th,.cmp tbody td{display:block;border:0;padding:0;width:auto!important;background:none!important}.cmp tbody th{margin-bottom:.5rem}.cmp tbody td{display:flex;gap:.5rem;padding:.3rem 0;border-top:1px solid var(--bd)}.cmp tbody td::before{flex:none;width:6.2rem;font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);padding-top:.15rem}.cmp tbody td:nth-child(2)::before{content:"Essai gratuit"}.cmp tbody td:nth-child(3)::before{content:"Licence"}}</style>
+<style>.cmp-wrap{overflow-x:auto;border:1px solid var(--bd);border-radius:12px;background:var(--white)}.cmp{width:100%;border-collapse:collapse;font-size:.88rem;min-width:560px}.cmp th,.cmp td{padding:.8rem 1rem;text-align:left;border-bottom:1px solid var(--bd);vertical-align:top}.cmp thead th{font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--bg2)}.cmp thead th.lic{background:var(--ink);color:#fff}.cmp tbody th{font-weight:600}.pps{display:block;margin-top:.2rem;font-size:.78rem;color:var(--muted)}.cmp th small{display:block;margin-top:.25rem;font-weight:400;font-size:.8rem;line-height:1.4;color:var(--muted);text-transform:none;letter-spacing:0}.cmp thead th small{font-size:.72rem;font-weight:500;text-transform:none;letter-spacing:0}.cmp thead th.lic small{color:#e8dfd4}.cmp td.y{font-weight:800;color:var(--sage)}.cmp td.n{color:var(--muted)}.cmp td:nth-child(2),.cmp td:nth-child(3),.cmp thead th:nth-child(2),.cmp thead th:nth-child(3){width:24%}.cmp tbody tr:last-child>*{border-bottom:0}.cmp td:nth-child(3){background:rgba(31,122,100,.05)}@media(max-width:700px){.cmp-wrap{overflow:visible;border:0;background:none}.cmp{display:block;min-width:0}.cmp thead{display:none}.cmp tbody{display:grid;gap:.7rem}.cmp tbody tr{display:block;background:var(--white);border:1px solid var(--bd);border-radius:14px;padding:.95rem 1.05rem}.cmp tbody th,.cmp tbody td{display:block;border:0;padding:0;width:auto!important;background:none!important}.cmp tbody th{margin-bottom:.5rem}.cmp tbody td{display:flex;gap:.5rem;padding:.3rem 0;border-top:1px solid var(--bd)}.cmp tbody td::before{flex:none;width:6.2rem;font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);padding-top:.15rem}.cmp tbody td:nth-child(2)::before{content:"Essai gratuit"}.cmp tbody td:nth-child(3)::before{content:"Licence"}}</style>
 
 <section class="alt" id="licence">
   <div class="wrap">
@@ -583,11 +583,11 @@ dialog.lb::backdrop{background:rgba(26,23,20,.82)}
       <table>
         <thead><tr><th>Formule</th><th>Pour qui</th><th>Durée</th><th>Prix HT</th></tr></thead>
         <tbody>
-          <tr><td>Pack 5 stagiaires</td><td>Petites promotions, formateurs indépendants</td><td>12 mois</td><td class="n">125 €</td></tr>
-          <tr><td>Pack 10 stagiaires</td><td>Une promotion moyenne</td><td>12 mois</td><td class="n">220 €</td></tr>
-          <tr><td>Pack 25 stagiaires</td><td>Plusieurs promotions dans l'année</td><td>12 mois</td><td class="n">450 €</td></tr>
-          <tr><td>Recharge de 5 stagiaires</td><td>Compléter un pack</td><td>12 mois</td><td class="n">125 €</td></tr>
-          <tr><td>Session</td><td>Une promotion, 15 stagiaires au plus</td><td>3 mois</td><td class="n">290 €</td></tr>
+          <tr><td>Pack 5 stagiaires</td><td>Petites promotions, formateurs indépendants<small class="pps">soit 25 € HT par stagiaire</small></td><td>12 mois</td><td class="n">125 €</td></tr>
+          <tr><td>Pack 10 stagiaires</td><td>Une promotion moyenne<small class="pps">soit 22 € HT par stagiaire</small></td><td>12 mois</td><td class="n">220 €</td></tr>
+          <tr><td>Pack 25 stagiaires</td><td>Plusieurs promotions dans l'année<small class="pps">soit 18 € HT par stagiaire</small></td><td>12 mois</td><td class="n">450 €</td></tr>
+          <tr><td>Recharge de 5 stagiaires</td><td>Compléter un pack<small class="pps">soit 25 € HT par stagiaire</small></td><td>12 mois</td><td class="n">125 €</td></tr>
+          <tr><td>Session</td><td>Une promotion, 15 stagiaires au plus<small class="pps">soit 19,33 € HT par stagiaire pour un groupe de 15</small></td><td>3 mois</td><td class="n">290 €</td></tr>
           <tr><td>Annuelle</td><td>Stagiaires illimités (un fichier tableau de bord reçoit jusqu'à 300 codes ; au-delà, utilisez un autre fichier), un site</td><td>12 mois</td><td class="n">990 €</td></tr>
           <tr><td>Sur devis</td><td>Plus de 100 stagiaires par an, plusieurs sites, réseau ou revente, plus de 12 mois</td><td>sur mesure</td><td class="n">devis</td></tr>
         </tbody>
@@ -632,6 +632,7 @@ dialog.lb::backdrop{background:rgba(26,23,20,.82)}
           <a class="btn btn-primary" data-forms href="#" data-umami-event="Orga : demande pilote">Essayer le test</a>
           <a class="btn btn-ghost" href="https://calendly.com/xcelurself/formationsmicrosoft" target="_blank" rel="noopener" data-umami-event="Orga : pilote rdv">Réserver un échange de 20 min</a>
         </div>
+        <p class="pex"><a href="exemple-rapport-promo.pdf" data-umami-event="Orga : exemple de rapport">Voir d'abord un exemple de rapport (PDF, données fictives)</a></p>
       </div>
     </div>
   </div>
