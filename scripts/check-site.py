@@ -65,7 +65,7 @@ for loc in re.findall(r"<loc>https://xcelurself\.github\.io/xcelurself/([^<]*)</
         errors.append(f"sitemap.xml: {loc} n'existe pas")
 
 # 5. Formulaires : seuls les identifiants connus
-ALLOWED = {"8NxRJY", "LDPZVG", "7XNyE9", "NpkDJW"}
+ALLOWED = {"8NxRJY", "8Nxgjo", "LDPZVG", "7XNyE9", "NpkDJW"}
 for f in files:
     for tid in re.findall(r"tally\.so/r/([A-Za-z0-9]+)", open(f, encoding="utf8").read()):
         if tid not in ALLOWED:
