@@ -289,3 +289,7 @@ body:has(.drawer.open) #aide-fab,body:has(.drawer.open) #totop{display:none}
 body:has(.drawer.open) .tt-inj{display:none}}
 @media(prefers-reduced-motion:reduce){.tt-inj{transition:none}}
 @media(max-width:800px){#aide-fab{opacity:.8;min-height:44px;width:44px}}
+
+/* Contraste : rose plus foncé en petit texte sur fond clair, plus clair sur fond sombre */
+.eyebrow,p.eyebrow{color:#C8205E!important}
+.pilot .pgrp h3,.pilot .pres h3,.lg a{color:#FF7DA6!important}

@@ -1,0 +1,3 @@
+#!/bin/sh
+# Refuse l'envoi si le contrôle du site échoue. Activation : git config core.hooksPath .githooks
+python3 "$(git rev-parse --show-toplevel)/scripts/check-site.py" || { echo "Envoi refusé : corrigez les points ci-dessus."; exit 1; }

@@ -65,3 +65,17 @@
   function upd(){var s=window.innerWidth<=800&&window.scrollY>window.innerHeight*.8;if(s!==on){on=s;root.classList.toggle('tt-on',s);}}
   window.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();
 })();
+
+/* Origine des demandes : ajoute ?origine=<page>.<emplacement> aux liens du formulaire d'essai (ou <source>><page>.<emplacement> si la page a été ouverte avec ?origine=<source>). Aucun stockage. */
+(function(){
+  var F='https://tally.so/r/8NxRJY';
+  var map={'index':'accueil','simulation-excel-organismes':'organismes','positionnement-entree-formation-excel':'guide','simulateur-licence':'simulateur'};
+  var file=(location.pathname.split('/').pop()||'index').replace(/\.html$/,'')||'index';
+  var page=map[file]||file;
+  var src=(new URLSearchParams(location.search).get('origine')||'').replace(/[^a-z0-9._-]/gi,'').slice(0,40);
+  function slug(t){return String(t||'lien').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,50)||'lien';}
+  [].forEach.call(document.querySelectorAll('a[href^="'+F+'"]'),function(a){
+    var u=a.getAttribute('href').split('?')[0];
+    a.setAttribute('href',u+'?origine='+encodeURIComponent((src?src+'>':'')+page+'.'+slug(a.getAttribute('data-umami-event'))));
+  });
+})();

@@ -14,3 +14,7 @@ Here are some ideas to get you started:
 - 😄 Pronouns: ...
 - ⚡ Fun fact: ...
 -->
+
+## Contrôle avant publication
+
+`python3 scripts/check-site.py` refuse (code 1) si un ancien texte réapparaît (138 questions, Mac à confirmer, polices Google…), si un lien interne ou une ancre est cassé, si le JSON-LD est invalide ou si le plan du site pointe vers une page absente. Pour bloquer automatiquement les envois : `git config core.hooksPath .githooks`.
