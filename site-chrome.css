@@ -302,3 +302,5 @@ body:has(.drawer.open) .tt-inj{display:none}}
 @media(max-width:360px){.tablewrap table.cmp th,.tablewrap table.cmp td{padding-left:.35rem;padding-right:.35rem;letter-spacing:0;overflow-wrap:anywhere}}
 /* Badge « Best-seller » : sur une seule ligne */
 .fcard-best{white-space:nowrap}
+/* Carrousel d'avis : les points passent a la ligne sur ecran tres etroit au lieu d'elargir la page */
+.car-nav,.car-dots{flex-wrap:wrap}
