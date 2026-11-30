@@ -1,9 +1,9 @@
-/* Calculateur Urssaf : taux 2026 de la feuille « Taux » du classeur gratuit, relevés le 09/10/2026.
+/* Calculateur Urssaf : taux 2026 de la feuille « Taux » du classeur gratuit, relevés le 30/11/2026.
    Taux en millièmes de pour cent (cotisations sociales + autres contributions) pour calculer en centimes entiers. */
 (function (root) {
   var ACTIVITES = {
-    vente: { nom: 'Vente de marchandises, restauration, hébergement', taux: 12412 },
-    services: { nom: 'Prestations de services commerciales ou BIC', taux: 21348 },
+    vente: { nom: 'Vente de marchandises, restauration, hébergement', taux: 12415 },
+    services: { nom: 'Prestations de services commerciales ou BIC', taux: 21344 },
     artisanat: { nom: 'Prestations de services artisanales', taux: 21980 },
     liberal: { nom: 'Profession libérale non réglementée (BNC)', taux: 25800 },
     cipav: { nom: 'Profession libérale réglementée (Cipav)', taux: 23400 }
