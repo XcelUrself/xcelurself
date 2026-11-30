@@ -668,7 +668,7 @@ dialog.lb::backdrop{background:rgba(26,23,20,.82)}
 <section id="final">
   <div class="wrap">
     <div class="final rv">
-      <h2>Vos stagiaires, <em>positionnés</em> dès lundi.</h2>
+      <h2>Vos stagiaires, <em>positionnés</em> dès le 1er jour.</h2>
       <p>Essayez d'abord le test gratuitement : le test de positionnement Excel (25 questions), jusqu'à 15 stagiaires, sans engagement.</p>
       <div class="cta" style="justify-content:center">
         <a class="btn btn-primary" data-forms href="#" data-umami-event="Orga : fin de page pilote">Essayer le test gratuitement</a>
@@ -678,6 +678,24 @@ dialog.lb::backdrop{background:rgba(26,23,20,.82)}
   </div>
 </section>
 
+<dialog class="lb tlb" id="tlb" aria-labelledby="tlb-t"><div class="lb-wrap"><div class="lb-head"><h2 id="tlb-t">La simulation</h2><button type="button" class="lb-close">Fermer ✕</button></div><div class="lb-body" tabindex="0"><img id="tlb-img" alt=""/></div><p class="lb-leg">Faites glisser pour parcourir l'écran.<span id="tlb-fict" hidden> Exemple : identités inventées, pas de vraies personnes.</span></p></div></dialog>
+<style>.tzoom{display:none}@media(max-width:700px){.tzoom{display:block;position:absolute;right:.6rem;bottom:.6rem;z-index:3;font:inherit;font-size:.76rem;font-weight:800;color:#1a1714;background:var(--pink);border:0;border-radius:100px;min-height:44px;padding:.45rem 1rem;cursor:pointer}.tzoom:focus-visible{outline:3px solid var(--ink);outline-offset:2px}.tview{cursor:pointer}}#tlb-img{display:block;max-width:none;height:auto}</style>
+<script>
+/* Téléphone : la capture de la visite s'ouvre en grand et se parcourt au doigt */
+(function(){
+  var view=document.getElementById('vview'),dlg=document.getElementById('tlb');if(!view||!dlg||!dlg.showModal)return;
+  var img=document.getElementById('tlb-img'),titre=document.getElementById('tlb-t'),body=dlg.querySelector('.lb-body');
+  var b=document.createElement('button');b.type='button';b.className='tzoom';b.textContent='Agrandir ⤢';b.setAttribute('data-umami-event','Orga : visite agrandir');view.appendChild(b);
+  function ouvrir(){
+    var st=view.querySelector('.tstage.on img'),tab=document.querySelector('#visite [role=tab][aria-selected="true"]');if(!st)return;
+    var pause=document.getElementById('vplay');if(pause&&pause.getAttribute('aria-pressed')==='true')pause.click();
+    img.src=st.getAttribute('src');img.alt=st.alt;img.style.width=st.getAttribute('width')+'px';document.getElementById('tlb-fict').hidden=!view.classList.contains('fx');if(tab)titre.textContent=tab.textContent.replace(/^\d+ · /,'');
+    dlg.showModal();body.scrollTop=0;body.scrollLeft=0;
+  }
+  view.addEventListener('click',function(){if(window.matchMedia('(max-width:700px)').matches)ouvrir();});
+  dlg.querySelector('.lb-close').addEventListener('click',function(){dlg.close();});
+})();
+</script>
 <footer>
   <div class="footer-inner">
     <div class="footer-logo">Xcel<span>Urself</span></div>

@@ -12,6 +12,8 @@
     {id:'contact',t:"Comment vous joindre ?",a:"Par e-mail ou LinkedIn avec les boutons ci-dessous, ou en réservant un <a href=\"https://calendly.com/xcelurself/formationsmicrosoft\" target=\"_blank\" rel=\"noopener\">échange de 20 minutes</a>. Je réponds personnellement."}
   ];
   var MAIL='mr.grosj@gmail.com';
+  /* Téléphone : le bouton n'apparaît qu'après avoir défilé, pour ne rien couvrir à l'arrivée (l'aide reste dans le menu) */
+  var st=document.createElement('style');st.textContent='@media(max-width:800px){html:not(.tt-on) #aide-fab{opacity:0;visibility:hidden;pointer-events:none}}';document.head.appendChild(st);
   var fab=document.createElement('button');fab.id='aide-fab';fab.type='button';fab.setAttribute('aria-haspopup','dialog');fab.setAttribute('aria-label','Aide : questions fréquentes');fab.setAttribute('data-umami-event','Aide : ouvrir');
   fab.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4.5"/><line x1="12" y1="17.5" x2="12" y2="17.5"/></svg><span>Aide</span>';
   var dlg=document.createElement('dialog');dlg.className='aide';dlg.id='aide';dlg.setAttribute('aria-labelledby','aide-t');
