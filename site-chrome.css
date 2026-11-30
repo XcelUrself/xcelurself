@@ -86,11 +86,11 @@ footer{padding:2rem 1.25rem}
 .nav-links a{white-space:nowrap}
 @media(max-width:1340px){.nav-links{gap:.95rem}
 .nav-links a{font-size:.7rem}
-.nav-cta{padding:.5rem 1rem;font-size:.62rem;letter-spacing:.06em}
+.nav-cta{padding:.5rem 1rem;font-size:.6875rem;letter-spacing:.06em}
 .nav-logo{font-size:1.25rem}}
 .nav-links a.nav-hl{color:var(--ink2);padding:.2rem 0;font-weight:700;display:inline-flex;align-items:center;gap:.4rem}
 .nav-links a.nav-hl:hover{color:var(--ink)}
-.nav-links a.nav-hl small{font-size:.52rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--or1);color:#fff;border-radius:100px;padding:.12rem .45rem}
+.nav-links a.nav-hl small{font-size:.6875rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--or1);color:#fff;border-radius:100px;padding:.12rem .45rem}
 .drawer a.nav-hl-d{color:var(--ink)}
 @media(max-width:1100px){.nav-links,.nav-cta{display:none}
 .hamburger{display:flex}
@@ -297,3 +297,8 @@ body:has(.drawer.open) .tt-inj{display:none}}
 .drawer:not(.open){visibility:hidden;transition:opacity .3s,visibility 0s .3s}
 /* Petit titre rose sur fond sombre : rose eclairci pour la lisibilite */
 .box .eyebrow,.box p.eyebrow,.cta-inner .eyebrow,.cta-inner p.eyebrow{color:#FF5C93!important}
+/* Tableaux sur telephone : espacement des en-tetes resserre pour tenir apres le passage a 11 px */
+@media(max-width:600px){.tablewrap table th{letter-spacing:.04em}}
+@media(max-width:360px){.tablewrap table.cmp th,.tablewrap table.cmp td{padding-left:.35rem;padding-right:.35rem;letter-spacing:0;overflow-wrap:anywhere}}
+/* Badge « Best-seller » : sur une seule ligne */
+.fcard-best{white-space:nowrap}
