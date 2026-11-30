@@ -346,6 +346,8 @@ dialog.lb::backdrop{background:rgba(26,23,20,.82)}
 @media(max-width:700px){.quote blockquote{font-size:1.4rem}}
 </style>
 <link rel="stylesheet" href="site-chrome.css"/>
+<style>.facts .fact b{min-width:1.6rem;color:var(--pink)}.fact strong{display:block;color:var(--ink)}.facts .echange{font-size:.8rem;color:var(--ink2);border-top:1px solid var(--bd);padding-top:1rem}.facts{scroll-margin-top:8rem}
+#retours.compact{padding-block:2.4rem}#retours.compact h2.t{font-size:1.7rem}#retours.compact .sub{margin-bottom:1rem}#retours.compact .quote{padding:1rem 1.2rem}#retours.compact .quote blockquote p{font-size:.95rem}</style>
 </head>
 <body>
 <div class="progress" aria-hidden="true"><i></i></div>
@@ -376,41 +378,53 @@ dialog.lb::backdrop{background:rgba(26,23,20,.82)}
   </div>
 </nav>
 
-<nav class="subnav" aria-label="Sur cette page"><div class="subnav-in"><a href="#comparatif">Essai ou licence</a><a href="#parcours">Étapes</a><a href="#apercu">Le test</a><a href="#tdb">Tableau de bord</a><a href="#retours">Avis</a><a href="#licence">Ma licence</a><a href="#pilote">Essai gratuit</a><a href="#faq">Questions</a></div></nav>
+<nav class="subnav" aria-label="Sur cette page"><div class="subnav-in"><a href="#essai-etapes">L'essai</a><a href="#retours">Avis</a><a href="#comparatif">Essai ou licence</a><a href="#apercu">La simulation</a><a href="#tdb">Tableau de bord</a><a href="#licence">Ma licence</a><a href="#faq">Questions</a></div></nav>
 
 <header class="wrap hero">
   <div>
     <p class="eyebrow">Pour les organismes de formation, formateurs, CFA, écoles et entreprises</p>
     <h1 class="rv">Le niveau Excel de vos stagiaires, <em>dès le 1er jour.</em></h1>
-    <p class="lead rv">Une simulation adaptative et un test de positionnement, dans Excel, avec un tableau de bord qui rassemble les résultats de la promo. Votre positionnement d'entrée et votre évaluation finale, prêts à l'emploi.</p>
+    <p class="lead rv">Essayez gratuitement le test de positionnement Excel avec vos stagiaires : 25 questions, environ 40 minutes, dans Excel, sans macro. Le bilan donne le niveau estimé et oriente vers la formation qui correspond.</p>
     <div class="cta rv">
       <a class="btn btn-primary" data-forms href="#" data-umami-event="Orga : hero pilote">Essayer le test gratuitement</a>
-      <a class="btn btn-ghost" href="https://calendly.com/xcelurself/formationsmicrosoft" target="_blank" rel="noopener" data-umami-event="Orga : hero rdv">Réserver un échange de 20 min</a>
-      <a class="textlink" href="#comparatif" data-umami-event="Orga : hero comparatif">Essai gratuit ou licence : voir la différence</a>
+      <a class="textlink" href="https://calendly.com/xcelurself/formationsmicrosoft" target="_blank" rel="noopener" data-umami-event="Orga : hero rdv">Réserver un échange de 20 min</a>
     </div>
-    <p class="reassure rv">Essai gratuit : le test de positionnement, jusqu'à 15 stagiaires, sans engagement. Licence : la simulation complète, le suivi de la promo et votre nom. Réponse sous 48 h ouvrées.</p>
+    <p class="reassure rv">Jusqu'à 15 stagiaires, sans engagement. Excel 2021 ou Microsoft 365, sous Windows.</p>
+    <p class="reassure rv"><a class="textlink" href="#comparatif" data-umami-event="Orga : hero comparatif">Et la licence ? À partir de 125 € HT : voir la différence</a></p>
   </div>
-  <aside class="facts rv" aria-label="Contenu en chiffres">
-    <h2>Ce que contient la licence</h2>
-    <div class="fact"><b data-count="35">35</b><span>questions par parcours, environ 60 minutes, qui s'adaptent au niveau de chaque stagiaire</span></div>
-    <div class="fact"><b data-count="145">145</b><span>questions, chacune en deux variantes, pour limiter la copie</span></div>
-    <div class="fact"><b data-count="25">25</b><span>questions pour le test de positionnement, environ 40 minutes, avec la formation conseillée</span></div>
-    <div class="fact"><b>0</b><span>macro, aucun compte à créer : des fichiers .xlsx qui s'ouvrent dans Excel</span></div>
+  <aside class="facts rv" id="essai-etapes" aria-label="L'essai gratuit en trois étapes">
+    <h2>L'essai gratuit en 3 étapes</h2>
+    <div class="fact"><b>1</b><span><strong>Vous demandez l'essai.</strong> Je réponds personnellement sous 48 h ouvrées. Vous recevez ensuite le test et son mode d'emploi.</span></div>
+    <div class="fact"><b>2</b><span><strong>Vos stagiaires passent le test.</strong> Ils m'envoient ensuite leur code résultat (prénom, nom, score et réussite par question) par un formulaire Microsoft Forms.</span></div>
+    <div class="fact"><b>3</b><span><strong>Vous recevez le compte rendu.</strong> Global, détaillé ou les deux, selon votre choix. Nous faisons le point, sans obligation.</span></div>
+    <p class="echange">En échange : un retour d'usage court. Je supprime les codes à la fin de l'essai.</p>
   </aside>
 </header>
 
-<section class="enbref" aria-label="En bref">
+
+
+
+<section id="retours" class="compact">
   <div class="wrap">
-    <dl>
-      <div><dt>Pour qui</dt><dd>Organismes de formation, formateurs, CFA, écoles et entreprises qui forment.</dd></div>
-      <div><dt>Ce que c'est</dt><dd>Un test de positionnement Excel (25 questions, environ 40 minutes) ; avec la licence, la simulation d'entraînement et un tableau de bord formateur. Dans Excel, sans macro.</dd></div>
-      <div><dt>Essai gratuit</dt><dd>Jusqu'à 15 stagiaires, sans engagement.</dd></div>
-      <div><dt>Licence</dt><dd>À partir de 125 € HT (dès 18 € HT par stagiaire avec le pack 25).</dd></div>
-      <div><dt>Ensuite</dt><dd>Je réponds personnellement sous 48 h ouvrées.</dd></div>
-    </dl>
+    <h2 class="t rv">Ils l'ont <em>testé.</em></h2>
+    <p class="sub rv">Trois retours de personnes qui ont essayé l'outil, laissés en commentaire de mon annonce sur LinkedIn.</p>
+    <div class="quotes">
+      <figure class="quote rv">
+        <blockquote><p>« Outil testé et approuvé, à la fois hyper agréable à utiliser et très bien fait ! »</p></blockquote>
+        <figcaption class="who"><img class="av" src="img/temoin-tommy.webp" width="56" height="56" decoding="async" alt="Photo de Tommy Rigault"/><div><b>Tommy Rigault</b><span>Excel Addict</span></div></figcaption>
+      </figure>
+      <figure class="quote rv">
+        <blockquote><p>« Pour l'avoir testé, je peux confirmer que l'outil est vraiment top ! »</p></blockquote>
+        <figcaption class="who"><img class="av" src="img/temoin-jb.webp" width="56" height="56" decoding="async" alt="Photo de Jean-Baptiste Caverne"/><div><b>Jean-Baptiste Caverne</b><span>TutoSurExcel</span></div></figcaption>
+      </figure>
+      <figure class="quote rv">
+        <blockquote><p>« Je confirme que ce test de positionnement est au top ! »</p></blockquote>
+        <figcaption class="who"><img class="av" src="img/temoin-liana.webp" width="56" height="56" decoding="async" alt="Photo de Liana Delapierre"/><div><b>Liana Delapierre</b><span>Uptimis</span></div></figcaption>
+      </figure>
+    </div>
+    <p class="quote-src rv"><a class="textlink" href="https://www.linkedin.com/posts/joffreygros_excel-excel-formationprofessionnelle-ugcPost-7527285334058024960-mdqk" target="_blank" rel="noopener" data-umami-event="Orga : voir le post LinkedIn">Lire les commentaires sur LinkedIn</a></p>
   </div>
 </section>
-<style>.enbref{border-block:1px solid var(--bd);background:var(--white)}.enbref dl{display:grid;grid-template-columns:1.1fr 1.7fr 1fr .8fr 1fr;gap:1rem 1.6rem;padding-block:1.2rem}.enbref dt{font-size:.66rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}.enbref dd{font-size:.86rem;line-height:1.45}@media(max-width:900px){.enbref dl{grid-template-columns:1fr 1fr}.enbref dl>div:nth-child(2){grid-column:1/-1}}@media(max-width:520px){.enbref dl{grid-template-columns:1fr}}</style>
 
 <section id="comparatif">
   <div class="wrap">
@@ -433,7 +447,7 @@ dialog.lb::backdrop{background:rgba(26,23,20,.82)}
 
 <section class="alt" id="parcours">
   <div class="wrap">
-    <h2 class="t rv">Comment ça <em>marche.</em></h2>
+    <h2 class="t rv">Avec la licence, <em>comment ça marche.</em></h2>
     <p class="sub rv">Trois temps, du premier jour de formation jusqu'au bilan de la promo.</p>
     <ol class="steps">
       <li class="step rv"><span class="n" aria-hidden="true">1</span><h3>Positionnez à l'entrée</h3><p>Vos stagiaires passent le test de positionnement, environ 40 minutes. Le bilan donne le niveau estimé et oriente vers la formation qui correspond.</p></li>
@@ -451,7 +465,7 @@ dialog.lb::backdrop{background:rgba(26,23,20,.82)}
 <section id="apercu">
   <div class="wrap">
     <h2 class="t rv">Un vrai parcours, <em>pas un fichier plat.</em></h2>
-    <p class="sub rv">Navigation guidée, difficulté qui s'adapte, bilan, plan de révision et certificat : voici le fichier tel que vos stagiaires l'ouvrent, dans Excel. Zoom sur ce qui le distingue.</p>
+    <p class="sub rv">La simulation, incluse dans la licence. Navigation guidée, difficulté qui s'adapte, bilan, plan de révision et certificat : voici le fichier tel que vos stagiaires l'ouvrent, dans Excel. Zoom sur ce qui le distingue.</p>
     <div class="tour rv" id="visite" aria-label="Visite guidée du fichier">
       <div class="tabs" role="tablist" aria-label="Étapes de la visite">
         <button type="button" role="tab" id="vt0" aria-controls="vview" aria-selected="true" data-umami-event="Orga : visite accueil">1 · Accueil</button>
@@ -532,27 +546,7 @@ dialog.lb::backdrop{background:rgba(26,23,20,.82)}
   </div>
 </section>
 
-<section id="retours">
-  <div class="wrap">
-    <h2 class="t rv">Ils l'ont <em>testé.</em></h2>
-    <p class="sub rv">Trois retours de personnes qui ont essayé l'outil, laissés en commentaire de mon annonce sur LinkedIn.</p>
-    <div class="quotes">
-      <figure class="quote rv">
-        <blockquote><p>« Outil testé et approuvé, à la fois hyper agréable à utiliser et très bien fait ! »</p></blockquote>
-        <figcaption class="who"><img class="av" src="img/temoin-tommy.webp" width="56" height="56" decoding="async" alt="Photo de Tommy Rigault"/><div><b>Tommy Rigault</b><span>Excel Addict</span></div></figcaption>
-      </figure>
-      <figure class="quote rv">
-        <blockquote><p>« Pour l'avoir testé, je peux confirmer que l'outil est vraiment top ! »</p></blockquote>
-        <figcaption class="who"><img class="av" src="img/temoin-jb.webp" width="56" height="56" decoding="async" alt="Photo de Jean-Baptiste Caverne"/><div><b>Jean-Baptiste Caverne</b><span>TutoSurExcel</span></div></figcaption>
-      </figure>
-      <figure class="quote rv">
-        <blockquote><p>« Je confirme que ce test de positionnement est au top ! »</p></blockquote>
-        <figcaption class="who"><img class="av" src="img/temoin-liana.webp" width="56" height="56" decoding="async" alt="Photo de Liana Delapierre"/><div><b>Liana Delapierre</b><span>Uptimis</span></div></figcaption>
-      </figure>
-    </div>
-    <p class="quote-src rv"><a class="textlink" href="https://www.linkedin.com/posts/joffreygros_excel-excel-formationprofessionnelle-ugcPost-7527285334058024960-mdqk" target="_blank" rel="noopener" data-umami-event="Orga : voir le post LinkedIn">Lire les commentaires sur LinkedIn</a></p>
-  </div>
-</section>
+
 
 <style>.cmp-wrap{overflow-x:auto;border:1px solid var(--bd);border-radius:12px;background:var(--white)}.cmp{width:100%;border-collapse:collapse;font-size:.88rem;min-width:560px}.cmp th,.cmp td{padding:.8rem 1rem;text-align:left;border-bottom:1px solid var(--bd);vertical-align:top}.cmp thead th{font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--bg2)}.cmp thead th.lic{background:var(--ink);color:#fff}.cmp tbody th{font-weight:600}.pps{display:block;margin-top:.2rem;font-size:.78rem;color:var(--muted)}.cmp th small{display:block;margin-top:.25rem;font-weight:400;font-size:.8rem;line-height:1.4;color:var(--muted);text-transform:none;letter-spacing:0}.cmp thead th small{font-size:.72rem;font-weight:500;text-transform:none;letter-spacing:0}.cmp thead th.lic small{color:#e8dfd4}.cmp td.y{font-weight:800;color:var(--sage)}.cmp td.n{color:var(--muted)}.cmp td:nth-child(2),.cmp td:nth-child(3),.cmp thead th:nth-child(2),.cmp thead th:nth-child(3){width:24%}.cmp tbody tr:last-child>*{border-bottom:0}.cmp td:nth-child(3){background:rgba(31,122,100,.05)}@media(max-width:700px){.cmp-wrap{overflow:visible;border:0;background:none}.cmp{display:block;min-width:0}.cmp thead{display:none}.cmp tbody{display:grid;gap:.7rem}.cmp tbody tr{display:block;background:var(--white);border:1px solid var(--bd);border-radius:14px;padding:.95rem 1.05rem}.cmp tbody th,.cmp tbody td{display:block;border:0;padding:0;width:auto!important;background:none!important}.cmp tbody th{margin-bottom:.5rem}.cmp tbody td{display:flex;gap:.5rem;padding:.3rem 0;border-top:1px solid var(--bd)}.cmp tbody td::before{flex:none;width:6.2rem;font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);padding-top:.15rem}.cmp tbody td:nth-child(2)::before{content:"Essai gratuit"}.cmp tbody td:nth-child(3)::before{content:"Licence"}}</style>
 
