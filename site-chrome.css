@@ -293,3 +293,7 @@ body:has(.drawer.open) .tt-inj{display:none}}
 /* Contraste : rose plus foncé en petit texte sur fond clair, plus clair sur fond sombre */
 .eyebrow,p.eyebrow{color:#C8205E!important}
 .pilot .pgrp h3,.pilot .pres h3,.lg a{color:#FF7DA6!important}
+/* Menu ferme : ses liens sortent de la navigation au clavier */
+.drawer:not(.open){visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+/* Petit titre rose sur fond sombre : rose eclairci pour la lisibilite */
+.box .eyebrow,.box p.eyebrow,.cta-inner .eyebrow,.cta-inner p.eyebrow{color:#FF5C93!important}

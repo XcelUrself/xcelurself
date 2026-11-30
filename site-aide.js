@@ -47,7 +47,7 @@
   dlg.querySelector('.aide-x').addEventListener('click',function(){dlg.close();});
   fab.addEventListener('click',window.openAide);
   var drawer=document.getElementById('drawer');
-  if(drawer){var d=document.createElement('button');d.type='button';d.className='d-aide';d.setAttribute('data-umami-event','Menu : aide');d.textContent='Une question ? Aide rapide';d.addEventListener('click',function(){if(window.closeD)closeD();window.openAide();});var cta=drawer.querySelector('.d-cta');drawer.insertBefore(d,cta||null);}
+  if(drawer){var d=document.createElement('button');d.type='button';d.className='d-aide';d.setAttribute('data-umami-event','Menu : aide');d.textContent='Une question ? Aide rapide';d.addEventListener('click',function(){if(window.closeD)closeD();var h=document.getElementById('ham');if(h)h.focus({preventScroll:true});window.openAide();});var cta=drawer.querySelector('.d-cta');drawer.insertBefore(d,cta||null);}
 })();
 
 /* Flèche « remonter » : ajoutée sur les pages qui n'en ont pas */
@@ -80,4 +80,33 @@
     var u=a.getAttribute('href').split('?')[0];
     a.setAttribute('href',u+'?origine='+encodeURIComponent((src?src+'>':'')+page+'.'+slug(a.getAttribute('data-umami-event'))));
   });
+})();
+
+/* Acces direct au contenu, pour la navigation au clavier */
+(function(){
+  var main=document.querySelector('main,[role=main]');if(!main)return;
+  if(!main.id)main.id='contenu';main.setAttribute('tabindex','-1');
+  var st=document.createElement('style');st.textContent='.evit{position:fixed;left:.5rem;top:.5rem;z-index:1000;padding:.8rem 1.2rem;background:#2b2724;color:#fff;font:700 .85rem Montserrat,sans-serif;border-radius:4px;transform:translateY(-200%)}.evit:focus{transform:none;outline:3px solid #FE3A7E;outline-offset:2px}main:focus,[role=main]:focus{outline:none}';document.head.appendChild(st);
+  var a=document.createElement('a');a.className='evit';a.href='#'+main.id;a.textContent='Aller au contenu';
+  a.addEventListener('click',function(e){e.preventDefault();main.focus({preventScroll:true});main.scrollIntoView();});
+  document.body.insertBefore(a,document.body.firstChild);
+})();
+/* Menu mobile ouvert : le clavier reste dans le menu, puis revient au bouton */
+(function(){
+  var drawer=document.getElementById('drawer'),ham=document.getElementById('ham');if(!drawer||!ham)return;
+  var mis=[],ouvert=false;
+  new MutationObserver(function(){
+    var o=drawer.classList.contains('open');if(o===ouvert)return;ouvert=o;
+    if(o){
+      Array.prototype.forEach.call(document.body.children,function(el){
+        if(el===drawer||el.contains(ham)||el.inert||/^(SCRIPT|STYLE|DIALOG)$/.test(el.tagName))return;
+        el.inert=true;mis.push(el);
+      });
+      var premier=drawer.querySelector('a,button');if(premier)premier.focus({preventScroll:true});
+    }else{
+      mis.forEach(function(el){el.inert=false;});mis=[];
+      var f=document.activeElement;
+      if(!document.querySelector('dialog[open]')&&(!f||f===document.body||drawer.contains(f)))ham.focus({preventScroll:true});
+    }
+  }).observe(drawer,{attributes:true,attributeFilter:['class']});
 })();
