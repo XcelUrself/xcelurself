@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Formule Excel pour calculer ses cotisations Urssaf (micro-entreprise)</title>
+<meta name="description" content="Une formule Excel testée pour calculer ce que tu dois mettre de côté pour l'Urssaf à chaque paiement encaissé : deux tableaux structurés et le total du mois."/>
+<meta name="robots" content="index, follow, max-image-preview:large"/>
+<link rel="canonical" href="https://xcelurself.github.io/xcelurself/formule-excel-cotisations-urssaf.html"/>
+<meta property="og:type" content="article"/>
+<meta property="og:title" content="Formule Excel pour calculer ses cotisations Urssaf (micro-entreprise)"/>
+<meta property="og:description" content="Les deux tableaux et la formule qui calculent ce qui part à l\'Urssaf à chaque paiement."/>
+<meta property="og:url" content="https://xcelurself.github.io/xcelurself/formule-excel-cotisations-urssaf.html"/>
+<meta property="og:locale" content="fr_FR"/>
+<meta property="og:site_name" content="XcelUrself"/>
+<meta property="og:image" content="https://xcelurself.github.io/xcelurself/og-xcelurself.png"/>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Formule Excel pour calculer ses cotisations Urssaf en micro-entreprise","author":{"@type":"Person","name":"Joffrey Gros"},"datePublished":"2026-12-02","dateModified":"2026-12-02","inLanguage":"fr","mainEntityOfPage":"https://xcelurself.github.io/xcelurself/formule-excel-cotisations-urssaf.html"}
+</script>
+<link rel="preload" href="fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="stylesheet" href="fonts/fonts.css"/>
+<style>
+:root{
+  --bg:#FAF6F1;--bg2:#F3EDE5;--bg3:#ECE4DA;
+  --ink:#2b2724;--ink2:#404040;--muted:#655d55;
+  --or1:#FE3A7E;--or2:#FE3A7E;--or3:#D92A66;
+  --grad:#FE3A7E;
+  --gradr:#B01C53;
+  --bd:rgba(28,24,21,.1);--bda:rgba(254,58,126,.18);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Montserrat',sans-serif;font-size:15px;line-height:1.7;overflow-x:hidden;font-weight:400}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:none}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+nav,main,footer{position:relative;z-index:1}
+
+/* NAV (identique à la page d'accueil) */
+nav{position:sticky;top:0;z-index:650;background:rgba(250,248,245,.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--bd)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;max-width:1160px;margin:0 auto;padding:.8rem clamp(1.25rem,5vw,4rem)}
+.nav-logo{font-size:1.4rem;font-weight:800;letter-spacing:.02em;color:var(--ink);flex-shrink:0}
+.nav-logo span,.footer-logo span{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.nav-links{display:flex;gap:1.8rem}
+.nav-links a{font-size:.75rem;font-weight:600;letter-spacing:.04em;color:var(--ink2);transition:color .2s}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{background:var(--grad);color:#fff;font-weight:700;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;padding:.55rem 1.3rem;border-radius:100px;transition:all .2s;flex-shrink:0;box-shadow:0 3px 12px rgba(254,58,126,.2)}
+.nav-cta:hover{box-shadow:0 6px 20px rgba(254,58,126,.3);transform:translateY(-1px)}
+
+/* ARTICLE */
+.wrap{max-width:760px;margin:0 auto;padding:clamp(2rem,5vw,3.5rem) clamp(1.25rem,5vw,2rem) 4.5rem}
+.back{font-size:.72rem;font-weight:700;letter-spacing:.06em;color:var(--ink)}
+.back:hover{text-decoration:underline;text-underline-offset:3px}
+.eyebrow{font-size:.6875rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);display:flex;align-items:center;gap:.7rem;margin:2rem 0 1rem}
+.eyebrow::before{content:'';width:1.8rem;height:1.5px;background:var(--grad);flex-shrink:0}
+h1{font-family:'Montserrat',sans-serif;font-size:clamp(2.1rem,6.4vw,3.6rem);font-weight:900;line-height:.98;letter-spacing:-.03em;margin-bottom:1.6rem}
+h1 .l1{display:block;color:var(--ink)}
+h1 .l2{display:block;font-style:italic;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;padding-right:.1em}
+h1 .l3{display:block;color:var(--or1)}
+.lead{font-size:1rem;line-height:1.85;color:var(--ink2);max-width:640px}
+.meta{margin-top:1.2rem;font-size:.7rem;font-weight:600;letter-spacing:.04em;color:var(--muted)}
+h2{font-family:'Cormorant Garamond',serif;font-size:clamp(1.7rem,3.4vw,2.3rem);font-weight:700;line-height:1.08;margin:3rem 0 .9rem;color:var(--ink)}
+h2 em{font-style:italic;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;padding-right:.08em}
+p{color:var(--ink2);margin-bottom:1rem;line-height:1.85}
+p strong,li strong{color:var(--ink);font-weight:700}
+a.in{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.formule{margin:1.6rem 0;padding:1.3rem 1.5rem;background:rgba(254,58,126,.08);border:1px solid var(--bda);border-left:4px solid var(--or2);border-radius:0 14px 14px 0;font-weight:700;font-size:1.02rem;color:var(--ink);line-height:1.6}
+.tablewrap{overflow-x:auto;margin:1.4rem 0 .8rem;border:1px solid var(--bd);border-radius:14px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{padding:.8rem 1rem;text-align:left;border-bottom:1px solid var(--bd);color:var(--ink2)}
+th{font-size:.6875rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);background:var(--bg2)}
+td.n,th.n{text-align:right;white-space:nowrap}
+td.n{font-weight:700;color:var(--ink)}
+tbody tr:last-child td{border-bottom:0}
+tfoot td{font-weight:800;color:var(--ink);background:var(--bg2);border-bottom:0;border-top:1px solid var(--bd)}
+tfoot td.n{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;border-top:0}
+.note{font-size:.78rem;color:var(--muted);line-height:1.75;margin-top:.6rem}
+.note a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+ul.err{margin:1rem 0 1.2rem;display:grid;gap:.7rem}
+ul.err li{position:relative;padding:1rem 1.2rem 1rem 3.1rem;background:#fff;border:1px solid var(--bd);border-radius:14px;color:var(--ink2);line-height:1.7;counter-increment:e}
+ul.err{counter-reset:e}
+ul.err li::before{content:counter(e);position:absolute;left:1.1rem;top:.95rem;width:1.4rem;height:1.4rem;border-radius:50%;background:var(--grad);color:#fff;font-size:.7rem;font-weight:800;display:flex;align-items:center;justify-content:center}
+.box{margin:2.4rem 0 1.5rem;padding:clamp(1.6rem,4vw,2.4rem);background:var(--ink);border-radius:22px;position:relative;overflow:hidden}
+.box::before{content:'';position:absolute;top:-40%;right:-10%;width:60%;height:140%;background:none;pointer-events:none}
+.box>*{position:relative}
+.box .eyebrow{margin-top:0;color:#f6a07a}
+.box h3{font-family:'Cormorant Garamond',serif;font-size:clamp(1.7rem,3.6vw,2.3rem);font-weight:700;line-height:1.05;color:var(--bg);margin-bottom:.8rem}
+.box p{color:rgba(250,248,245,.72);font-size:.9rem;max-width:520px}
+.btn{display:inline-flex;align-items:center;gap:.5rem;font-family:'Montserrat',sans-serif;font-weight:700;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;border-radius:100px;padding:.9rem 1.8rem;transition:all .22s;cursor:pointer;background:var(--grad);color:#fff;box-shadow:0 4px 18px rgba(254,58,126,.3)}
+.btn:hover{background:var(--gradr);box-shadow:0 8px 26px rgba(254,58,126,.4);transform:translateY(-2px)}
+.legal{font-size:.74rem;line-height:1.8;color:var(--muted);margin-top:2rem;padding-top:1.4rem;border-top:1px solid var(--bd)}
+
+/* FOOTER (identique à la page d'accueil) */
+footer{background:var(--ink);padding:2.5rem clamp(1.25rem,5vw,4rem)}
+.footer-inner{max-width:1160px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.2rem}
+.footer-logo{font-size:1.3rem;font-weight:800;color:var(--bg)}
+.footer-links{display:flex;gap:1.5rem;flex-wrap:wrap}
+.footer-links a{font-size:.78rem;font-weight:600;color:rgba(250,248,245,.72);transition:color .2s}
+.footer-links a:hover{color:#fff}
+.footer-copy{width:100%;text-align:center;font-size:.74rem;line-height:1.5;color:rgba(250,248,245,.62);margin-top:.9rem}
+@media(min-width:801px){footer{padding-right:clamp(5rem,8vw,6rem)}}
+
+@media(max-width:800px){.nav-links{display:none}.footer-inner{flex-direction:column;align-items:center;text-align:center}.footer-links{justify-content:center}}
+@media(max-width:480px){h1 .l3{-webkit-text-stroke:0}.nav-cta{padding:.5rem 1rem}th,td{padding:.7rem .7rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* ===== Palette signature + accessibilité (alignée sur l'accueil) ===== */
+.btn-primary,.nav-cta,.drawer .d-cta,.mbar-main,.tag.fill,.cstep i{color:#1a1714!important}
+.btn-primary:hover,.nav-cta:hover{background:#1a1714!important;color:#fff!important}
+.xu-msg.user{color:#1a1714!important}
+.nav-logo span,.footer-logo span{background:none!important;-webkit-text-fill-color:currentColor!important;color:#FE3A7E!important}
+:focus-visible{outline:3px solid #1a1714;outline-offset:3px;border-radius:4px}
+footer :focus-visible,.cta-final :focus-visible{outline-color:#fff}
+
+.carnets-new,.nav-links a.nav-hl,.nav-links a.nav-hl:hover{color:#1a1714!important}
+.btn,.btn:hover{color:#1a1714!important}
+.btn:hover{background:#1a1714!important;color:#fff!important}
+tfoot td,tfoot .n{color:#1a1714}
+/* ===== Un seul rose (aligné sur l'accueil) ===== */
+.fiq .plus,.cbox.paid li::before{color:var(--or1)}
+.btn-outline:hover,.card-btn:hover{color:#1a1714}
+
+
+@media(max-width:480px){.nav-cta .hide-s{display:none}.nav-cta{display:inline-flex;align-items:center;min-height:44px;padding:0 1.1rem}}
+@media(max-width:700px){nav a,footer a,.back{min-height:44px;display:inline-flex;align-items:center}}
+
+.code{margin:1.2rem 0 1.4rem;padding:1.05rem 1.25rem;background:#fff;border:1px solid var(--bd);border-left:4px solid var(--or2);border-radius:0 14px 14px 0;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82rem;line-height:1.7;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin:1.2rem 0 1.4rem}
+.compare>div{padding:1rem 1.2rem;background:#fff;border:1px solid var(--bd);border-radius:14px}
+.compare .lab{display:block;font-size:.6875rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem}
+.compare p{margin:0;font-size:.92rem}
+.step{font-size:.6875rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);margin:2.4rem 0 .4rem;display:flex;align-items:center;gap:.7rem}
+.step::before{content:'';width:1.8rem;height:1.5px;background:var(--grad);flex-shrink:0}
+h3.sub{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;line-height:1.15;margin:0 0 .7rem;color:var(--ink)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.84em;background:var(--bg3);padding:.08em .35em;border-radius:5px;color:var(--ink)}
+tfoot td.n{background:var(--bg2);-webkit-text-fill-color:#B01C53;color:#B01C53}
+@media(max-width:600px){.compare{grid-template-columns:1fr}}
+</style>
+<!-- Mesure d'audience Umami : sans cookie, aucune bannière requise (même site que la page d'accueil). -->
+<script>
+(function(){var id='60f60fb4-a75b-4e22-bbfb-832064c7c8a5';
+var sc=document.createElement('script');sc.defer=true;sc.src='https://cloud.umami.is/script.js';sc.setAttribute('data-website-id',id);document.head.appendChild(sc);})();
+</script>
+<link rel="stylesheet" href="site-chrome.css"/>
+</head>
+<body>
+
+<div class="drawer" id="drawer" aria-modal="true" role="dialog" aria-label="Navigation">
+  <a href="index.html" onclick="closeD()">Accueil</a>
+  <a href="simulation-excel-organismes.html" onclick="closeD()">Organismes &amp; formateurs</a>
+  <a href="entreprises.html" onclick="closeD()">Entreprises</a>
+  <a href="formations.html" onclick="closeD()">Formations vidéo</a>
+  <a href="modeles-excel.html" onclick="closeD()">Modèles Excel</a>
+  <a href="a-propos.html" onclick="closeD()">À propos</a>
+  <a data-umami-event="Nav : test gratuit (menu)" class="d-cta" href="https://tally.so/r/8NxRJY" target="_blank" rel="noopener" onclick="closeD()">Essai gratuit</a>
+</div>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="index.html">Xcel<span>Urself</span></a>
+    <ul class="nav-links">
+      <li><a href="simulation-excel-organismes.html" data-umami-event="Nav Organismes &amp; formateurs">Organismes &amp; formateurs</a></li>
+      <li><a href="entreprises.html" data-umami-event="Nav Entreprises">Entreprises</a></li>
+      <li><a href="formations.html" data-umami-event="Nav Formations vidéo">Formations vidéo</a></li>
+      <li><a href="modeles-excel.html" class="is-active" aria-current="page" data-umami-event="Nav Modèles Excel">Modèles Excel</a></li>
+      <li><a href="a-propos.html" data-umami-event="Nav À propos">À propos</a></li>
+    </ul>
+    <a data-umami-event="Nav : test gratuit" class="nav-cta" href="https://tally.so/r/8NxRJY" target="_blank" rel="noopener">Essai gratuit</a>
+    <button class="hamburger" id="ham" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+<a class="back" href="index.html">← Retour à XcelUrself</a>
+<p class="eyebrow">Micro-entrepreneur · Excel</p>
+<h1>
+  <span class="l1">Formule Excel</span>
+  <span class="l2">pour calculer ses</span>
+  <span class="l3">cotisations Urssaf</span>
+</h1>
+<p class="lead">Tu encaisses un paiement. Tu ouvres Excel. Et tu refais le calcul de tête. Ce n'est pas juste une perte de temps : c'est le moyen le plus sûr de se tromper de taux un mois sur deux. À l'issue de cet article, tu seras capable de construire un tableau qui calcule, pour chaque paiement, ce qui part à l'Urssaf.</p>
+<p class="meta">Par Joffrey Gros · Mis à jour le 2 décembre 2026 · 5 min de lecture</p>
+
+<h2>Le principe, <em>en une phrase</em></h2>
+<p>Les cotisations se calculent sur ce que tu as <strong>encaissé</strong>, pas sur ce que tu as facturé. Une facture émise en novembre et payée en décembre compte en décembre.</p>
+<p>Pour le raisonnement complet, et le choix entre réserver à chaque paiement ou lisser sur l'année, lis d'abord <a class="in" href="provision-urssaf.html">Combien mettre de côté pour l'Urssaf</a>. Ici, on construit l'outil.</p>
+
+<h2>Le cas de <em>départ</em></h2>
+<p>Tu es formateur ou consultant, en profession libérale non réglementée. Un client te paie 3 000 €.</p>
+<div class="tablewrap">
+<table>
+  <thead><tr><th>Étape</th><th>Calcul</th><th class="n">Résultat</th></tr></thead>
+  <tbody>
+    <tr><td>Cotisations</td><td>3 000 € × 25,6 %</td><td class="n">768 €</td></tr>
+    <tr><td>Formation professionnelle</td><td>3 000 € × 0,2 %</td><td class="n">6 €</td></tr>
+  </tbody>
+  <tfoot><tr><td>À mettre de côté</td><td>Il te reste 2 226 €</td><td class="n">774 €</td></tr></tfoot>
+</table>
+</div>
+<p class="note">Taux 2026 à vérifier sur <a href="https://www.autoentrepreneur.urssaf.fr" rel="noopener" target="_blank">autoentrepreneur.urssaf.fr</a> avant de t'en servir. Ce calcul ne tient pas compte de l'ACRE ni du versement libératoire de l'impôt.</p>
+
+<h2>Avant, après : <em>où vit le taux</em></h2>
+<div class="compare">
+  <div><span class="lab">Avant</span><p>Le taux est écrit dans chaque formule :</p><p><code>=D2*0,258</code></p></div>
+  <div><span class="lab">Après</span><p>Le taux est lu dans un tableau. Quand il change, tu modifies une seule cellule.</p></div>
+</div>
+<p>La première version marche, jusqu'au jour où le taux change, ou jusqu'au jour où tu as deux activités. Il faut alors réécrire toutes les formules.</p>
+
+<p class="step">01 | Le tableau Taux</p>
+<h3 class="sub">Une ligne par activité</h3>
+<div class="tablewrap">
+<table>
+  <thead><tr><th>Activité</th><th class="n">Cotisations</th><th class="n">CFP</th><th class="n">Total</th></tr></thead>
+  <tbody>
+    <tr><td>Vente</td><td class="n">12,3 %</td><td class="n">0,1 %</td><td class="n">12,4 %</td></tr>
+    <tr><td>Services commerciaux (BIC)</td><td class="n">21,2 %</td><td class="n">0,1 %</td><td class="n">21,3 %</td></tr>
+    <tr><td>Profession libérale (BNC)</td><td class="n">25,6 %</td><td class="n">0,2 %</td><td class="n">25,8 %</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Sélectionne ton tableau et donne-lui le nom <strong>Taux</strong> (onglet Création de tableau, case « Nom du tableau »). Dans la colonne Total, écris :</p>
+<div class="code">=Taux[@Cotisations]+Taux[@CFP]</div>
+
+<p class="step">02 | Le tableau Encaissements</p>
+<h3 class="sub">Une ligne par paiement</h3>
+<p>Quatre colonnes à saisir : <strong>Date</strong>, <strong>Client</strong>, <strong>Activité</strong>, <strong>Montant</strong>. Nomme ce tableau <strong>Encaissements</strong>.</p>
+<p>Une colonne = une information. Une ligne = un paiement.</p>
+
+<p class="step">03 | La formule qui calcule</p>
+<h3 class="sub">Ce qu'il faut mettre de côté</h3>
+<p>Ajoute une colonne « À mettre de côté » et écris :</p>
+<div class="code">=Encaissements[@Montant]*INDEX(Taux[Total];EQUIV(Encaissements[@Activité];Taux[Activité];0))</div>
+<p>En clair : Excel cherche ton activité dans le tableau Taux, récupère le taux total, et le multiplie par le montant.</p>
+<p>Ajoute ensuite la colonne « Reste pour toi » :</p>
+<div class="code">=Encaissements[@Montant]-Encaissements[@[À mettre de côté]]</div>
+
+<p class="step">04 | Le total du mois</p>
+<h3 class="sub">La somme à virer sur ton compte de provision</h3>
+<p>Dans une cellule à part, saisis le premier jour du mois (par exemple 01/11/2026). Dans la cellule d'à côté :</p>
+<div class="code">=SOMME.SI.ENS(Encaissements[À mettre de côté];Encaissements[Date];"&gt;="&amp;H2;Encaissements[Date];"&lt;"&amp;MOIS.DECALER(H2;1))</div>
+<p>Remplace <code>H2</code> par la cellule où tu as saisi le mois. Le résultat est le montant à mettre de côté pour ce mois-là.</p>
+
+<h2><em>Se tester</em></h2>
+<p>Saisis trois paiements, tous en novembre :</p>
+<div class="tablewrap">
+<table>
+  <thead><tr><th>Activité</th><th class="n">Montant</th><th class="n">Tu dois lire</th></tr></thead>
+  <tbody>
+    <tr><td>Profession libérale (BNC)</td><td class="n">1 200 €</td><td class="n">309,60 €</td></tr>
+    <tr><td>Profession libérale (BNC)</td><td class="n">3 000 €</td><td class="n">774 €</td></tr>
+    <tr><td>Services commerciaux (BIC)</td><td class="n">800 €</td><td class="n">170,40 €</td></tr>
+  </tbody>
+  <tfoot><tr><td>Total du mois</td><td class="n">5 000 €</td><td class="n">1 254 €</td></tr></tfoot>
+</table>
+</div>
+<p>Si tu obtiens ces chiffres, ta formule est bonne. Si ce n'est pas le cas, regarde d'abord l'orthographe de l'activité : elle doit être identique dans les deux tableaux.</p>
+
+<div class="box">
+  <p class="eyebrow">Calculateur gratuit</p>
+  <h3>Tu veux le fichier tout prêt ?</h3>
+  <p>Tu choisis ton activité, tu saisis ce que tu as encaissé, et tu vois ce qui part à l'Urssaf avant de le dépenser.</p>
+  <a class="btn" href="calculateur-urssaf-auto-entrepreneur-excel-gratuit.html" data-umami-event="Article formule Excel vers calculateur">Recevoir le calculateur gratuit →</a>
+</div>
+
+<p class="note">PS : les montants de cet article sont fictifs. Seuls les taux sont réels.</p>
+<p class="note" style="margin-top:1.4rem">À lire aussi : <a href="provision-urssaf.html">Combien mettre de côté pour l'Urssaf</a> · <a href="plafond-micro-entreprise.html">Plafond de chiffre d'affaires de la micro-entreprise</a> · <a href="declaration-urssaf-mensuelle-trimestrielle.html">Déclaration Urssaf : mensuelle ou trimestrielle</a></p>
+
+<p class="legal">Article rédigé par Joffrey Gros, formateur Excel et micro-entrepreneur. Informations générales, non constitutives d'un conseil comptable ou juridique : vérifie toujours les taux en vigueur auprès de l'Urssaf (autoentrepreneur.urssaf.fr).</p>
+</div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Xcel<span>Urself</span></div>
+    <div class="footer-links">
+      <a data-umami-event="Clic Tuto.com" href="https://fr.tuto.com/formateur/xcelurself.htm?cc=eugRnv" target="_blank" rel="noopener">Mes Tutos</a>
+      <a href="https://www.linkedin.com/in/joffreygros/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://youtube.com/@xcelurself" target="_blank" rel="noopener">YouTube</a>
+      <a data-umami-event="Clic fiche Google" href="https://www.google.com/maps?cid=15611318212969512058" target="_blank" rel="noopener">Avis Google</a>
+      <a href="avis.html">Avis clients</a>
+      <a href="index.html#faq">FAQ</a>
+    </div>
+  </div>
+  <div class="ft-legal">
+    <button class="ft-toggle" type="button" aria-expanded="false" aria-controls="legal">Mentions légales, CGV et confidentialité <span aria-hidden="true">+</span></button>
+    <div id="legal" hidden><section id="legal-mentions" class="lg"><h3>Mentions légales</h3>
+    <p><strong>Éditeur du site :</strong> Joffrey GROS, Micro Entreprise, immatriculée sous le n° SIRET 83914848300010, dont le siège social est situé à Soultz Haut-Rhin. Responsable de la publication : Joffrey GROS. Contact : mr.grosj@gmail.com · 06 19 65 69 86.</p>
+     <p><strong>Propriété intellectuelle :</strong> L'ensemble des contenus de ce site (textes, vidéos, visuels, marque "XcelUrself") est protégé par le droit d'auteur. Toute reproduction sans autorisation est interdite.</p></section><section id="legal-cgv" class="lg"><h3>Conditions Générales de Vente (résumé)</h3>
+    <p>Les formations vendues sur ce site sont proposées via la plateforme tierce Tuto.com, qui assure la transaction, la facturation et l'accès au contenu. Les CGV applicables à l'achat sont celles de Tuto.com, consultables sur leur site. <strong>Droit de rétractation :</strong> conformément à l'article L221-28 13° du Code de la consommation, le droit de rétractation ne peut être exercé pour les contenus numériques fournis sur support immatériel dont l'exécution a commencé après accord préalable exprès du consommateur et renoncement express à son droit de rétractation. <strong>Accès :</strong> l'accès aux formations est consenti à vie, sous réserve du maintien en activité du formateur et de la plateforme hôte.</p></section><section id="legal-confid" class="lg"><h3>Politique de confidentialité &amp; cookies (RGPD)</h3>
+    <p><strong>Données collectées :</strong> ce site ne dépose aucun cookie. La mesure d'audience est assurée par Umami, un outil sans cookie qui ne collecte aucune donnée personnelle (statistiques agrégées et anonymes). Si vous demandez la fiche mémo ou le calculateur gratuit, votre adresse e-mail est recueillie via un formulaire (Tally pour la fiche, Brevo pour le calculateur) et utilisée uniquement pour vous envoyer la fiche ou le calculateur, puis, pour le calculateur, quelques e-mails (désinscription en un clic) ; vous pouvez demander sa suppression à tout moment. Les achats sont gérés par Tuto.com, selon sa propre politique de confidentialité. Conformément au RGPD, vous disposez d'un droit d'accès, de rectification, d'opposition et d'effacement de vos données, exerçable auprès de mr.grosj@gmail.com. Détail (demandes par formulaire, codes résultat de l'essai gratuit, durées de conservation, CNIL) : <a href="confidentialite.html">page Confidentialité</a>.</p>
+    <p><strong>Médiation de la consommation :</strong> conformément à l'article L. 616-1 du Code de la consommation, en cas de litige non résolu directement, le consommateur peut recourir gratuitement à un médiateur de la consommation. Coordonnées du médiateur compétent disponibles sur demande.</p></section></div>
+  </div>
+  <p class="footer-copy">© 2026 XcelUrself · Joffrey Gros · Formateur sur les outils Microsoft · Non affilié à Microsoft ni à l'Urssaf · Tous droits réservés</p>
+</footer>
+
+
+<button id="totop" type="button" aria-label="Remonter en haut de la page" data-umami-event="Remonter en haut"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button>
+<style>
+#totop{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:var(--fab-b,18px);z-index:850;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#2b2724;color:#fff;border:2px solid #fff;cursor:pointer;box-shadow:0 8px 22px rgba(28,24,21,.28);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s ease,transform .3s cubic-bezier(.23,1,.32,1),bottom .3s cubic-bezier(.23,1,.32,1),visibility 0s linear .3s}
+#totop.show{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+#totop:active{transform:scale(.94)}
+#totop:focus-visible{outline:3px solid #FE3A7E;outline-offset:3px}
+@media (hover:hover) and (pointer:fine){#totop:hover{background:#FE3A7E;color:#1a1714}}
+@media (min-width:801px){#totop{right:24px;bottom:calc(var(--fab-b,18px) + 64px)}}
+@media (prefers-reduced-motion:reduce){#totop{transition:none}}
+</style>
+<script>
+(function(){
+  var b=document.getElementById('totop');if(!b)return;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches,last=window.scrollY,up=false,idle=null,tick=false;
+  function bar(){
+    var m=document.getElementById('mbar')||document.querySelector('.mbar'),h=0;
+    if(m){var cs=getComputedStyle(m),r=m.getBoundingClientRect();if(cs.display!=='none'&&cs.visibility!=='hidden'&&r.top<innerHeight-2)h=innerHeight-r.top;}
+    document.documentElement.style.setProperty('--fab-b',(Math.round(h)+16)+'px');
+  }
+  function upd(){
+    tick=false;
+    var y=window.scrollY,vh=window.innerHeight,doc=document.documentElement.scrollHeight;
+    if(y>last+6)up=false;else if(y<last-6)up=true;
+    last=y;
+    var far=y>vh*1.2,nearEnd=y+vh>doc-vh*1.4,wide=window.innerWidth>800;
+    b.classList.toggle('show',far&&(wide||up||nearEnd));
+    clearTimeout(idle);
+    if(far&&!wide&&!nearEnd)idle=setTimeout(function(){b.classList.remove('show')},3200);
+    bar();
+  }
+  window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});
+  window.addEventListener('resize',upd);
+  b.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+    var t=document.querySelector('a,button');if(t&&t!==b)setTimeout(function(){try{t.focus({preventScroll:true});}catch(e){}},reduce?0:600);
+  });
+  upd();
+})();
+</script>
+<script src="site-chrome.js" defer></script>
+<script src="site-legal.js" defer></script>
+<script src="site-aide.js" defer></script>
+</body>
+</html>
