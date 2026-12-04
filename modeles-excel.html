@@ -1011,15 +1011,15 @@ var sc=document.createElement('script');sc.defer=true;sc.src='https://cloud.umam
 <!-- FICHE MÉMO (aimant à prospects) — Formulaire Tally : https://tally.so/r/NpkDJW -->
 <section id="boutique" class="mc">
   <div class="mc-in">
-    <div class="mc-head r">
-      <h1>Formateur Excel :<br/><em>des outils construits pour votre métier</em></h1>
-      <p>Un exemple rempli pour comprendre, une version vierge pour démarrer. Prix TTC affichés sur Etsy pour un achat en France. <a class="mc-det" href="a-propos.html" data-umami-event="Modeles a propos">À propos de Joffrey Gros</a></p>
+    <div class="mc-top">
+      <h1>Modèles Excel par métier</h1>
+      <p>Construits par un formateur Excel. Choisissez le vôtre.</p>
+      <nav class="mc-jump" aria-label="Choisir un métier">
+        <a href="#micro-entrepreneurs" class="on">Micro-entrepreneurs</a>
+        <a href="#rh-paie">RH et paie</a>
+        <a href="#photographes-mariage">Photographes</a>
+      </nav>
     </div>
-    <nav class="mc-jump" aria-label="Choisir un métier">
-      <a href="#micro-entrepreneurs">Micro-entrepreneurs</a>
-      <a href="#rh-paie">RH et paie</a>
-      <a href="#photographes-mariage">Photographes</a>
-    </nav>
     <div class="mc-sec" id="micro-entrepreneurs">
       <h2>Micro-entrepreneurs</h2>
     <div class="mc-grid">
@@ -1098,8 +1098,17 @@ var sc=document.createElement('script');sc.defer=true;sc.src='https://cloud.umam
       </a>
     </div>
     </div>
+    <p class="mc-legal">Un exemple rempli pour comprendre, une version vierge pour démarrer. Prix TTC affichés sur Etsy pour un achat en France. <a class="mc-det" href="a-propos.html" data-umami-event="Modeles a propos">À propos de Joffrey Gros</a></p>
   </div>
-</section><style>.mc-jump{display:flex;flex-wrap:wrap;gap:.6rem;position:static;background:none;border:0;backdrop-filter:none}.mc-jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 1.2rem;border:1.5px solid var(--ink);border-radius:100px;font-size:.8rem;font-weight:700;color:var(--ink);background:var(--white)}.mc-jump a:hover{background:var(--ink);color:#fff}.mc-sec{margin-top:3.5rem;scroll-margin-top:90px}.mc-sec>h2{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:clamp(1.8rem,3.6vw,2.4rem);line-height:1.1;margin-bottom:1.1rem}.mc-head h1{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:clamp(2.2rem,5vw,3.5rem);line-height:1.05}.mc-head h1 em{font-style:italic;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}</style>
+</section><style>.mc-top{text-align:center}.mc-top h1{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.05}.mc-top p{color:var(--ink2);margin:.6rem 0 1.6rem}.mc-jump{display:inline-flex;position:static;background:var(--ink);border:0;border-radius:100px;padding:.35rem;backdrop-filter:none;max-width:100%}.mc-jump a{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:0 1.5rem;border-radius:100px;font-size:.85rem;font-weight:700;color:#fff}.mc-jump a.on{background:#fff;color:var(--ink)}@media(max-width:600px){.mc-jump a{padding:0 .7rem;font-size:.7rem}}.mc-legal{margin-top:2.5rem;text-align:center;font-size:.8rem;color:var(--ink2)}.mc-sec{margin-top:3.5rem;scroll-margin-top:90px}.mc-sec>h2{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:clamp(1.8rem,3.6vw,2.4rem);line-height:1.1;margin-bottom:1.1rem}</style>
+<script>
+/* la pastille blanche suit la section affichée */
+(function(){
+  var l=document.querySelectorAll('.mc-jump a');
+  var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)l.forEach(function(a){a.classList.toggle('on',a.hash==='#'+e.target.id)});});},{rootMargin:'-30% 0px -65% 0px'});
+  l.forEach(function(a){o.observe(document.querySelector(a.hash));});
+})();
+</script>
 </main>
 
 <footer>
