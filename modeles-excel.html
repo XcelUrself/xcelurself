@@ -1444,7 +1444,7 @@ document.querySelectorAll('.tc-text').forEach(function(p){
   var end=Date.parse(c.getAttribute('data-deadline'));
   function done(){
     c.hidden=true;
-    document.querySelectorAll('.mc-promo,.mc-old').forEach(function(e){e.remove();});
+    c.closest('.mc-card').querySelectorAll('.mc-promo,.mc-old').forEach(function(e){e.remove();});
     var b=document.querySelector('.mc-card .mc-price b'); if(b&&/47,04/.test(b.textContent)) b.textContent='58,80 €';
     clearInterval(timer);
   }
