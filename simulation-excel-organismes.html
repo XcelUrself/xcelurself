@@ -442,7 +442,7 @@ dialog.lb::backdrop{background:rgba(26,23,20,.82)}
       <tr><th scope="row">145 questions, chacune en deux variantes, pour limiter la copie</th><td class="n">—</td><td class="y">Incluses</td></tr>
       <tr><th scope="row">Avec le nom de votre organisme<small>Il apparaît en mention « Licence : … » dans le fichier, et votre logo peut remplacer ma photo. Mon nom et XcelUrself y restent.</small></th><td class="n">—</td><td class="y">Oui</td></tr>
       <tr><th scope="row">Mises à jour et assistance par e-mail<small>Une question, une réponse de moi, pendant toute la licence.</small></th><td class="n">—</td><td class="y">Pendant la licence</td></tr>
-      <tr><th scope="row">Nombre de stagiaires</th><td>15 au plus, une session</td><td>5, 10, 25 ou illimité, selon la formule (un fichier tableau de bord reçoit jusqu'à 300 codes ; au-delà, utilisez un autre fichier)</td></tr>
+      <tr><th scope="row">Nombre de stagiaires</th><td>15 au plus, une session</td><td>5, 10, 25 ou jusqu'à 100 par an, selon la formule</td></tr>
       <tr><th scope="row">Prix</th><td><b>Gratuit</b>, en échange d'un retour d'usage court et des codes résultat de vos stagiaires</td><td>À partir de 125 € HT</td></tr>
     </tbody></table></div>
     <p class="note rv">Prérequis de l'essai : Excel 2021 ou Microsoft 365, sous Windows. À la fin de l'essai, je vous propose la formule qui correspond à votre volume.</p>
@@ -545,7 +545,7 @@ dialog.lb::backdrop{background:rgba(26,23,20,.82)}
       <div class="item rv"><b>Moins de saisie, aucune copie à corriger à la main</b><span>Chaque stagiaire vous envoie son code, vous le collez dans le tableau de bord. Vous obtenez les résultats par stagiaire, la vue du groupe et les notions à travailler en priorité.</span></div>
       <div class="item rv"><b>Des éléments à joindre à votre suivi</b><span>Un rapport d'une page, à imprimer ou à exporter en PDF, présente les résultats du groupe pour votre financeur ou votre dossier qualité. <a href="exemple-rapport-promo.pdf" data-umami-event="Orga : exemple de rapport (licence)">Voir un exemple (PDF, données fictives)</a>.</span></div>
       <div class="item rv"><b>Avec le nom de votre organisme</b><span>Il apparaît en mention « Licence : … » dans le fichier, et votre logo peut remplacer ma photo. Mon nom et XcelUrself y restent.</span></div>
-      <div class="item rv"><b>D'une promo à l'autre</b><span>La formule Annuelle couvre un nombre illimité de stagiaires sur un site pendant 12 mois. Pour les stagiaires illimités, un fichier tableau de bord reçoit jusqu'à 300 codes ; au-delà, utilisez un autre fichier. Les packs se répartissent entre plusieurs groupes, dans la limite des stagiaires achetés, pendant 12 mois. La formule Session couvre un groupe de 15 stagiaires au plus, pendant 3 mois. Mises à jour et assistance par e-mail sont comprises pendant la licence.</span></div>
+      <div class="item rv"><b>D'une promo à l'autre</b><span>La formule Annuelle couvre jusqu'à 100 stagiaires sur un site pendant 12 mois ; au-delà, c'est sur devis. Les packs se répartissent entre plusieurs groupes, dans la limite des stagiaires achetés, pendant 12 mois. La formule Session couvre un groupe de 15 stagiaires au plus, pendant 3 mois. Mises à jour et assistance par e-mail sont comprises pendant la licence.</span></div>
     </div>
     <p class="note rv" style="margin-top:1.2rem">Le référentiel Qualiopi demande de déterminer les procédures de positionnement et d'évaluation à l'entrée, et d'évaluer l'atteinte des objectifs : cet outil peut y contribuer. Les scores restent indicatifs, et le certificat d'entraînement n'est pas une certification officielle. Guide : <a href="positionnement-entree-formation-excel.html" data-umami-event="Orga : guide positionnement">organiser le positionnement à l'entrée d'une formation Excel</a>.</p>
   </div>
@@ -587,7 +587,7 @@ dialog.lb::backdrop{background:rgba(26,23,20,.82)}
           <tr><td>Pack 25 stagiaires</td><td>Plusieurs promotions dans l'année<small class="pps">soit 18 € HT par stagiaire</small></td><td>12 mois</td><td class="n">450 €</td></tr>
           <tr><td>Recharge de 5 stagiaires</td><td>Compléter un pack<small class="pps">soit 25 € HT par stagiaire</small></td><td>12 mois</td><td class="n">125 €</td></tr>
           <tr><td>Session</td><td>Une promotion, 15 stagiaires au plus<small class="pps">soit 19,33 € HT par stagiaire pour un groupe de 15</small></td><td>3 mois</td><td class="n">290 €</td></tr>
-          <tr><td>Annuelle</td><td>Stagiaires illimités (un fichier tableau de bord reçoit jusqu'à 300 codes ; au-delà, utilisez un autre fichier), un site</td><td>12 mois</td><td class="n">990 €</td></tr>
+          <tr><td>Annuelle</td><td>Jusqu'à 100 stagiaires par an, un site</td><td>12 mois</td><td class="n">990 €</td></tr>
           <tr><td>Sur devis</td><td>Plus de 100 stagiaires par an, plusieurs sites, réseau ou revente, plus de 12 mois</td><td>sur mesure</td><td class="n">devis</td></tr>
         </tbody>
       </table>
@@ -835,7 +835,7 @@ dialog.lb::backdrop{background:rgba(26,23,20,.82)}
     if(why.length) return {devis:true,why:why};
     var opts=[], pk=packs(V);
     opts.push({name:'Packs de stagiaires',price:pk.price,detail:pk.label+' · '+pk.cap+' stagiaires · valables 12 mois'});
-    opts.push({name:'Licence annuelle',price:P.annuelle,detail:'Stagiaires illimités (un fichier tableau de bord reçoit jusqu\'à 300 codes ; au-delà, utilisez un autre fichier), un site · 12 mois'});
+    opts.push({name:'Licence annuelle',price:P.annuelle,detail:'Jusqu\'à 100 stagiaires par an, un site · 12 mois'});
     if((a.dur==='3')&&V<=P.sessionMax) opts.push({name:'Session de 3 mois',price:P.session,detail:'Une promotion, '+P.sessionMax+' stagiaires au plus'});
     opts.sort(function(x,y){return x.price-y.price;});
     return {devis:false,main:opts[0],other:opts[1]};

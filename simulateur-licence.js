@@ -53,7 +53,7 @@
     if(why.length) return {devis:true,why:why};
     var opts=[], pk=packs(V);
     opts.push({name:'Packs de stagiaires',price:pk.price,detail:pk.label+' · '+pk.cap+' stagiaires · valables 12 mois'});
-    opts.push({name:'Licence annuelle',price:P.annuelle,detail:'Stagiaires illimités (un fichier tableau de bord reçoit jusqu\'à 300 codes ; au-delà, utilisez un autre fichier), un site · 12 mois'});
+    opts.push({name:'Licence annuelle',price:P.annuelle,detail:'Jusqu\'à 100 stagiaires par an, un site · 12 mois'});
     if((a.dur==='3')&&V<=P.sessionMax) opts.push({name:'Session de 3 mois',price:P.session,detail:'Une promotion, '+P.sessionMax+' stagiaires au plus'});
     opts.sort(function(x,y){return x.price-y.price;});
     return {devis:false,main:opts[0],other:opts[1]};
