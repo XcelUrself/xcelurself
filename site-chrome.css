@@ -307,3 +307,5 @@ body:has(.drawer.open) .tt-inj{display:none}}
 
 /* titres d'une seule couleur : l'accent reste sur le grand titre de la page */
 h2 em,h3 em{font-style:inherit!important;color:inherit!important;background:none!important;-webkit-text-fill-color:currentColor!important}
+
+h1,h2{font-family:'Cormorant Garamond',Georgia,serif!important;font-weight:700!important;letter-spacing:0!important}
