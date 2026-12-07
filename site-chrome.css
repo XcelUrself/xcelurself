@@ -304,3 +304,6 @@ body:has(.drawer.open) .tt-inj{display:none}}
 .fcard-best{white-space:nowrap}
 /* Carrousel d'avis : les points passent a la ligne sur ecran tres etroit au lieu d'elargir la page */
 .car-nav,.car-dots{flex-wrap:wrap}
+
+/* titres d'une seule couleur : l'accent reste sur le grand titre de la page */
+h2 em,h3 em{font-style:inherit!important;color:inherit!important;background:none!important;-webkit-text-fill-color:currentColor!important}
