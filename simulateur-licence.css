@@ -1,5 +1,5 @@
 /* Simulateur de licence : repris de la page de simulation */
-.licence-wrap{--white:#FDFBF8;--bg3:#ECE4DA;--pink:#FE3A7E;--ease-out:cubic-bezier(.23,1,.32,1)}
+.licence-wrap{--white:#FFFFFF;--bg3:#E2E9E4;--pink:#FE3A7E;--ease-out:cubic-bezier(.23,1,.32,1)}
 .picker{display:grid;grid-template-columns:minmax(220px,.8fr) 2fr;gap:2rem 3rem;align-items:start;background:var(--white);border:1px solid var(--bd);border-radius:12px;padding:2rem}
 .picker h2{font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:700;line-height:1.05;margin-bottom:.5rem;text-wrap:balance}
 .picker .side p{font-size:.84rem;color:var(--ink2);line-height:1.6}

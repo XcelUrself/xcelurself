@@ -22,13 +22,13 @@
 <link rel="stylesheet" href="fonts/fonts.css"/>
 <style>
 :root{
-  --bg:    #FAF6F1;
-  --bg2:   #F3EDE5;
-  --bg3:   #ECE4DA;
+  --bg:    #FFFFFF;
+  --bg2:   #F1F5F2;
+  --bg3:   #E2E9E4;
   --ink:   #2b2724;
   --ink2:  #404040;
   --muted: #655d55;
-  --white: #FDFBF8;
+  --white: #FFFFFF;
   --or1:   #FE3A7E;
   --or2:   #FE3A7E;
   --or3:   #D92A66;
@@ -483,7 +483,7 @@ section,.ticker,.trust,.channels{position:relative;z-index:1}
 .mini-testi figcaption{font-size:.72rem;color:var(--ink2);margin-top:.5rem;font-weight:600}
 .mbar{display:none}
 @media(max-width:800px){
-  .mbar{position:fixed;left:0;right:0;bottom:0;z-index:900;display:flex;gap:.5rem;padding:.6rem .8rem calc(.6rem + env(safe-area-inset-bottom));background:rgba(250,248,245,.97);border-top:1px solid var(--bd);box-shadow:0 -6px 20px rgba(28,24,21,.08);transform:translateY(110%);transition:transform .3s}
+  .mbar{position:fixed;left:0;right:0;bottom:0;z-index:900;display:flex;gap:.5rem;padding:.6rem .8rem calc(.6rem + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--bd);box-shadow:0 -6px 20px rgba(28,24,21,.08);transform:translateY(110%);transition:transform .3s}
   .mbar.show{transform:none}
   .mbar a{flex:1;display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:100px;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
   .mbar-main{background:var(--grad);color:#fff}
@@ -958,7 +958,7 @@ section,.ticker,.trust,.channels{position:relative;z-index:1}
   #legal-wrap.open{max-height:none;overflow:visible}
 }
 @media(min-width:701px){#legal-toggle{display:none}.tswipe{display:none}}
-#legal-toggle{width:calc(100% - 2.5rem);max-width:900px;margin:1.6rem auto 0;min-height:48px;align-items:center;justify-content:space-between;background:transparent;border:1.5px solid rgba(250,248,245,.4);border-radius:12px;color:rgba(250,248,245,.9);font:inherit;font-size:.82rem;font-weight:700;padding:0 1rem;cursor:pointer}
+#legal-toggle{width:calc(100% - 2.5rem);max-width:900px;margin:1.6rem auto 0;min-height:48px;align-items:center;justify-content:space-between;background:transparent;border:1.5px solid rgba(255,255,255,.4);border-radius:12px;color:rgba(255,255,255,.9);font:inherit;font-size:.82rem;font-weight:700;padding:0 1rem;cursor:pointer}
 #legal-toggle::after{content:"+";font-size:1.3rem;font-weight:400}
 #legal-toggle[aria-expanded="true"]::after{content:"–"}
 #legal-toggle:focus-visible{outline:3px solid #FE3A7E;outline-offset:3px}
