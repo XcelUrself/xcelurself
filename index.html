@@ -167,7 +167,7 @@ body:has(.drawer.open) .mbar{display:none!important}
 .door:hover{background:rgba(254,58,126,.07);border-color:rgba(254,58,126,.4)}
 .door:hover .go svg{transform:translateX(5px)}
 .link{font-weight:800;font-size:.85rem;display:inline-block;margin-top:.9rem}
-.about{display:grid;grid-template-columns:auto 1fr;gap:1.6rem 2.4rem;align-items:start;max-width:880px}
+.about{display:grid;grid-template-columns:auto 1fr minmax(300px,400px);gap:1.6rem 2.4rem;align-items:center}
 .about img{width:128px;height:128px;border-radius:50%;object-fit:cover}
 .about .ex{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(1.4rem,2.4vw,1.9rem);line-height:1.15;margin:.9rem 0 .4rem;font-weight:700}
 .fq{border-top:1px solid var(--bd);padding:.2rem 0}.fq:last-of-type{border-bottom:1px solid var(--bd)}
@@ -225,7 +225,7 @@ body:has(.drawer.open) .mbar{display:none!important}
 .door:hover{background:rgba(254,58,126,.07);border-color:rgba(254,58,126,.4)}
 .door:hover .go svg{transform:translateX(5px)}
 .link{font-weight:800;font-size:.85rem;display:inline-block;margin-top:.9rem}
-.about{display:grid;grid-template-columns:auto 1fr;gap:1.6rem 2.4rem;align-items:start;max-width:880px}
+.about{display:grid;grid-template-columns:auto 1fr minmax(300px,400px);gap:1.6rem 2.4rem;align-items:center}
 .about img{width:128px;height:128px;border-radius:50%;object-fit:cover}
 .about .ex{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(1.4rem,2.4vw,1.9rem);line-height:1.15;margin:.9rem 0 .4rem;font-weight:700}
 .fq{border-top:1px solid var(--bd);padding:.2rem 0}.fq:last-of-type{border-bottom:1px solid var(--bd)}
@@ -288,6 +288,11 @@ body:has(.drawer.open) .mbar{display:none!important}
 .autres svg{flex:none}
 .autres a:hover b{color:var(--or3)}
 .about .ex{text-wrap:balance}
+.q{margin:0;padding-left:2rem;border-left:1px solid rgba(43,39,36,.25)}
+.q blockquote{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.45rem;line-height:1.25;font-weight:700;color:var(--ink)}
+.q figcaption{margin-top:.9rem;font-size:.85rem;color:var(--ink2);line-height:1.4}
+.q figcaption b{display:block;color:var(--ink)}
+@media(max-width:900px){.q{padding:1.2rem 0 0;border-left:0;border-top:1px solid rgba(43,39,36,.25)}.q blockquote{font-size:1.3rem}}
 @media(max-width:900px){.entrees{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="site-chrome.css"/>
@@ -355,6 +360,7 @@ body:has(.drawer.open) .mbar{display:none!important}
       <p class="ex">Je ne fais pas, je fais faire. Avec des fichiers uniques, conçus pour vous.</p>
       <a class="link" href="a-propos.html" data-umami-event="Accueil : mon parcours">Mon parcours</a> <span style="margin:0 .6rem;color:var(--muted)">·</span> <a class="link" href="avis.html" data-umami-event="Accueil : tous les avis">Lire les avis</a>
     </div>
+  <figure class="q"><blockquote>« J'ai apprécié la possibilité d'aborder les cas concrets de mon travail et de trouver les solutions en direct. »</blockquote><figcaption><b>Rémy Houttemane</b>Responsable Contrôle de Gestion, Damartex Healthcare</figcaption></figure>
   </div>
 </div></section>
 
