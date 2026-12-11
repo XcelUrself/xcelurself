@@ -45,7 +45,7 @@ nav{position:sticky;top:0;z-index:650;background:rgba(255,255,255,.96);backdrop-
 .nav-links{display:flex;gap:1.8rem}
 .nav-links a{font-size:.75rem;font-weight:600;letter-spacing:.04em;color:var(--ink2);transition:color .2s}
 .nav-links a:hover{color:var(--ink)}
-.nav-cta{background:var(--grad);color:#fff;font-weight:700;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;padding:.55rem 1.3rem;border-radius:100px;transition:all .2s;flex-shrink:0;box-shadow:0 3px 12px rgba(254,58,126,.2)}
+.nav-cta{background:var(--grad);color:#fff;font-weight:700;font-size:.8rem;letter-spacing:0;text-transform:none;padding:.55rem 1.3rem;border-radius:100px;transition:all .2s;flex-shrink:0;box-shadow:0 3px 12px rgba(254,58,126,.2)}
 .nav-cta:hover{box-shadow:0 6px 20px rgba(254,58,126,.3);transform:translateY(-1px)}
 
 /* ARTICLE */
@@ -56,12 +56,12 @@ nav{position:sticky;top:0;z-index:650;background:rgba(255,255,255,.96);backdrop-
 .eyebrow::before{content:'';width:1.8rem;height:1.5px;background:var(--grad);flex-shrink:0}
 h1{font-family:'Montserrat',sans-serif;font-size:clamp(2.1rem,6.4vw,3.6rem);font-weight:900;line-height:.98;letter-spacing:-.03em;margin-bottom:1.6rem}
 h1 .l1{display:block;color:var(--ink)}
-h1 .l2{display:block;font-style:italic;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;padding-right:.1em}
-h1 .l3{display:block;color:var(--or1)}
+h1 .l2{display:block;color:var(--ink)}
+h1 .l3{display:block;color:var(--ink)}
 .lead{font-size:1rem;line-height:1.85;color:var(--ink2);max-width:640px}
 .meta{margin-top:1.2rem;font-size:.7rem;font-weight:600;letter-spacing:.04em;color:var(--muted)}
 h2{font-family:'Cormorant Garamond',serif;font-size:clamp(1.7rem,3.4vw,2.3rem);font-weight:700;line-height:1.08;margin:3rem 0 .9rem;color:var(--ink)}
-h2 em{font-style:italic;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;padding-right:.08em}
+h2 em{font-style:normal}
 p{color:var(--ink2);margin-bottom:1rem;line-height:1.85}
 p strong,li strong{color:var(--ink);font-weight:700}
 a.in{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
@@ -74,7 +74,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
 td.n{font-weight:700;color:var(--ink)}
 tbody tr:last-child td{border-bottom:0}
 tfoot td{font-weight:800;color:var(--ink);background:var(--bg2);border-bottom:0;border-top:1px solid var(--bd)}
-tfoot td.n{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;border-top:0}
+tfoot td.n{color:var(--or3);border-top:0}
 .note{font-size:.78rem;color:var(--muted);line-height:1.75;margin-top:.6rem}
 .note a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:2px}
 ul.err{margin:1rem 0 1.2rem;display:grid;gap:.7rem}
@@ -87,7 +87,7 @@ ul.err li::before{content:counter(e);position:absolute;left:1.1rem;top:.95rem;wi
 .box .eyebrow{margin-top:0;color:#f6a07a}
 .box h3{font-family:'Cormorant Garamond',serif;font-size:clamp(1.7rem,3.6vw,2.3rem);font-weight:700;line-height:1.05;color:var(--bg);margin-bottom:.8rem}
 .box p{color:rgba(255,255,255,.72);font-size:.9rem;max-width:520px}
-.btn{display:inline-flex;align-items:center;gap:.5rem;font-family:'Montserrat',sans-serif;font-weight:700;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;border-radius:100px;padding:.9rem 1.8rem;transition:all .22s;cursor:pointer;background:var(--grad);color:#fff;box-shadow:0 4px 18px rgba(254,58,126,.3)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;font-family:'Montserrat',sans-serif;font-weight:700;font-size:.82rem;letter-spacing:0;text-transform:none;border-radius:100px;padding:.9rem 1.8rem;transition:all .22s;cursor:pointer;background:var(--grad);color:#fff;box-shadow:0 4px 18px rgba(254,58,126,.3)}
 .btn:hover{background:var(--gradr);box-shadow:0 8px 26px rgba(254,58,126,.4);transform:translateY(-2px)}
 .legal{font-size:.74rem;line-height:1.8;color:var(--muted);margin-top:2rem;padding-top:1.4rem;border-top:1px solid var(--bd)}
 
