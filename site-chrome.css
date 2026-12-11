@@ -20,7 +20,7 @@ nav{position:sticky;top:0;z-index:650;
 .nav-links a{font-size:.75rem;font-weight:600;letter-spacing:.04em;color:var(--ink2);transition:color .2s}
 .nav-links a:hover{color:var(--ink)}
 .nav-cta{background:var(--or1);color:#fff;font-weight:700;
-  font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;
+  font-size:.8rem;letter-spacing:0;text-transform:none;
   padding:.55rem 1.3rem;border-radius:100px;transition:all .2s;flex-shrink:0;}
 .nav-cta:hover{background:var(--or3);transform:translateY(-1px)}
 .hamburger{display:none;flex-direction:column;justify-content:center;gap:5px;width:34px;height:34px;background:none;border:none;cursor:pointer;padding:4px;flex-shrink:0;position:relative;z-index:700}
@@ -58,7 +58,7 @@ nav{position:sticky;top:0;z-index:650;
 .drawer a:hover{color:var(--ink)}
 .drawer .d-cta{background:var(--grad);color:#fff;
   font-family:'Montserrat',sans-serif;font-weight:700;
-  font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;
+  font-size:.82rem;letter-spacing:0;text-transform:none;
   padding:.9rem 2.5rem;border-radius:100px;
   margin-top:1.5rem;border:none;width:auto;}
 footer{background:var(--ink);padding:2.5rem clamp(1.25rem,5vw,4rem)}
@@ -90,7 +90,7 @@ footer{padding:2rem 1.25rem}
 .nav-logo{font-size:1.25rem}}
 .nav-links a.nav-hl{color:var(--ink2);padding:.2rem 0;font-weight:700;display:inline-flex;align-items:center;gap:.4rem}
 .nav-links a.nav-hl:hover{color:var(--ink)}
-.nav-links a.nav-hl small{font-size:.6875rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--or1);color:#fff;border-radius:100px;padding:.12rem .45rem}
+.nav-links a.nav-hl small{font-size:.8rem;font-weight:800;letter-spacing:0;text-transform:none;background:var(--or1);color:#fff;border-radius:100px;padding:.12rem .45rem}
 .drawer a.nav-hl-d{color:var(--ink)}
 @media(max-width:1100px){.nav-links,.nav-cta{display:none}
 .hamburger{display:flex}
