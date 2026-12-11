@@ -61,22 +61,22 @@ nav{position:sticky;top:0;z-index:650;
   font-size:.82rem;letter-spacing:0;text-transform:none;
   padding:.9rem 2.5rem;border-radius:100px;
   margin-top:1.5rem;border:none;width:auto;}
-footer{background:var(--ink);padding:2.5rem clamp(1.25rem,5vw,4rem)}
-.footer-inner{max-width:1160px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.2rem}
+footer{background:var(--ink);padding:2.5rem 0}
+.footer-inner{max-width:1160px;margin:0 auto;padding:0 clamp(1.25rem,5vw,4rem);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.2rem}
 .footer-logo{font-size:1.3rem;font-weight:800;color:var(--bg)}
 .footer-logo span{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .footer-links{display:flex;gap:1.5rem;flex-wrap:wrap}
 .footer-links a{font-size:.78rem;font-weight:600;color:rgba(255,255,255,.72);transition:color .2s}
 .footer-links a:hover{color:#fff}
 .footer-copy{width:100%;text-align:center;font-size:.74rem;line-height:1.5;color:rgba(255,255,255,.62);margin-top:.9rem}
-@media(min-width:801px) and (max-width:1400px){footer{padding-right:clamp(5rem,8vw,6rem)}}
+@media(min-width:801px) and (max-width:1400px){.footer-inner{padding-right:clamp(5rem,8vw,6rem)}}
 @media(max-width:800px){footer{padding-bottom:5.5rem}}
 @media(max-width:1024px){.nav-links{gap:1.2rem}
 .nav-links a{font-size:.7rem}}
 @media(max-width:768px){.nav-links,.nav-cta{display:none}
 .hamburger{display:flex}
 .drawer{display:flex}
-footer{padding:2rem 1.25rem}
+footer{padding:2rem 0}
 .footer-inner{flex-direction:column;align-items:center;text-align:center}
 .footer-links{justify-content:center}}
 @media(max-width:400px){.nav-inner{padding:.9rem 1.25rem}
