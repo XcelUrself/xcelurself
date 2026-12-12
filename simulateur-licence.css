@@ -13,7 +13,7 @@
 .live-k{font-size:.74rem;font-weight:700;color:var(--ink2);margin-bottom:.4rem}
 .live ul{list-style:none;display:grid;gap:.15rem;margin-bottom:.7rem}
 .live li{font-size:.82rem;color:var(--ink);padding-left:1.1rem;position:relative}
-.live li::before{content:"✓";position:absolute;left:0;color:var(--pink);font-weight:800}
+.live li::before{content:"•";position:absolute;left:0;color:var(--pink);font-weight:800}
 .live .est{font-size:.84rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
 .live .est small{display:block;font-size:.74rem;font-weight:500;color:var(--ink2)}
 .pin{animation:pin .22s var(--ease-out)}
@@ -39,7 +39,7 @@
 .res p{font-size:.88rem;line-height:1.65;color:rgba(255,255,255,.86);max-width:580px}
 .res ul{list-style:none;margin:.8rem 0 .2rem;display:grid;gap:.3rem}
 .res li{font-size:.84rem;color:rgba(255,255,255,.86);padding-left:1.3rem;position:relative}
-.res li::before{content:"✓";position:absolute;left:0;color:var(--pink);font-weight:800}
+.res li::before{content:"•";position:absolute;left:0;color:var(--pink);font-weight:800}
 .alt-line{margin-top:.9rem;font-size:.82rem;color:rgba(255,255,255,.75)}
 .warn{margin-top:1rem;padding:.8rem 1rem;border-radius:10px;background:rgba(255,255,255,.1);font-size:.82rem;color:#fff}
 .res .actions{display:flex;flex-wrap:wrap;align-items:center;gap:.9rem 1.4rem;margin:1.2rem 0 .3rem}
