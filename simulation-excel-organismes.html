@@ -547,7 +547,6 @@ dialog.lb::backdrop{background:rgba(26,23,20,.82)}
       <div class="item rv"><b>Avec le nom de votre organisme</b><span>Il apparaît en mention « Licence : … » dans le fichier, et votre logo peut remplacer ma photo. Mon nom et XcelUrself y restent.</span></div>
       <div class="item rv"><b>D'une promo à l'autre</b><span>La formule Annuelle couvre jusqu'à 100 stagiaires sur un site pendant 12 mois ; au-delà, c'est sur devis. Les packs se répartissent entre plusieurs groupes, dans la limite des stagiaires achetés, pendant 12 mois. La formule Session couvre un groupe de 15 stagiaires au plus, pendant 3 mois. Mises à jour et assistance par e-mail sont comprises pendant la licence.</span></div>
     </div>
-    <p class="note rv" style="margin-top:1.2rem">Le référentiel Qualiopi demande de déterminer les procédures de positionnement et d'évaluation à l'entrée, et d'évaluer l'atteinte des objectifs : cet outil peut y contribuer. Les scores restent indicatifs, et le certificat d'entraînement n'est pas une certification officielle. Guide : <a href="positionnement-entree-formation-excel.html" data-umami-event="Orga : guide positionnement">organiser le positionnement à l'entrée d'une formation Excel</a>.</p>
   </div>
 </section>
 
@@ -1186,5 +1185,21 @@ dialog.lb::backdrop{background:rgba(26,23,20,.82)}
 <script src="site-chrome.js" defer></script>
 <script src="site-legal.js" defer></script>
 <script src="site-aide.js" defer></script>
+<style>details.more{margin-top:1rem;border-top:1px solid #2b2724;border-bottom:1px solid #2b2724}details.more>summary{min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:1rem;font-weight:700;font-size:.95rem;cursor:pointer;list-style:none}details.more>summary::-webkit-details-marker{display:none}details.more>summary::after{content:'+';color:#D92A66;font-size:1.4rem}details.more[open]>summary::after{content:'–'}section.plie{padding-top:1.6rem!important;padding-bottom:1.6rem!important}</style>
+<script>
+/* Téléphone : le détail se replie sous son titre ; un lien interne le rouvre. */
+(()=>{if(innerWidth>700)return;
+const au=[...document.querySelectorAll('#contenu>section')].find(s=>s.textContent.includes('au-delà du positionnement'));
+[['comparatif','Voir le tableau comparatif'],['apercu','Voir les écrans'],[au,'Voir ce que la licence ajoute'],['tarifs','Voir la grille tarifaire']].forEach(([x,label])=>{
+const sec=typeof x=='string'?document.getElementById(x):x,t=sec&&sec.querySelector('h2');if(!t)return;
+const d=document.createElement('details');d.className='more';d.innerHTML='<summary>'+label+'</summary>';
+while(t.nextSibling)d.appendChild(t.nextSibling);t.parentNode.appendChild(d);sec.classList.add('plie')});
+const ouvre=h=>{const c=h.length>1&&document.getElementById(h.slice(1));if(!c)return;
+const d=c.closest('details.more')||c.querySelector('details.more');if(d&&!d.open){d.open=true;c.scrollIntoView()}};
+addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a)ouvre(a.getAttribute('href'))},true);
+addEventListener('hashchange',()=>ouvre(location.hash));ouvre(location.hash);
+/* arrivée par un lien : on se recale une fois la page chargée */
+addEventListener('load',()=>{const c=location.hash.length>1&&document.getElementById(location.hash.slice(1));if(c)setTimeout(()=>c.scrollIntoView({behavior:'instant'}),1200)})})();
+</script>
 </body>
 </html>
