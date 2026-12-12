@@ -1,7 +1,7 @@
 /* Simulateur de licence : repris de la page de simulation */
 .licence-wrap{--white:#FFFFFF;--bg3:#E2E9E4;--pink:#FE3A7E;--ease-out:cubic-bezier(.23,1,.32,1)}
 .picker{display:grid;grid-template-columns:minmax(220px,.8fr) 2fr;gap:2rem 3rem;align-items:start;background:var(--white);border:1px solid var(--bd);border-radius:12px;padding:2rem}
-.picker h2{font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:700;line-height:1.05;margin-bottom:.5rem;text-wrap:balance}
+.picker h2{font-family:'Montserrat',sans-serif;font-size-adjust:.46;letter-spacing:-.02em;font-size:1.9rem;font-weight:700;line-height:1.05;margin-bottom:.5rem;text-wrap:balance}
 .picker .side p{font-size:.84rem;color:var(--ink2);line-height:1.6}
 .prog{display:flex;gap:6px;margin-top:1.2rem}
 .prog i{display:block;width:30px;height:4px;border-radius:2px;background:var(--bg3);transition:background-color .3s var(--ease-out)}
@@ -33,7 +33,7 @@
 @media (hover:hover) and (pointer:fine){.chip:hover{border-color:var(--pink)}}
 .res{background:var(--ink);color:#fff;border-radius:14px;padding:1.7rem 1.8rem}
 .res .k{font-size:.78rem;font-weight:700;color:#ffb3cc;margin-bottom:.4rem}
-.res h3{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700;line-height:1.1;margin-bottom:.4rem;outline:none}
+.res h3{font-family:'Montserrat',sans-serif;font-size-adjust:.46;letter-spacing:-.02em;font-size:1.8rem;font-weight:700;line-height:1.1;margin-bottom:.4rem;outline:none}
 .price{font-size:1.5rem;font-weight:800;font-variant-numeric:tabular-nums;margin-bottom:.7rem}
 .price small{font-size:.8rem;font-weight:600;color:rgba(255,255,255,.75);margin-left:.3rem}
 .res p{font-size:.88rem;line-height:1.65;color:rgba(255,255,255,.86);max-width:580px}
