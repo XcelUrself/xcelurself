@@ -7,7 +7,6 @@ Objectif : signer les premiers organismes et formateurs.
 Cible : organismes de formation et formateurs indépendants qui vendent de l'Excel.
 Appel à l'action unique : l'essai gratuit (jusqu'à 15 stagiaires) ou l'offre pilote (3 places).
 
----
 
 ## 0. À vérifier avant toute publication
 
@@ -16,7 +15,6 @@ Appel à l'action unique : l'essai gratuit (jusqu'à 15 stagiaires) ou l'offre p
 3. Que le lien Tally de l'essai gratuit (https://tally.so/r/8NxRJY) fonctionne le jour de la sortie.
 4. Que la vidéo montre un rapport fictif et le dise à l'écran.
 
----
 
 ## 1. Vidéo : démonstration du rapport (60 secondes)
 
@@ -42,7 +40,6 @@ Description (premières lignes, avant le « voir plus ») :
 > Preuves à garder pour Qualiopi : https://xcelurself.github.io/xcelurself/preuve-positionnement-qualiopi.html
 > Données de la vidéo : fictives.
 
----
 
 ## 2. Quatre posts LinkedIn
 
@@ -58,9 +55,7 @@ Règle : lien en premier commentaire, jamais dans le texte. Un post toutes les 2
 > Avant : un niveau déclaré. « Je me débrouille. »
 > Après : un test pratique, dans Excel, passé quelques jours avant.
 >
-> 25 questions.
-> Environ 40 minutes.
-> Un rapport de promotion en une page.
+> 25 questions, environ 40 minutes, un rapport de promotion en une page.
 >
 > Ce n'est pas juste une note. C'est la photo de départ pour mesurer la progression à la fin.
 >
@@ -88,8 +83,7 @@ Règle : lien en premier commentaire, jamais dans le texte. Un post toutes les 2
 
 ### Post 3 : la preuve Qualiopi (jour 6)
 
-> Un auditeur ne demande pas : « Avez-vous positionné vos stagiaires ? »
-> Il demande : « Montrez-moi comment, quand, et ce que vous en avez fait. »
+> En audit Qualiopi, on vous demande de montrer comment vous avez positionné vos stagiaires, quand, et ce que vous en avez fait.
 >
 > Cinq preuves à pouvoir sortir :
 > 1. La procédure écrite.
@@ -98,9 +92,9 @@ Règle : lien en premier commentaire, jamais dans le texte. Un post toutes les 2
 > 4. La trace de l'adaptation du programme.
 > 5. Le test final, pour comparer.
 >
-> Un test de positionnement ne rend pas un organisme conforme à lui seul. C'est une pièce du dossier, pas le dossier.
+> Un test de positionnement est une pièce du dossier. Il ne rend pas un organisme conforme à lui seul.
 >
-> Le détail est dans l'article en commentaire.
+> Le détail est dans l'article, en commentaire.
 >
 > PS : faites relire votre procédure par votre référent qualité.
 
@@ -113,14 +107,12 @@ Règle : lien en premier commentaire, jamais dans le texte. Un post toutes les 2
 > Vous gardez le rapport.
 > Je vous demande un retour honnête, de 10 minutes.
 >
-> Trois places.
-> Gratuit.
+> Trois places, gratuites.
 >
 > Pour postuler : écrivez-moi avec le nom de votre organisme et la date de votre prochaine session Excel.
 >
 > PS : le test demande Excel 2021 ou Microsoft 365, sous Windows.
 
----
 
 ## 3. Messages d'approche (vous les envoyez vous-même)
 
@@ -130,7 +122,7 @@ Règle : lien en premier commentaire, jamais dans le texte. Un post toutes les 2
 
 > Bonjour [Prénom],
 >
-> J'ai vu votre formation [intitulé exact] dans votre catalogue. Sur ce type de session, le niveau des stagiaires varie souvent beaucoup d'un groupe à l'autre.
+> J'ai vu votre formation [intitulé exact] dans votre catalogue. Dans un groupe, les stagiaires n'ont presque jamais le même niveau en Excel.
 >
 > J'ai créé un test de positionnement Excel pratique (25 questions, environ 40 minutes) qui produit un rapport de promotion en une page. Je cherche quelques organismes pour l'essayer sur une vraie session, gratuitement.
 >
@@ -144,7 +136,7 @@ Règle : lien en premier commentaire, jamais dans le texte. Un post toutes les 2
 >
 > Bonjour [Prénom],
 >
-> Sur votre formation [intitulé], les stagiaires n'ont probablement pas tous le même niveau. Le savoir avant le premier jour permet d'adapter le programme, et de garder une trace de l'état de départ.
+> Sur votre formation [intitulé], les stagiaires n'ont presque jamais le même niveau. Le savoir avant le premier jour permet d'adapter le programme et de garder une trace de l'état de départ.
 >
 > Je propose un test de positionnement Excel pratique : 25 questions, environ 40 minutes par stagiaire, un rapport de promotion en une page. Voici un exemple (données fictives) : [lien PDF].
 >
@@ -179,7 +171,6 @@ Règle : lien en premier commentaire, jamais dans le texte. Un post toutes les 2
 >
 > Joffrey Gros
 
----
 
 ## 4. Plan sur trois semaines
 
@@ -207,7 +198,6 @@ Règle : lien en premier commentaire, jamais dans le texte. Un post toutes les 2
 
 Ce suivi tient dans un tableau Excel. Je peux le construire (une ligne par organisme, statut, date de relance) si vous le souhaitez.
 
----
 
 ## 5. Ce qui ne dépend pas de moi
 
