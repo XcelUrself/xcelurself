@@ -324,3 +324,8 @@ body.cta-seen #aide-fab,body.cta-seen #totop{--fab-b:18px}
 
 /* Aperçu Organismes : zones cliquables minces, hauteur et largeur de toucher portées à 44 px sur écran tactile */
 @media(pointer:coarse){.hz-z::before{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}}
+/* Cibles de clic : au moins 24 px de haut (WCAG 2.5.8) pour les liens isolés, 44 px au doigt */
+.footer-links a{display:inline-block;padding:.3rem 0;min-height:24px}
+.link,.t-learn,.mc-det,.path li a{padding-block:.2rem}
+.path li a{display:block}
+@media(pointer:coarse){.footer-links a,.mc-det{display:inline-flex;align-items:center;min-height:44px}.path li a{min-height:44px;display:flex;align-items:center}}
