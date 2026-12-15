@@ -1174,7 +1174,7 @@ function switchTab(id, btn){
   document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
   document.getElementById('tab-'+id).classList.add('active');
   btn.classList.add('active');
-  var A={pro:['4,9','Formations en direct · +2 000 professionnels formés (présentiel et distanciel)'],online:['4,7','Cours vidéo sur Tuto.com · 466 cours vendus']};
+  var A={pro:['4,9','Évaluations de fin de formation · +2 000 professionnels formés (présentiel et distanciel)'],online:['4,7','Cours vidéo sur Tuto.com · 690 cours vendus']};
   document.getElementById('avg-n').textContent=A[id][0];document.getElementById('avg-sub').textContent=A[id][1];
 }
 
