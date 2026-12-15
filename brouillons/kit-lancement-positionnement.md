@@ -11,7 +11,7 @@ Appel à l'action unique : l'essai gratuit (jusqu'à 15 stagiaires) ou l'offre p
 ## 0. À vérifier avant toute publication
 
 1. Le numéro « indicateur 8 » du référentiel Qualiopi (page preuve-positionnement-qualiopi.html). Vérifiez-le sur la version en vigueur du référentiel.
-2. Les conditions de l'offre pilote : 3 places, jusqu'à 30 stagiaires, échange de 20 minutes, retour de 10 minutes, avis et résultats anonymisés. Ce sont mes propositions, à ajuster.
+2. Les conditions de l'essai gratuit : 15 stagiaires au plus, 30 jours à compter de la réception du test, un essai par organisme, retour d'usage court, codes supprimés à la fin de l'essai, témoignage seulement sur accord écrit. La page « essai gratuit » (ex-offre pilote) reprend ces conditions mot pour mot.
 3. Que le lien Tally de l'essai gratuit (https://tally.so/r/8NxRJY) fonctionne le jour de la sortie.
 4. Que la vidéo montre un rapport fictif et le dise à l'écran.
 
@@ -25,7 +25,7 @@ Remplace la vidéo promo générale. Une seule idée : on voit le rapport se gé
 | 0-5 | Salle de formation, trois bureaux, trois écrans Excel différents | « Dans la même salle, trois niveaux d'Excel. » |
 | 5-12 | Une feuille d'émargement avec « niveau déclaré : intermédiaire » | Avant : « Je me débrouille. » Le formateur le découvre le premier jour. |
 | 12-25 | Un stagiaire passe le test dans Excel, compteur 25 questions | Après : un test pratique, dans Excel. 25 questions, environ 40 minutes. |
-| 25-35 | Le code résultat, puis collé dans l'onglet « Coller les codes » | Chaque stagiaire obtient un code. Le formateur les colle dans le tableau de bord. |
+| 25-35 | Le code résultat, puis collé dans l'onglet « Coller les codes » | Chaque stagiaire obtient un code. Avec la licence, le formateur les colle dans le tableau de bord. |
 | 35-50 | Le rapport d'une page apparaît, zoom sur la répartition par niveau et les notions à travailler | Répartition par niveau. Réussite par domaine. Notions à travailler en priorité. |
 | 50-60 | Écran final | Gratuit jusqu'à 15 stagiaires, sans engagement. Lien en commentaire. Mention : « Données fictives. » |
 
@@ -98,21 +98,20 @@ Règle : lien en premier commentaire, jamais dans le texte. Un post toutes les 2
 >
 > PS : faites relire votre procédure par votre référent qualité.
 
-### Post 4 : l'offre pilote (jour 9)
+### Post 4 : l'essai gratuit sur une vraie promotion (jour 9)
 
-> Je cherche trois organismes de formation.
+> Je cherche des organismes de formation pour essayer mon test de positionnement Excel sur une vraie promotion.
 >
 > Le principe :
-> Vous utilisez mon test de positionnement Excel sur une vraie promotion.
-> Vous gardez le rapport.
-> Je vous demande un retour honnête, de 10 minutes.
+> Vous utilisez le test avec 15 stagiaires au plus, pendant 30 jours.
+> Je vous remets le compte rendu de votre promotion.
+> En échange, je vous demande un retour d'usage court.
 >
-> Trois places, gratuites.
+> Gratuit, sans engagement.
 >
-> Pour postuler : écrivez-moi avec le nom de votre organisme et la date de votre prochaine session Excel.
+> Pour essayer : le lien est en commentaire.
 >
 > PS : le test demande Excel 2021 ou Microsoft 365, sous Windows.
-
 
 ## 3. Messages d'approche (vous les envoyez vous-même)
 
@@ -140,7 +139,7 @@ Règle : lien en premier commentaire, jamais dans le texte. Un post toutes les 2
 >
 > Je propose un test de positionnement Excel pratique : 25 questions, environ 40 minutes par stagiaire, un rapport de promotion en une page. Voici un exemple (données fictives) : [lien PDF].
 >
-> Je cherche trois organismes pour l'essayer sur une vraie session, sans frais. Les conditions sont ici : [lien offre pilote].
+> L'essai est gratuit pour une vraie session : 15 stagiaires au plus, valable 30 jours, sans engagement. Les conditions sont ici : [lien de la page Essai gratuit].
 >
 > Avez-vous une session Excel prévue dans les prochaines semaines ?
 >
@@ -224,10 +223,10 @@ Règle : pas de troisième message. Après la deuxième relance sans réponse, p
 | Jours 2 à 5 | 10 messages d'approche personnalisés par jour (liste de 100 organismes) | 100 approches |
 | Jour 3 | Post 2 | Démonstration |
 | Jour 6 | Post 3 | Cible Qualiopi |
-| Jour 9 | Post 4, offre pilote | Candidatures |
+| Jour 9 | Post 4, essai gratuit sur une vraie promotion | Demandes d'essai |
 | Jour 9 | Relance des approches du jour 2 | Réponses |
 | Jours 10 à 14 | 2 à 3 messages aux prescripteurs | Un partenaire possible |
-| Jours 14 à 21 | Premiers pilotes en cours, recueil des retours | Avis et résultats anonymisés |
+| Jours 14 à 21 | Premiers essais en cours, recueil des retours | Retours d'usage (témoignage seulement sur accord écrit) |
 | Jour 21 | Bilan chiffré, décision pour la suite | Pilotage |
 
 ### Les cinq chiffres à suivre, chaque semaine
