@@ -517,6 +517,21 @@ div[role=main] .picker{background:none;border:0;border-radius:0;border-top:2px s
 #apercu .tabs button[aria-selected="true"]{background:none;color:var(--ink);border-bottom-color:var(--pink)}
 #apercu h3{font-size:clamp(1.8rem,3.6vw,3rem);font-weight:900;letter-spacing:-.04em;line-height:1;margin-top:clamp(3rem,6vw,5rem)}
 @media (max-width:760px){div[role=main] .picker{grid-template-columns:1fr}#apercu .win{box-shadow:5px 5px 0 var(--pink)}}
+
+/* ===== itération 4 : image héros, sous-titres serif, FAQ affirmée ===== */
+.hero2-body{grid-template-columns:5fr 7fr;align-items:start}
+.hero2-txt{grid-column:1}
+.hero2-txt .lead{max-width:30rem;margin-bottom:1.6rem}
+.hero-shot{grid-column:2;margin:0;position:relative}
+.hero-shot img{display:block;width:100%;height:auto;border:1px solid var(--ink);box-shadow:10px 10px 0 var(--pink);background:#fff}
+.hero-shot figcaption{margin-top:1.4rem;font-size:.78rem;color:var(--ink2);letter-spacing:.02em}
+.cols h3{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(1.7rem,2.6vw,2.3rem);line-height:1;letter-spacing:-.01em;margin-bottom:.9rem;font-size-adjust:none}
+.cols p::first-line{font-weight:700;color:var(--ink)}
+.faq summary{font-size:clamp(1.1rem,1.7vw,1.45rem);font-weight:800;letter-spacing:-.02em;line-height:1.2;padding:1.35rem 2.4rem 1.35rem 0;transition:color .25s ease}
+.faq summary::after{font-size:2rem;top:.95rem;font-weight:400}
+.faq details p{font-size:.95rem}
+@media (hover:hover) and (pointer:fine){.faq summary:hover{color:var(--pink)}}
+@media (max-width:760px){.hero2-body{grid-template-columns:1fr}.hero2-txt,.hero-shot{grid-column:1}.hero-shot{margin-top:2rem}.hero-shot img{box-shadow:6px 6px 0 var(--pink)}}
 </style>
 <script>(function(){if(!matchMedia('(prefers-reduced-motion:reduce)').matches){document.documentElement.classList.add('mv');setTimeout(function(){document.documentElement.classList.add('mv-done')},2600)}})()</script>
 </head>
@@ -556,6 +571,7 @@ div[role=main] .picker{background:none;border:0;border-radius:0;border-top:2px s
   <p class="eyebrow">Pour les organismes de formation, formateurs, CFA, écoles et entreprises</p>
   <h1><span class="ln"><span class="w">Test</span> <span class="w">de</span> <span class="w">positionnement</span></span> <span class="ln"><span class="w">Excel,</span></span> <span class="ln acc"><span class="w">dès</span> <span class="w">le</span> <span class="w">premier</span> <span class="w">jour.</span></span></h1>
   <div class="hero2-body">
+    <div class="hero2-txt">
     <p class="lead">Essayez gratuitement le test de positionnement Excel avec vos stagiaires : 25 questions, environ 40 minutes, dans Excel, sans macro. Le bilan donne le niveau estimé et oriente vers la formation qui correspond.</p>
     <div class="hero2-act">
       <div class="cta">
@@ -565,6 +581,8 @@ div[role=main] .picker{background:none;border:0;border-radius:0;border-top:2px s
       <p class="reassure">Jusqu'à 15 stagiaires, sans engagement. Excel 2021 ou Microsoft 365, sous Windows.</p>
       <p class="reassure"><a class="textlink" href="#comparatif" data-umami-event="Orga : hero comparatif">Et la licence ? À partir de 125 € HT : voir la différence</a></p>
     </div>
+    </div>
+    <figure class="hero-shot"><img src="img/tour-bilan.webp" width="927" height="812" decoding="async" fetchpriority="high" alt="Exemple de bilan d'une stagiaire : score sur 1000, niveau Avancé, réussite par domaine, profil en radar, plan de révision et code résultat à envoyer au formateur."/><figcaption>Exemple : le bilan d'une stagiaire. Identité inventée, pas une vraie personne.</figcaption></figure>
   </div>
   <aside class="steps2" id="essai-etapes" aria-label="L'essai gratuit en trois étapes">
     <h2>L'essai gratuit en 3 étapes</h2>
@@ -722,22 +740,6 @@ div[role=main] .picker{background:none;border:0;border-radius:0;border-top:2px s
     </div>
   </div>
 </section>
-
-<section>
-  <div class="wrap">
-    <h2 class="t rv">Avec la licence, vous allez <em>au-delà du positionnement.</em></h2>
-    <p class="sub rv">Du premier test à l'entraînement, puis au suivi de la promo.</p>
-    <div class="items">
-      <div class="item rv"><b>Du premier test à l'entraînement</b><span>En plus du positionnement, vos stagiaires disposent d'une simulation adaptative de 35 questions (environ 60 minutes), en mode Entraînement ou Examen, avec correction, plan de révision et certificat d'entraînement.</span></div>
-      <div class="item rv"><b>Moins de saisie, aucune copie à corriger à la main</b><span>Chaque stagiaire vous envoie son code, vous le collez dans le tableau de bord. Vous obtenez les résultats par stagiaire, la vue du groupe et les notions à travailler en priorité.</span></div>
-      <div class="item rv"><b>Des éléments à joindre à votre suivi</b><span>Un rapport d'une page, à imprimer ou à exporter en PDF, présente les résultats du groupe pour votre financeur ou votre dossier qualité. <a href="exemple-rapport-promo.pdf" data-umami-event="Orga : exemple de rapport (licence)">Voir un exemple (PDF, données fictives)</a>.</span></div>
-      <div class="item rv"><b>Avec le nom de votre organisme</b><span>Il apparaît en mention « Licence : … » dans le fichier, et votre logo peut remplacer ma photo. Mon nom et XcelUrself y restent.</span></div>
-      <div class="item rv"><b>D'une promo à l'autre</b><span>La formule Annuelle couvre jusqu'à 100 stagiaires sur un site pendant 12 mois ; au-delà, c'est sur devis. Les packs se répartissent entre plusieurs groupes, dans la limite des stagiaires achetés, pendant 12 mois. La formule Session couvre un groupe de 15 stagiaires au plus, pendant 3 mois. Mises à jour et assistance par e-mail sont comprises pendant la licence.</span></div>
-    </div>
-  </div>
-</section>
-
-
 
 <style>.cmp-wrap{overflow-x:auto;border:1px solid var(--bd);border-radius:12px;background:var(--white)}.cmp{width:100%;border-collapse:collapse;font-size:.88rem;min-width:560px}.cmp th,.cmp td{padding:.8rem 1rem;text-align:left;border-bottom:1px solid var(--bd);vertical-align:top}.cmp thead th{font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--bg2)}.cmp thead th.lic{background:var(--ink);color:#fff}.cmp tbody th{font-weight:600}.pps{display:block;margin-top:.2rem;font-size:.78rem;color:var(--muted)}.cmp th small{display:block;margin-top:.25rem;font-weight:400;font-size:.8rem;line-height:1.4;color:var(--muted);text-transform:none;letter-spacing:0}.cmp thead th small{font-size:.72rem;font-weight:500;text-transform:none;letter-spacing:0}.cmp thead th.lic small{color:#e8dfd4}.cmp td.y{font-weight:800;color:var(--sage)}.cmp td.n{color:var(--muted)}.cmp td:nth-child(2),.cmp td:nth-child(3),.cmp thead th:nth-child(2),.cmp thead th:nth-child(3){width:24%}.cmp tbody tr:last-child>*{border-bottom:0}.cmp td:nth-child(3){background:rgba(31,122,100,.05)}@media(max-width:700px){.cmp-wrap{overflow:visible;border:0;background:none}.cmp{display:block;min-width:0}.cmp thead{display:none}.cmp tbody{display:grid;gap:.7rem}.cmp tbody tr{display:block;background:var(--white);border:1px solid var(--bd);border-radius:14px;padding:.95rem 1.05rem}.cmp tbody th,.cmp tbody td{display:block;border:0;padding:0;width:auto!important;background:none!important}.cmp tbody th{margin-bottom:.5rem}.cmp tbody td{display:flex;gap:.5rem;padding:.3rem 0;border-top:1px solid var(--bd)}.cmp tbody td::before{flex:none;width:6.2rem;font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);padding-top:.15rem}.cmp tbody td:nth-child(2)::before{content:"Essai gratuit"}.cmp tbody td:nth-child(3)::before{content:"Licence"}}</style>
 
