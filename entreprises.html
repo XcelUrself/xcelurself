@@ -255,6 +255,23 @@ body:has(.drawer.open) .mbar{display:none!important}
 .pband .plogos img{display:block;height:auto;max-width:100%;filter:brightness(0) invert(1);opacity:.92}
 .p-le{width:118px}.p-lu{width:84px}.p-st{width:132px}.p-al{width:78px}.p-db{width:146px}.p-cr{width:150px}
 @media(max-width:899px){.pband .plogos{justify-content:center;gap:1rem 1.8rem}.p-le{width:92px}.p-lu{width:62px}.p-st{width:100px}.p-al{width:60px}.p-db{width:104px}.p-cr{width:112px}}
+
+/* Haut de page : vitrine des logiciels qui défile (onglets + extraits de cours) */
+.heroB{padding-bottom:2.4rem}
+.vit{position:relative;container-type:inline-size;padding-bottom:1.6rem}
+.vtabs{display:flex;gap:.4rem;margin-bottom:.9rem;flex-wrap:wrap}
+.vt{font:700 .78rem Montserrat,sans-serif;padding:.4rem .9rem;border-radius:99px;border:1px solid var(--bd);background:#fff;color:#2b2724;animation:vtab 16s infinite both}
+.vstage{position:relative;aspect-ratio:2592/1152;border-radius:12px;background:#2b2724;transform:perspective(1400px) rotateY(-9deg) rotateX(3deg);transform-origin:left center;box-shadow:0 2.4rem 3rem -1rem rgba(43,39,36,.35),0 0 0 1px rgba(43,39,36,.08);overflow:hidden}
+.vi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:vimg 16s infinite both}
+.vt1,.vi1{animation-delay:-12s}.vt2,.vi2{animation-delay:-8s}.vt3,.vi3{animation-delay:-4s}
+@keyframes vimg{0%{opacity:0;transform:translateY(.8cqw) scale(1.02)}3%,23%{opacity:1;transform:none}27%,100%{opacity:0}}
+@keyframes vtab{0%,24%{background:#2b2724;color:#fff;border-color:#2b2724}25%,100%{background:#fff;color:#2b2724;border-color:rgba(28,24,21,.12)}}
+.vcard{position:absolute;left:-1rem;bottom:.4rem;background:#fff;border:1px solid var(--bd);border-radius:12px;padding:.65rem .9rem;display:flex;gap:.7rem;align-items:center;box-shadow:0 18px 40px rgba(43,39,36,.18);font:700 .8rem Montserrat,sans-serif;line-height:1.25}
+.vcard img{width:44px;height:44px;border-radius:50%}.vcard small{display:block;font-weight:500;color:var(--ink2)}
+.vcap{position:absolute;right:0;bottom:-.2rem;font-size:.74rem;color:var(--muted)}
+.tbar{padding-bottom:2rem}.tbar .aside{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.3rem 2rem}.tbar .aside p{grid-column:1}.tbar .aside .btn{grid-row:1/3;grid-column:2;margin:0}
+@media(max-width:899px){.vstage{transform:none}.vcard{left:.6rem}.tbar .aside{grid-template-columns:1fr}.tbar .aside .btn{grid-row:auto;grid-column:1}}
+@media(prefers-reduced-motion:reduce){.vt,.vi{animation:none!important}.vt0{background:#2b2724;color:#fff;border-color:#2b2724}.vi0{opacity:1}}
 </style>
 <link rel="stylesheet" href="site-chrome.css"/>
 </head>
@@ -287,9 +304,7 @@ body:has(.drawer.open) .mbar{display:none!important}
 </nav>
 
 <main>
-<section class="hero">
-  <div class="c">
-    <div>
+<section class="hero heroB"><div class="c"><div>
       <p class="eyebrow">Formation en entreprise</p>
       <h1>Formation Excel, Power Query, Power BI et PowerPoint pour vos équipes</h1>
       <p class="slogan">Avec des fichiers uniques, conçus pour vous.</p>
@@ -297,10 +312,8 @@ body:has(.drawer.open) .mbar{display:none!important}
       <div class="cta-row"><a class="btn btn-primary" href="https://calendly.com/xcelurself/formationsmicrosoft" target="_blank" rel="noopener" data-umami-event="Entreprises : hero rdv">Réserver un échange de 20 min</a><a class="btn btn-ghost" href="https://tally.so/r/8Nxgjo" target="_blank" rel="noopener" data-umami-event="Entreprises : hero programme">Demander un programme</a></div>
       <p class="micro">Réponse sous 48 h ouvrées · Devis gratuit · sans engagement</p>
       <p class="pf">Depuis 2018, plus de <b>2&nbsp;000</b> professionnels formés en direct. Formations en direct notées <b>4,9&nbsp;/&nbsp;5</b>. Certifié TOSA Excel : <b>915&nbsp;sur&nbsp;1&nbsp;000</b>.</p>
-    </div>
-    <aside class="aside"><b>Mesurez d'abord le niveau de vos stagiaires.</b><p>Le test de positionnement Excel dit d'où part chacun, avant la formation. Gratuit jusqu'à 15 stagiaires.</p><a class="btn btn-ghost" href="simulation-excel-organismes.html" data-umami-event="Entreprises : voir le test">Voir le test de positionnement</a></aside>
-  </div>
-</section>
+    </div><div class="vit"><div class="vtabs" aria-hidden="true"><span class="vt vt0">Excel</span><span class="vt vt1">Power Query</span><span class="vt vt2">Power BI</span><span class="vt vt3">PowerPoint</span></div><div class="vstage" role="img" aria-label="Extraits de mes cours en vidéo : Excel, Power Query, Power BI et PowerPoint"><img class="vi vi0" src="miniature-177111.jpg" width="2592" height="1152" alt="" fetchpriority="high" decoding="async"/><img class="vi vi1" src="miniature-216401.jpg" width="2592" height="1152" alt="" loading="lazy" decoding="async"/><img class="vi vi2" src="miniature-216471.jpg" width="2592" height="1152" alt="" loading="lazy" decoding="async"/><img class="vi vi3" src="miniature-179251.jpg" width="2592" height="1152" alt="" loading="lazy" decoding="async"/></div><div class="vcard"><img src="joffrey-gros-rose.webp" width="640" height="640" alt="" loading="lazy"/><span>Je réponds personnellement<small>sous 48 h ouvrées</small></span></div><p class="vcap">Extraits de mes cours en vidéo.</p></div></div></section>
+<div class="c tbar"><aside class="aside"><b>Mesurez d'abord le niveau de vos stagiaires.</b><p>Le test de positionnement Excel dit d'où part chacun, avant la formation. Gratuit jusqu'à 15 stagiaires.</p><a class="btn btn-ghost" href="simulation-excel-organismes.html" data-umami-event="Entreprises : voir le test">Voir le test de positionnement</a></aside></div>
 <div class="pband"><div class="c"><p class="logos-lab">Ils m'ont fait confiance</p><ul class="plogos"><li><img class="p-le" src="logos/leyton.svg" alt="Leyton" width="150" height="44" loading="lazy"/></li><li><img class="p-lu" src="logos/luxembourg-stock-exchange-t.png" alt="Luxembourg Stock Exchange" width="150" height="44" loading="lazy"/></li><li><img class="p-st" src="logos/groupe-studi.svg" alt="Groupe STUDI" width="150" height="44" loading="lazy"/></li><li><img class="p-al" src="logos/alpro-danone.webp" alt="Alpro-Danone" width="150" height="44" loading="lazy"/></li><li><img class="p-db" src="logos/deutsche-bank.svg" alt="Deutsche Bank" width="150" height="44" loading="lazy"/></li><li><img class="p-cr" src="logos/croix-rouge.svg" alt="La Croix-Rouge française" width="150" height="44" loading="lazy"/></li></ul></div></div>
 
 <section class="band" id="parcours"><div class="c">
