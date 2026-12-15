@@ -148,14 +148,56 @@ Règle : lien en premier commentaire, jamais dans le texte. Un post toutes les 2
 >
 > PS : le test demande Excel 2021 ou Microsoft 365, sous Windows.
 
-### Relance (7 jours plus tard, une seule)
+### Relances aux organismes (deux au maximum, dans le même fil)
 
+Règle : pas de troisième message. Après la deuxième relance sans réponse, passez l'issue à « Sans réponse » dans le suivi des essais et arrêtez.
+
+**Relance 1, par e-mail (7 jours après le premier message)**
+
+> Objet : Re : Le niveau réel de votre prochaine session [intitulé], avant le premier jour
+>
 > Bonjour [Prénom],
 >
-> Je me permets une seule relance. Si votre prochaine session Excel est déjà calée, le test peut se passer dans les jours qui précèdent.
-> L'exemple de rapport est ici : [lien]. Dites-moi simplement si ce n'est pas le bon moment.
+> Je reviens vers vous. Si votre prochaine session Excel est déjà calée, le test peut se passer dans les jours qui précèdent : 25 questions, environ 40 minutes par stagiaire, un compte rendu de promotion à la fin.
+>
+> L'exemple de rapport est ici : [lien PDF]. Si ce n'est pas le bon moment, dites-le-moi simplement.
 >
 > Joffrey Gros
+
+**Relance 1, par LinkedIn (7 jours après le premier message)**
+
+> Bonjour [Prénom], je reviens sur mon message : avez-vous une session Excel prévue prochainement ? L'exemple de rapport en PDF est ici : [lien]. Sinon, aucun souci.
+
+**Relance 2, par e-mail (14 jours après le premier message, la dernière)**
+
+> Objet : Re : Le niveau réel de votre prochaine session [intitulé], avant le premier jour
+>
+> Bonjour [Prénom],
+>
+> Dernier message de ma part sur ce sujet. Entre-temps, j'ai mis par écrit les cinq preuves de positionnement à pouvoir montrer en audit Qualiopi : https://xcelurself.github.io/xcelurself/preuve-positionnement-qualiopi.html
+> Elles peuvent vous servir, même si le test ne vous concerne pas.
+>
+> Si une session Excel approche, l'essai reste gratuit (jusqu'à 15 stagiaires, valable 30 jours) : [lien du formulaire d'essai].
+>
+> Si vous ne souhaitez plus recevoir de message de ma part, dites-le-moi et je ne vous écris plus.
+>
+> Joffrey Gros
+
+**Relance d'un essai démarré, sans code reçu (10 jours après l'envoi du test)**
+
+À utiliser quand l'organisme a demandé l'essai, que vous avez envoyé le test, et qu'aucun code résultat n'est arrivé.
+
+> Objet : Votre essai du test de positionnement Excel
+>
+> Bonjour [Prénom],
+>
+> Je vous ai envoyé le test le [date]. Je n'ai pas encore reçu de code résultat [ou : j'en ai reçu X sur Y].
+>
+> Votre essai court jusqu'au [date de fin]. Voulez-vous qu'on regarde ensemble ce qui bloque : version d'Excel, consigne, planning des stagiaires ? 20 minutes suffisent : [lien Calendly]
+>
+> Joffrey Gros
+>
+> PS : à la fin de l'essai, je supprime les codes déjà reçus, comme indiqué dans le formulaire.
 
 ### Message aux prescripteurs (consultants Qualiopi, réseaux de formateurs)
 
