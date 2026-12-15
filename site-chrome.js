@@ -40,7 +40,7 @@ var n=document.querySelector('nav');if(n)addEventListener('scroll',function(){n.
     var ds=s.map(function(_,k){var d=document.createElement('button');d.type='button';d.className='car-d';d.setAttribute('aria-label','Avis '+(k+1));d.addEventListener('click',function(){go(k);});dots.appendChild(d);return d;});
     nav.appendChild(prev);nav.appendChild(cnt);nav.appendChild(next);nav.appendChild(dots);c.appendChild(nav);
     var tr=c.querySelector('.car-track');function fit(){tr.style.height=s[i].offsetHeight+'px';}
-    function go(n){i=(n+s.length)%s.length;s.forEach(function(x,k){x.classList.toggle('on',k===i);x.setAttribute('aria-hidden',k===i?'false':'true');});ds.forEach(function(d,k){d.classList.toggle('on',k===i);});cnt.textContent=(i+1)+' / '+s.length;fit();}
+    function go(n){i=(n+s.length)%s.length;s.forEach(function(x,k){x.classList.toggle('on',k===i);x.setAttribute('aria-hidden',k===i?'false':'true');});ds.forEach(function(d,k){d.classList.toggle('on',k===i);d.tabIndex=k===i?0:-1;});cnt.textContent=(i+1)+' / '+s.length;fit();}
     prev.addEventListener('click',function(){go(i-1);});next.addEventListener('click',function(){go(i+1);});
     c.setAttribute('tabindex','0');c.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){go(i-1);}if(e.key==='ArrowRight'){go(i+1);}});
     var x0=null;c.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
