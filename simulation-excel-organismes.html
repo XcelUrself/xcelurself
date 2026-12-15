@@ -374,6 +374,28 @@ dialog.lb::backdrop{background:rgba(26,23,20,.82)}
 .herodark{background:#2b2724;color:#fff;padding-bottom:5.5rem}.herodark .hero{padding-bottom:1rem}.herodark h1,.herodark .eyebrow,.herodark .reassure{color:#fff}.herodark .lead{color:#d8d0c7}.herodark .textlink{color:#fff}.herodark .btn-ghost{color:#fff;border-color:#fff}
 .herodark .hero p.eyebrow{color:#FF8FB3!important}.herodark .q3cap{color:#d8d0c7}.herodark .q3cap b{color:#fff}
 .steps3.over{margin-top:-4.2rem;position:relative;z-index:2}.steps3.over .facts{box-shadow:0 24px 50px rgba(43,39,36,.22)}
+
+/* Trois blocs de texte : vraies captures, textes repliés en quelques lignes */
+.od-1{display:grid;grid-template-columns:.85fr 1.15fr;gap:3rem;align-items:center}
+.od-p2{max-width:720px;margin-top:.8rem;font-size:.92rem;color:var(--muted)}
+.od-stage{position:relative;padding:1.4rem 0 1.6rem}
+.od-win{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2.4rem 3.2rem -1rem rgba(43,39,36,.35),0 0 0 1px rgba(43,39,36,.1)}.od-bar{height:24px;background:#217346;display:flex;align-items:center;gap:6px;padding:0 10px}.od-bar i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.55)}.od-win img{display:block;width:100%;height:auto}
+.od-stage .od-win{transform:perspective(1500px) rotateY(-8deg) rotateX(2deg);transform-origin:left center}
+.od-pin{position:absolute;display:flex;align-items:center;gap:.5rem;background:#fff;border:1px solid var(--bd);border-radius:99px;padding:.35rem .9rem .35rem .4rem;font:700 .8rem Montserrat,sans-serif;box-shadow:0 12px 28px rgba(43,39,36,.2);white-space:nowrap}.od-pin b{width:24px;height:24px;border-radius:50%;background:#FE3A7E;color:#fff;display:grid;place-items:center;font-size:.8rem}
+.od-p1{left:-1rem;top:2.6rem}.od-pp2{right:-.4rem;top:.4rem}.od-pp3{left:2rem;bottom:.2rem}.od-pp4{right:1rem;bottom:2.4rem}
+.od-track{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin-top:1.6rem;align-items:start}
+.od-more2{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;margin-top:1.1rem;align-items:start}
+.od-stp{background:#fff;border:1px solid var(--bd);border-radius:14px;overflow:hidden;box-shadow:0 18px 40px rgba(43,39,36,.1)}
+.od-shot{background:#f1f5f2;aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--bd)}.od-shot img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+.od-tx{padding:1.1rem 1.3rem 1.2rem}.od-tx b{display:block;font:700 1rem/1.25 Montserrat,sans-serif;margin:.2rem 0 .45rem}
+.od-fl{font:800 .72rem Montserrat,sans-serif;color:#D92A66;text-transform:uppercase;letter-spacing:.05em}
+.od-t p{font-size:.86rem;color:var(--ink2);line-height:1.55;margin:0}.od-t a{color:#D92A66;text-decoration:underline}
+html.od-js .od-cl:not(.open){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--n,3);overflow:hidden}
+.od-more{margin-top:.5rem;border:0;background:none;padding:.3rem 0;min-height:32px;font:700 .8rem Montserrat,sans-serif;color:#D92A66;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.od-fiches{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin-top:1.4rem;align-items:start}
+.od-fiche{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:1.3rem 1.4rem;position:relative}.od-fiche:before{content:"";position:absolute;left:0;top:1.3rem;bottom:1.3rem;width:4px;background:#FE3A7E;border-radius:0 4px 4px 0}.od-fiche h3{font:800 1.05rem Montserrat,sans-serif;margin-bottom:.6rem}
+@media(max-width:899px){.od-1{grid-template-columns:1fr;gap:1.6rem}.od-track,.od-more2,.od-fiches{grid-template-columns:1fr}.od-p1{left:.2rem}.od-pp2{right:.2rem}.od-pp4{right:.4rem}.od-stage .od-win{transform:none}}
+@media(prefers-reduced-motion:reduce){.od-stage .od-win{transform:none}}
 </style>
 <link rel="stylesheet" href="site-chrome.css"/>
 <style>.facts .fact b{min-width:1.6rem;color:var(--pink)}.fact strong{display:block;color:var(--ink)}.facts .echange{font-size:.8rem;color:var(--ink2);border-top:1px solid var(--bd);padding-top:1rem}.facts{scroll-margin-top:8rem}
@@ -444,13 +466,10 @@ h1{text-wrap:balance}#definition.compact{padding-block:2.4rem}#definition.compac
     <p class="echange">En échange : un retour d'usage court. Je supprime les codes à la fin de l'essai.</p>
   </aside></div>
 
-<section id="definition" class="compact">
-  <div class="wrap">
-    <h2 class="t rv">Qu'est-ce qu'un test de positionnement Excel ?</h2>
-    <p class="lead rv" style="max-width:720px">Un test de positionnement Excel mesure le niveau réel d'un stagiaire avant la formation. Le mien compte 25 questions pratiques, à faire dans Excel, pour environ 40 minutes. Il couvre quatre domaines (environnement, calculs, mise en forme, données) et classe le résultat en cinq niveaux : Initial, Basique, Opérationnel, Avancé, Expert. L'essai est gratuit jusqu'à 15 stagiaires.</p>
-    <p class="rv" style="max-width:720px">Le compte rendu se conserve comme pièce de positionnement à l'entrée. Ce n'est pas une certification. <a class="textlink" href="preuve-positionnement-qualiopi.html">Quelles preuves garder pour Qualiopi</a> · <a class="textlink" href="positionnement-entree-formation-excel.html">Le guide du positionnement à l'entrée</a></p>
-  </div>
-</section>
+<section id="definition" class="compact"><div class="wrap od-1">
+  <div><h2 class="t rv">Qu'est-ce qu'un test de positionnement Excel ?</h2><p class="lead rv" style="max-width:720px">Un test de positionnement Excel mesure le niveau réel d'un stagiaire avant la formation. Le mien compte 25 questions pratiques, à faire dans Excel, pour environ 40 minutes. Il couvre quatre domaines (environnement, calculs, mise en forme, données) et classe le résultat en cinq niveaux : Initial, Basique, Opérationnel, Avancé, Expert. L'essai est gratuit jusqu'à 15 stagiaires.</p><p class="rv od-p2">Le compte rendu se conserve comme pièce de positionnement à l'entrée. Ce n'est pas une certification. <a class="textlink" href="preuve-positionnement-qualiopi.html">Quelles preuves garder pour Qualiopi</a> · <a class="textlink" href="positionnement-entree-formation-excel.html">Le guide du positionnement à l'entrée</a></p></div>
+  <div class="od-stage rv"><div class="od-win"><div class="od-bar"><i></i><i></i><i></i></div><img src="img/tour-accueil.webp" width="1216" height="784" loading="lazy" decoding="async" alt="Capture du test de positionnement Excel : écran d'accueil de la simulation."/></div><span class="od-pin od-p1"><b>1</b>25 questions</span><span class="od-pin od-pp2"><b>2</b>≈ 40 minutes</span><span class="od-pin od-pp3"><b>3</b>4 domaines</span><span class="od-pin od-pp4"><b>4</b>5 niveaux</span></div>
+</div></section>
 
 <section id="retours" class="compact">
   <div class="wrap">
@@ -579,19 +598,9 @@ h1{text-wrap:balance}#definition.compact{padding-block:2.4rem}#definition.compac
   </div>
 </section>
 
-<section>
-  <div class="wrap">
-    <h2 class="t rv">Avec la licence, vous allez <em>au-delà du positionnement.</em></h2>
-    <p class="sub rv">Du premier test à l'entraînement, puis au suivi de la promo.</p>
-    <div class="items">
-      <div class="item rv"><b>Du premier test à l'entraînement</b><span>En plus du positionnement, vos stagiaires disposent d'une simulation adaptative de 35 questions (environ 60 minutes), en mode Entraînement ou Examen, avec correction, plan de révision et certificat d'entraînement.</span></div>
-      <div class="item rv"><b>Moins de saisie, aucune copie à corriger à la main</b><span>Chaque stagiaire vous envoie son code, vous le collez dans le tableau de bord. Vous obtenez les résultats par stagiaire, la vue du groupe et les notions à travailler en priorité.</span></div>
-      <div class="item rv"><b>Des éléments à joindre à votre suivi</b><span>Un rapport d'une page, à imprimer ou à exporter en PDF, présente les résultats du groupe pour votre financeur ou votre dossier qualité. <a href="exemple-rapport-promo.pdf" data-umami-event="Orga : exemple de rapport (licence)">Voir un exemple (PDF, données fictives)</a>.</span></div>
-      <div class="item rv"><b>Avec le nom de votre organisme</b><span>Il apparaît en mention « Licence : … » dans le fichier, et votre logo peut remplacer ma photo. Mon nom et XcelUrself y restent.</span></div>
-      <div class="item rv"><b>D'une promo à l'autre</b><span>La formule Annuelle couvre jusqu'à 100 stagiaires sur un site pendant 12 mois ; au-delà, c'est sur devis. Les packs se répartissent entre plusieurs groupes, dans la limite des stagiaires achetés, pendant 12 mois. La formule Session couvre un groupe de 15 stagiaires au plus, pendant 3 mois. Mises à jour et assistance par e-mail sont comprises pendant la licence.</span></div>
-    </div>
-  </div>
-</section>
+<section><div class="wrap"><h2 class="t rv">Avec la licence, vous allez <em>au-delà du positionnement.</em></h2><p class="sub rv">Du premier test à l'entraînement, puis au suivi de la promo.</p>
+<div class="od-track"><div class="od-stp rv"><div class="od-shot"><img src="img/simulation-question-tcd.webp" width="2396" height="1870" loading="lazy" decoding="async" alt=""/></div><div class="od-tx"><span class="od-fl">Étape 1</span><b>Du premier test à l'entraînement</b><div class="od-t"><p class="od-cl" style="--n:3">En plus du positionnement, vos stagiaires disposent d'une simulation adaptative de 35 questions (environ 60 minutes), en mode Entraînement ou Examen, avec correction, plan de révision et certificat d'entraînement.</p><button type="button" class="od-more" hidden aria-expanded="false">Lire la suite</button></div></div></div><div class="od-stp rv"><div class="od-shot"><img src="img/tableau-de-bord-stagiaires.webp" width="2478" height="1576" loading="lazy" decoding="async" alt=""/></div><div class="od-tx"><span class="od-fl">Étape 2</span><b>Moins de saisie, aucune copie à corriger à la main</b><div class="od-t"><p class="od-cl" style="--n:3">Chaque stagiaire vous envoie son code, vous le collez dans le tableau de bord. Vous obtenez les résultats par stagiaire, la vue du groupe et les notions à travailler en priorité.</p><button type="button" class="od-more" hidden aria-expanded="false">Lire la suite</button></div></div></div><div class="od-stp rv"><div class="od-shot"><img src="img/tableau-de-bord-rapport.webp" width="2452" height="1864" loading="lazy" decoding="async" alt=""/></div><div class="od-tx"><span class="od-fl">Étape 3</span><b>Des éléments à joindre à votre suivi</b><div class="od-t"><p class="od-cl" style="--n:3">Un rapport d'une page, à imprimer ou à exporter en PDF, présente les résultats du groupe pour votre financeur ou votre dossier qualité. <a href="exemple-rapport-promo.pdf" data-umami-event="Orga : exemple de rapport (licence)">Voir un exemple (PDF, données fictives)</a>.</p><button type="button" class="od-more" hidden aria-expanded="false">Lire la suite</button></div></div></div></div>
+<div class="od-more2"><div class="od-stp rv"><div class="od-tx"><span class="od-fl">Votre organisme</span><b>Avec le nom de votre organisme</b><div class="od-t"><p class="od-cl" style="--n:3">Il apparaît en mention « Licence : … » dans le fichier, et votre logo peut remplacer ma photo. Mon nom et XcelUrself y restent.</p><button type="button" class="od-more" hidden aria-expanded="false">Lire la suite</button></div></div></div><div class="od-stp rv"><div class="od-tx"><span class="od-fl">Durée et volume</span><b>D'une promo à l'autre</b><div class="od-t"><p class="od-cl" style="--n:3">La formule Annuelle couvre jusqu'à 100 stagiaires sur un site pendant 12 mois ; au-delà, c'est sur devis. Les packs se répartissent entre plusieurs groupes, dans la limite des stagiaires achetés, pendant 12 mois. La formule Session couvre un groupe de 15 stagiaires au plus, pendant 3 mois. Mises à jour et assistance par e-mail sont comprises pendant la licence.</p><button type="button" class="od-more" hidden aria-expanded="false">Lire la suite</button></div></div></div></div></div></section>
 
 
 
@@ -687,16 +696,7 @@ h1{text-wrap:balance}#definition.compact{padding-block:2.4rem}#definition.compac
   </div>
 </section>
 
-<section class="alt">
-  <div class="wrap">
-    <h2 class="t rv">Ce qu'il faut <em>savoir avant.</em></h2>
-    <div class="cols">
-      <div class="rv"><h3>Données des stagiaires</h3><p>Le fichier fonctionne entièrement sur l'ordinateur du stagiaire et n'envoie rien de lui-même. Le prénom et le nom sont obligatoires : ils figurent dans le code résultat, avec le score et la réussite question par question. Avec la licence, je ne reçois pas les codes : ils restent chez votre organisme, qui décide de leur usage et de leur durée de conservation. Pendant l'essai gratuit, les codes me parviennent par un formulaire Microsoft Forms ; je les supprime à la fin de l'essai.</p></div>
-      <div class="rv"><h3>Licence d'utilisation</h3><p>Licence non exclusive, au nom de votre organisme, pour vos propres stagiaires. La revente, la diffusion et la modification des fichiers sont interdites. Le contrat détaillé vous est remis avant toute commande.</p></div>
-      <div class="rv"><h3>Compatibilité et portée</h3><p>Excel 2019, 2021 ou Microsoft 365 sous Windows (édition dédiée pour Excel 2019). Cette édition n'a pas encore été testée dans Excel 2019 : contactez-moi avant de commander. Le score est indicatif : entraînement aux certifications Excel, non affilié à un organisme certificateur.</p></div>
-    </div>
-  </div>
-</section>
+<section class="alt"><div class="wrap"><h2 class="t rv">Ce qu'il faut <em>savoir avant.</em></h2><div class="od-fiches"><div class="od-fiche rv"><h3>Données des stagiaires</h3><div class="od-t"><p class="od-cl" style="--n:4">Le fichier fonctionne entièrement sur l'ordinateur du stagiaire et n'envoie rien de lui-même. Le prénom et le nom sont obligatoires : ils figurent dans le code résultat, avec le score et la réussite question par question. Avec la licence, je ne reçois pas les codes : ils restent chez votre organisme, qui décide de leur usage et de leur durée de conservation. Pendant l'essai gratuit, les codes me parviennent par un formulaire Microsoft Forms ; je les supprime à la fin de l'essai.</p><button type="button" class="od-more" hidden aria-expanded="false">Lire la suite</button></div></div><div class="od-fiche rv"><h3>Licence d'utilisation</h3><div class="od-t"><p class="od-cl" style="--n:4">Licence non exclusive, au nom de votre organisme, pour vos propres stagiaires. La revente, la diffusion et la modification des fichiers sont interdites. Le contrat détaillé vous est remis avant toute commande.</p><button type="button" class="od-more" hidden aria-expanded="false">Lire la suite</button></div></div><div class="od-fiche rv"><h3>Compatibilité et portée</h3><div class="od-t"><p class="od-cl" style="--n:4">Excel 2019, 2021 ou Microsoft 365 sous Windows (édition dédiée pour Excel 2019). Cette édition n'a pas encore été testée dans Excel 2019 : contactez-moi avant de commander. Le score est indicatif : entraînement aux certifications Excel, non affilié à un organisme certificateur.</p><button type="button" class="od-more" hidden aria-expanded="false">Lire la suite</button></div></div></div></div></section>
 
 <section id="faq">
   <div class="wrap">
@@ -1245,5 +1245,9 @@ addEventListener('hashchange',()=>ouvre(location.hash));ouvre(location.hash);
 /* arrivée par un lien : on se recale une fois la page chargée */
 addEventListener('load',()=>{const c=location.hash.length>1&&document.getElementById(location.hash.slice(1));if(c)setTimeout(()=>c.scrollIntoView({behavior:'instant'}),1200)})})();
 </script>
-</body>
+<script>
+(function(){document.documentElement.classList.add('od-js');var bs=document.querySelectorAll('.od-more');function fit(){bs.forEach(function(b){var p=b.previousElementSibling;if(p.classList.contains('open')){b.hidden=false;return;}b.hidden=!(p.scrollHeight>p.clientHeight+1);});}
+bs.forEach(function(b){b.addEventListener('click',function(){var p=b.previousElementSibling,o=p.classList.toggle('open');b.textContent=o?'Réduire':'Lire la suite';b.setAttribute('aria-expanded',o);});});
+window.addEventListener('resize',fit);window.addEventListener('load',fit);fit();})();
+</script></body>
 </html>
