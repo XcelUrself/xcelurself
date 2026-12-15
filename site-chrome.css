@@ -189,13 +189,13 @@ nav{view-transition-name:site-nav}
 .car-s figcaption{display:flex;align-items:center;gap:.9rem;font-size:.86rem}
 .car-s figcaption b{display:block}
 .car-s figcaption span span{color:var(--muted,#655d55)}
-.car-nav{display:flex;align-items:center;gap:.7rem;margin-top:1.1rem}
+.car-nav{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;margin-top:1.1rem}
 .car-b{width:44px;height:44px;border:1.5px solid var(--ink,#2b2724);border-radius:50%;background:transparent;color:var(--ink,#2b2724);cursor:pointer;font-size:1.05rem;transition:background-color .2s,color .2s,transform .15s}
 .car-b:hover{background:var(--ink,#2b2724);color:#fff}.car-b:active{transform:scale(.93)}
 .car-b:focus-visible,.car-d:focus-visible{outline:3px solid #1a1714;outline-offset:3px}
 .car-n{font-size:.8rem;color:var(--muted,#655d55);font-variant-numeric:tabular-nums;min-width:3.4em;text-align:center}
 .car-dots{display:flex;gap:2px;margin-left:.4rem}
-.car-d{position:relative;width:20px;height:44px;border:0;padding:0;background:none;cursor:pointer}
+.car-d{position:relative;width:24px;height:44px;border:0;padding:0;background:none;cursor:pointer}
 .car-d::before{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:rgba(43,39,36,.25);transition:background-color .2s,transform .2s}
 .car-d.on::before{background:var(--or1,#FE3A7E);transform:scale(1.35)}
 .dark-car .car-b{border-color:#fff;color:#fff}.dark-car .car-b:hover{background:#fff;color:#1a1714}.dark-car .car-s figcaption span span,.dark-car .car-n{color:#d8d0c7}
@@ -321,3 +321,6 @@ body.cta-seen .mbar{display:none!important}
 body.cta-seen #aide-fab,body.cta-seen #totop{--fab-b:18px}
 /* Cibles tactiles : liens de fin de bloc au moins 44 px sur écran tactile */
 @media(pointer:coarse){.link,.t-learn,.micro a,.proof-more a{display:inline-flex;align-items:center;min-height:44px}}
+
+/* Aperçu Organismes : zones cliquables minces, hauteur et largeur de toucher portées à 44 px sur écran tactile */
+@media(pointer:coarse){.hz-z::before{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}}
