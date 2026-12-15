@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr">
-<head>
+<head><noscript><style>.r{opacity:1!important;transform:none!important}</style></noscript>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Modèles Excel prêts à l'emploi · XcelUrself</title>
@@ -978,6 +978,7 @@ var sc=document.createElement('script');sc.defer=true;sc.src='https://cloud.umam
 <style>
 .ph{padding:clamp(2.4rem,5vw,4rem) clamp(1.25rem,5vw,4rem) 0}.ph-in{max-width:1160px;margin:0 auto}.ph .eyebrow{margin-bottom:.8rem}.ph h1{font-family:'Montserrat',sans-serif;font-size-adjust:.46;letter-spacing:-.02em;font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.04;font-weight:700;text-wrap:balance;max-width:20ch}.ph p.ph-s{max-width:56ch;color:var(--ink2);margin-top:1rem;font-size:1.05rem}
 </style>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"/>
 </head>
 <body>
 <div class="drawer" id="drawer" aria-modal="true" role="dialog" aria-label="Navigation">
@@ -1439,7 +1440,7 @@ document.querySelectorAll('.tc-text').forEach(function(p){
     act.appendChild(a);
     var rs=el('button','pq-link','Recommencer'); rs.type='button'; rs.addEventListener('click',function(){A={}; step=0; renderQ(); focusTitle('.pq-q');});
     act.appendChild(rs); w.appendChild(act);
-    w.appendChild(el('p','pq-foot','Pas encore sûr ? <a href="#essai">Teste d\'abord le cours gratuit</a>.'));
+    w.appendChild(el('p','pq-foot','Pas encore sûr ? <a href="formations.html#essai">Teste d\'abord le cours gratuit</a>.'));
     main.appendChild(w); setProg(); focusTitle('.pq-t');
   }
   back.addEventListener('click',function(){ if(step===3){step=2;} else if(step>0){step--;} renderQ(); focusTitle('.pq-q'); });
@@ -1478,7 +1479,7 @@ document.querySelectorAll('.tc-text').forEach(function(p){
 @media (min-width:801px){#totop{right:24px;bottom:calc(var(--fab-b,18px) + 64px)}}
 @media (prefers-reduced-motion:reduce){#totop{transition:none}}
 @media(min-width:1161px){.proof,.trust,.skills-sec,.peda,.about,.testi,.cta-final,.channels,.faq,.lead,.team,.carnets,.cp-hero,.cp-sec,.mc,.ph{padding-left:calc(max(0px,(100% - 1160px)/2) + clamp(1.25rem,5vw,4rem));padding-right:calc(max(0px,(100% - 1160px)/2) + clamp(1.25rem,5vw,4rem))}}
-</style>
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}</style>
 <script>
 (function(){
   var b=document.getElementById('totop');if(!b)return;
