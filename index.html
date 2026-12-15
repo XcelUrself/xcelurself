@@ -349,6 +349,30 @@ body:has(.drawer.open) .mbar{display:none!important}
 /* Transition haut de page / preuve : bord incliné dans l'angle du tableau de bord */
 @media(min-width:900px){.proof{margin-top:-56px;padding-top:calc(clamp(2.2rem,5vw,3.4rem) + 56px);clip-path:polygon(0 56px,100% 0,100% 100%,0 100%)}}
 @media(max-width:899px){.pcards{grid-template-columns:1fr}.plogos{justify-content:center;gap:1rem 1.8rem}.plogos li{width:30%;min-width:96px}.p-le{width:92px}.p-lu{width:62px}.p-st{width:100px}.p-al{width:60px}.p-db{width:104px}.p-cr{width:112px}.plogos li{width:auto}}
+/* Par où commencer : porte principale en vedette, aperçu Excel par catégorie */
+.pd{margin-top:1.6rem;display:grid;grid-template-columns:.92fr 1.18fr;gap:2.4rem;align-items:center}
+.pd-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.4rem}
+.pd-list a{display:flex;align-items:center;gap:1.1rem;padding:1.05rem 1rem 1.05rem 1.2rem;border-radius:14px;transition:background-color .25s}
+.pd-list li:not(.star) a{border:1px solid transparent}.pd-list li:not(.star):hover a,.pd-list li:not(.star).on a{background:rgba(254,58,126,.07);border-color:rgba(254,58,126,.35)}
+.pd-n{font-weight:800;font-size:.85rem;color:var(--muted);width:1.6rem}.pd-list li.on .pd-n{color:var(--or1)}
+.pd-t{flex:1;display:flex;flex-direction:column;gap:.15rem}.pd-t b{font-size:1.1rem;letter-spacing:-.01em}.pd-t em{font-style:normal;font-size:.88rem;color:var(--ink2)}
+.pd-list svg{opacity:.4;transition:transform .3s cubic-bezier(.22,1,.36,1),opacity .3s}.pd-list li.on:not(.star) svg{opacity:1;transform:translateX(4px);color:var(--or1)}
+.pd-list .star a{display:flex;flex-direction:column;align-items:flex-start;gap:.55rem;background:#2b2724;color:#fff;padding:1.9rem 2rem 2rem;border-radius:18px;box-shadow:0 22px 44px rgba(43,39,36,.25)}
+.pd-list .star small{font-weight:700;font-size:.85rem;color:#ff8fb3}.pd-list .star b{font-size:clamp(1.8rem,3vw,2.3rem);line-height:1.1;letter-spacing:-.02em}.pd-list .star em{font-style:normal;color:#d8d0c7;max-width:44ch;line-height:1.5}
+.pd-btn{margin-top:.5rem;display:inline-flex;gap:.5rem;align-items:center;background:var(--or1);color:#fff;font-weight:800;font-size:.9rem;padding:.8rem 1.3rem;border-radius:999px}.pd-btn svg{opacity:1}
+.pd-stage{position:relative;perspective:1700px;aspect-ratio:1230/1031;min-height:340px}
+.ps{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(14px);filter:blur(3px);transition:opacity .5s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1),filter .5s cubic-bezier(.22,1,.36,1);pointer-events:none}
+.pd[data-on="1"] .ps1,.pd[data-on="2"] .ps2,.pd[data-on="3"] .ps3,.pd[data-on="4"] .ps4{opacity:1;transform:none;filter:none}
+.ps1 img{position:absolute;width:74%;height:auto;border-radius:12px;box-shadow:0 30px 60px rgba(43,39,36,.28);transform:rotateY(-16deg) rotateX(5deg)}
+.ps1 .w3{left:24%;top:2%;opacity:.9}.ps1 .w2{left:12%;top:14%}.ps1 .w1{left:0;top:27%;width:80%}
+.pd[data-on="1"] .ps1 img{animation:pdf 7s ease-in-out infinite alternate}.pd[data-on="1"] .ps1 .w2{animation-delay:-2s}.pd[data-on="1"] .ps1 .w3{animation-delay:-4s}
+@keyframes pdf{from{translate:0 0}to{translate:0 -12px}}
+.win{width:94%;background:#fff;border-radius:11px;overflow:hidden;box-shadow:-24px 32px 60px rgba(43,39,36,.3);transform:rotateY(-22deg) rotateX(8deg)}
+.win-bar{height:26px;background:#217346;display:flex;align-items:center;justify-content:flex-end;gap:7px;padding:0 12px}.win-bar i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.75)}
+.win img{display:block;width:100%;height:auto}
+.pd[data-on]:not([data-on="1"]) .win{animation:pdf 7s ease-in-out infinite alternate}
+@media(max-width:899px){.pd{grid-template-columns:1fr}.pd-stage{order:-1;aspect-ratio:1230/900;margin-bottom:.8rem}.ps2,.ps3,.ps4{display:none}.pd[data-on] .ps1{opacity:1;transform:none;filter:none}}
+@media(prefers-reduced-motion:reduce){.ps1 img,.win{animation:none!important}.ps{transition:none}}
 </style>
 <link rel="stylesheet" href="site-chrome.css"/>
 </head>
@@ -420,7 +444,20 @@ body:has(.drawer.open) .mbar{display:none!important}
 
 <section class="band"><div class="c">
   <h2>Par où commencer ?</h2>
-  <div class="entrees"><a class="door principale" href="simulation-excel-organismes.html" data-umami-event="Accueil : porte test"><img src="img/tableau-de-bord-stagiaires.webp" width="2478" height="1576" alt="" loading="lazy"><small>Organismes et formateurs</small><h3>J'évalue mes stagiaires</h3><p>Un test de positionnement Excel pour votre promo. Essai gratuit jusqu'à 15 stagiaires, puis licence pour la simulation complète et le tableau de bord.</p><span class="go">Découvrir le test <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></a><ul class="autres"><li><a href="entreprises.html" data-umami-event="Accueil : porte entreprises"><span><b>Je cherche une formation sur mesure</b>Entreprises : Excel, Power Query, Power BI et PowerPoint, en présentiel ou à distance.</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></li><li><a href="formations.html" data-umami-event="Accueil : porte formations"><span><b>Je veux apprendre</b>25 formations vidéo, du gratuit à 109,99 €, avec fichiers d'exercices et sans date limite.</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></li><li><a href="modeles-excel.html" data-umami-event="Accueil : porte modèles"><span><b>Je cherche un modèle Excel</b>Échéancier Urssaf, pack photographe de mariage, carnets d'exercices qui se corrigent seuls.</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></li></ul></div>
+<div class="pd" data-on="1">
+<ul class="pd-list">
+<li class="star on" data-p="1"><a href="simulation-excel-organismes.html" data-umami-event="Accueil : porte test"><small>Organismes et formateurs</small><b>J'évalue mes stagiaires</b><em>Un test de positionnement Excel pour votre promo. Essai gratuit jusqu'à 15 stagiaires, puis licence pour la simulation complète et le tableau de bord.</em><span class="pd-btn">Découvrir le test <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></a></li>
+<li data-p="2"><a href="entreprises.html" data-umami-event="Accueil : porte entreprises"><span class="pd-n">02</span><span class="pd-t"><b>Je cherche une formation sur mesure</b><em>Entreprises : Excel, Power Query, Power BI et PowerPoint, en présentiel ou à distance.</em></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></li>
+<li data-p="3"><a href="formations.html" data-umami-event="Accueil : porte formations"><span class="pd-n">03</span><span class="pd-t"><b>Je veux apprendre</b><em>25 formations vidéo, du gratuit à 109,99 €, avec fichiers d'exercices et sans date limite.</em></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></li>
+<li data-p="4"><a href="modeles-excel.html" data-umami-event="Accueil : porte modèles"><span class="pd-n">04</span><span class="pd-t"><b>Je cherche un modèle Excel</b><em>Échéancier Urssaf, pack photographe de mariage, carnets d'exercices qui se corrigent seuls.</em></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></li>
+</ul>
+<div class="pd-stage" aria-hidden="true">
+<div class="ps ps1"><img class="w3" src="img/q3-rapport.webp" width="1230" height="1031" alt=""><img class="w2" src="img/q3-stagiaires.webp" width="1230" height="1031" alt=""><img class="w1" src="img/q3-ma-promo.webp" width="1230" height="1031" alt=""></div>
+<div class="ps ps2"><div class="win"><div class="win-bar"><i></i><i></i><i></i></div><img src="img/reporting-primes-exemple.png" width="1200" height="800" alt="" loading="lazy"></div></div>
+<div class="ps ps3"><div class="win"><div class="win-bar"><i></i><i></i><i></i></div><img src="miniature-216401.jpg" width="2592" height="1152" alt="" loading="lazy"></div></div>
+<div class="ps ps4"><div class="win"><div class="win-bar"><i></i><i></i><i></i></div><img src="modele-crm.webp" width="720" height="540" alt="" loading="lazy"></div></div>
+</div></div>
+<script>(function(){var d=document.querySelector(".pd"),ls=d.querySelectorAll(".pd-list li");function on(l){d.querySelector(".pd-list li.on").classList.remove("on");l.classList.add("on");d.dataset.on=l.dataset.p}[].forEach.call(ls,function(l){l.addEventListener("mouseenter",function(){on(l)});l.addEventListener("focusin",function(){on(l)})});d.querySelector(".pd-list").addEventListener("mouseleave",function(){on(ls[0])})})()</script>
   <p class="dres" style="margin-top:1.2rem;font-size:.92rem;color:var(--ink2)">Pour les organismes de formation : <a href="positionnement-entree-formation-excel.html" data-umami-event="Accueil : guide positionnement" style="font-weight:700;text-decoration:underline;text-underline-offset:3px">organiser le positionnement à l'entrée d'une formation Excel</a>.</p>
 </div></section>
 
@@ -479,7 +516,7 @@ body:has(.drawer.open) .mbar{display:none!important}
 <script src="site-aide.js" defer></script>
 <script>
 (function(){
-var S=['.hero .c>div:first-child>*','.proof h2','.proof-sub','.plogos li','.pcards .t-tilt','.proof-more','.band .c>h2','.band .entrees','.band .dres','.about','.band .q','.band .fq','.cta-band .c>*'];
+var S=['.hero .c>div:first-child>*','.proof h2','.proof-sub','.plogos li','.pcards .t-tilt','.proof-more','.band .c>h2','.pd','.band .dres','.about','.band .q','.band .fq','.cta-band .c>*'];
 var els=[].slice.call(document.querySelectorAll(S.join(',')));
 els.forEach(function(e){e.classList.add('rv');var k=0,p=e.previousElementSibling;while(p&&p.classList.contains('rv')){k++;p=p.previousElementSibling}e.style.setProperty('--i',Math.min(k,6))});
 if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('is-shown')});}
