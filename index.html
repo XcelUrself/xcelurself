@@ -314,6 +314,24 @@ body:has(.drawer.open) .mbar{display:none!important}
 .q3ev small{display:block;font-weight:500;font-size:.8em;color:var(--muted)}
 .q3cap{font-size:.74rem;color:var(--muted);margin-top:.4rem}.q3cap b{color:var(--ink)}
 @media(prefers-reduced-motion:reduce){.q3scene,.q3v2,.q3v3,.q3cur,.q3cur svg,.q3rp{animation:none!important}.q3cur,.q3rp{display:none}}
+
+/* Bloc preuve : logos unifiés sur bandeau sombre, trois avis */
+.proof{background:#2b2724;color:#fff;padding:clamp(2.2rem,5vw,3.4rem) 0}
+.proof h2{font-size:clamp(1.5rem,3vw,1.9rem);font-weight:800;letter-spacing:-.02em;text-align:center;color:#fff}
+.proof-sub{text-align:center;color:#d8d0c7;font-size:.92rem;margin:.5rem 0 2rem}
+.plogos{list-style:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.2rem 1.6rem;padding:0 0 2.2rem;border-bottom:1px solid rgba(255,255,255,.18)}
+.plogos li{display:flex;align-items:center;justify-content:center;height:56px}
+.plogos img{display:block;height:auto;max-width:100%;filter:brightness(0) invert(1);opacity:.92}
+.p-le{width:118px}.p-lu{width:84px}.p-st{width:132px}.p-al{width:78px}.p-db{width:146px}.p-cr{width:150px}
+.pcards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:2.2rem}
+.pcard{background:#fff;color:var(--ink);border-radius:16px;padding:1.6rem 1.6rem 1.4rem;display:flex;flex-direction:column;gap:1rem;box-shadow:0 14px 30px rgba(0,0,0,.25);margin:0}
+.pcard:before{content:"\201C";font-size:3.4rem;line-height:.5;font-weight:800;color:var(--or1);height:1.5rem}
+.pcard p{font-size:1rem;line-height:1.5;font-weight:600}
+.pcard .pwho{margin-top:auto;font-size:.8rem;color:var(--muted);line-height:1.45}.pcard .pwho b{display:block;color:var(--ink);font-size:.88rem}
+.proof-more{text-align:center;margin-top:1.6rem;font-size:.9rem}.proof-more a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px}.proof-more a:hover{color:var(--or1)}
+/* Transition haut de page / preuve : bord incliné dans l'angle du tableau de bord */
+@media(min-width:900px){.proof{margin-top:-56px;padding-top:calc(clamp(2.2rem,5vw,3.4rem) + 56px);clip-path:polygon(0 56px,100% 0,100% 100%,0 100%)}}
+@media(max-width:899px){.pcards{grid-template-columns:1fr}.plogos{justify-content:center;gap:1rem 1.8rem}.plogos li{width:30%;min-width:96px}.p-le{width:92px}.p-lu{width:62px}.p-st{width:100px}.p-al{width:60px}.p-db{width:104px}.p-cr{width:112px}.plogos li{width:auto}}
 </style>
 <link rel="stylesheet" href="site-chrome.css"/>
 </head>
@@ -371,7 +389,17 @@ body:has(.drawer.open) .mbar{display:none!important}
     </figure>
   </div>
 </section>
-<div class="logos-wrap"><div class="c"><p class="logos-lab">Ils m'ont fait confiance</p><ul class="logos"><li><img src="logos/leyton.svg" alt="Leyton" width="150" height="44" loading="lazy"/></li><li><img src="logos/luxembourg-stock-exchange.png" alt="Luxembourg Stock Exchange" width="150" height="44" loading="lazy"/></li><li><img src="logos/groupe-studi.svg" alt="Groupe STUDI" width="150" height="44" loading="lazy"/></li><li><img src="logos/alpro-danone.webp" alt="Alpro-Danone" width="150" height="44" loading="lazy"/></li><li><img src="logos/deutsche-bank.svg" alt="Deutsche Bank" width="150" height="44" loading="lazy"/></li><li><img src="logos/croix-rouge.svg" alt="La Croix-Rouge" width="150" height="44" loading="lazy"/></li></ul></div></div>
+<section class="proof" aria-labelledby="proof-t"><div class="c">
+<h2 id="proof-t">Ils m'ont fait confiance</h2>
+<p class="proof-sub">4,9 / 5 en formation en entreprise · plus de 2&nbsp;000 professionnels formés en direct</p>
+<ul class="plogos"><li><img class="p-le" src="logos/leyton.svg" alt="Leyton" width="118" height="44" loading="lazy"/></li><li><img class="p-lu" src="logos/luxembourg-stock-exchange-t.png" alt="Luxembourg Stock Exchange" width="84" height="44" loading="lazy"/></li><li><img class="p-st" src="logos/groupe-studi.svg" alt="Groupe STUDI" width="132" height="44" loading="lazy"/></li><li><img class="p-al" src="logos/alpro-danone.webp" alt="Alpro-Danone" width="78" height="44" loading="lazy"/></li><li><img class="p-db" src="logos/deutsche-bank.svg" alt="Deutsche Bank" width="146" height="44" loading="lazy"/></li><li><img class="p-cr" src="logos/croix-rouge.svg" alt="La Croix-Rouge française" width="150" height="44" loading="lazy"/></li></ul>
+<div class="pcards">
+<blockquote class="pcard"><p>Explications très claires, très pédagogue, s'adapte très bien au niveau du formé.</p><div class="pwho"><b>Cécile Naudot</b>Responsable RH, Valobat</div></blockquote>
+<blockquote class="pcard"><p>Formation sur mesure, quoi de mieux pour progresser à son rythme ? La méthode de Joffrey est parfaite.</p><div class="pwho"><b>Nathalie Rance</b>Contrôleuse de gestion, La Poste Groupe</div></blockquote>
+<blockquote class="pcard"><p>Joffrey est un formateur expert Excel, Power Query et Power BI.</p><div class="pwho"><b>Nicolas Parent</b>Microsoft MVP, formateur Excel certifié Expert, Morpheus Formation</div></blockquote>
+</div>
+<p class="proof-more"><a href="avis.html" data-umami-event="Accueil : preuve tous les avis">Lire tous les avis</a></p>
+</div></section>
 
 <section class="band"><div class="c">
   <h2>Par où commencer ?</h2>
