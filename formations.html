@@ -964,6 +964,26 @@ section,.ticker,.trust,.channels{position:relative;z-index:1}
 
 .feature-rdv{position:relative;z-index:2;color:#fff;font-weight:700;text-decoration:underline;text-decoration-color:var(--or1);text-decoration-thickness:2px;text-underline-offset:4px;white-space:nowrap}
 @media(max-width:800px){.feature-rdv{display:flex;align-items:center;min-height:44px;width:fit-content}.feature-note .sep{display:none}}
+
+/* Haut de page : éventail de couvertures qui flottent, cours gratuit au premier plan */
+.hB{padding:clamp(2.2rem,5vw,3.4rem) 0 2rem}.hB .w{display:grid;grid-template-columns:.9fr 1.1fr;gap:3rem;align-items:center}
+.w{max-width:1100px;margin:0 auto;padding:0 1.5rem}
+.hB h1{font-size:clamp(2.2rem,4.6vw,3.6rem);line-height:1.03;margin:.5rem 0 1rem}.hB .eyebrow{margin-bottom:.4rem}
+.ph-s{font-size:1.02rem;color:var(--ink2);max-width:46ch}
+.fan{position:relative;container-type:inline-size;aspect-ratio:100/76;perspective:1400px;min-width:0}
+.cv{margin:0;position:absolute;width:58%;border-radius:12px;overflow:hidden;transform:rotateY(-16deg) rotateX(6deg) rotateZ(-2deg);box-shadow:0 2rem 3rem -1rem rgba(43,39,36,.45),0 0 0 1px rgba(43,39,36,.08);animation:fl 7s ease-in-out infinite;transition:scale .35s cubic-bezier(.22,1,.36,1)}
+.cv:hover{scale:1.04}.cv img{display:block;width:100%;height:auto}
+.f1{left:0;top:0}.f2{left:17%;top:17%;animation-delay:-1.8s}.f3{left:34%;top:34%;animation-delay:-3.6s}.f4{left:6%;top:56%;animation-delay:-5.4s}
+@keyframes fl{0%,100%{translate:0 0}50%{translate:0 -2.2cqw}}
+.badge{position:absolute;left:.7rem;top:.7rem;background:#FE3A7E;color:#fff;font:800 .72rem Montserrat,sans-serif;padding:.3rem .7rem;border-radius:99px}
+.play{position:absolute;inset:0;margin:auto;width:54px;height:54px;border-radius:50%;background:rgba(254,58,126,.95);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:pl 2.6s ease-out infinite}
+@keyframes pl{0%{box-shadow:0 10px 30px rgba(0,0,0,.35),0 0 0 0 rgba(254,58,126,.55)}70%,100%{box-shadow:0 10px 30px rgba(0,0,0,.35),0 0 0 16px rgba(254,58,126,0)}}
+.band2{padding:0 0 3rem}.band2 .w{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:1.1rem;align-items:start}
+.qc{margin:0;background:#fff;border:1px solid var(--bd);border-radius:14px;padding:1.2rem 1.4rem;box-shadow:0 18px 40px rgba(43,39,36,.1)}.qc blockquote{margin:0 0 .7rem;font-size:.98rem;line-height:1.5;color:var(--ink)}.qc figcaption{font-size:.78rem;color:var(--muted)}
+.fc{display:grid;gap:.5rem;align-content:start;border:1px solid var(--bd);border-radius:14px;padding:1.3rem 1.4rem;background:#F1F5F2}
+.fc .free-k{font:700 .75rem Montserrat,sans-serif;color:#D92A66;text-transform:uppercase;letter-spacing:.04em;margin:0}.fc .free-t{font:800 1.3rem/1.15 Montserrat,sans-serif;margin:0}.fc .free-d,.fc .free-l{font-size:.86rem;margin:0}.fc .btn{justify-self:start;margin-top:.4rem}
+@media(max-width:899px){.hB .w{grid-template-columns:1fr;gap:1.6rem}.band2 .w{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.cv,.play{animation:none!important}}
 </style>
 <!-- Mesure d'audience Umami : sans cookie, aucune bannière requise.
      Site Umami : XcelUrself (xcelurself.github.io). -->
@@ -1024,21 +1044,20 @@ var sc=document.createElement('script');sc.defer=true;sc.src='https://cloud.umam
 </nav>
 
 <main>
-<section class="ph"><div class="ph-in"><p class="eyebrow">Formations vidéo</p><h1>25 formations vidéo, chacune avec son fichier d'exercices</h1><p class="ph-s">Du gratuit à 109,99 €, à ton rythme et sans date limite. Des parcours dans l'ordre conseillé, du débutant à l'avancé.</p></div></section>
-<section class="proof" id="essai">
-  <div class="proof-inner">
-    <div class="proof-quotes"><figure class="pq"><blockquote>« Tuto clair, net et précis. Super bien fait. »</blockquote><figcaption>Nathalie Le Grand, apprenante · Formation vidéo en ligne</figcaption></figure><figure class="pq"><blockquote>« Beaucoup de réponses à mes questions. Va falloir que je m'habitue. Merci encore. Excellent tutoriel. »</blockquote><figcaption>Patrick Daniel, apprenant · Formation vidéo en ligne</figcaption></figure></div>
-    <div class="proof-free">
-      <div>
-        <p class="free-k">Gratuit · 6 min</p>
-        <p class="free-t">Regarde un cours avant d'acheter</p>
-        <p class="free-d">Créer un lien hypertexte avec une fonction Excel, avec un bouton cliquable en bonus.</p>
-        <p class="free-l">Un cours vidéo ne se rembourse pas une fois démarré : c'est pour cela que celui-ci est gratuit.</p>
-      </div>
-      <a class="btn btn-primary" href="https://fr.tuto.com/excel/tuto-gratuit-creer-lien-hypertexte-fonction,183391.html?cc=eugRnv" target="_blank" rel="noopener" data-umami-event="Clic tuto gratuit">Regarder le cours gratuit</a>
-    </div>
+<section class="hB"><div class="w">
+  <div><p class="eyebrow">Formations vidéo</p><h1>25 formations vidéo, chacune avec son fichier d'exercices</h1><p class="ph-s">Du gratuit à 109,99 €, à ton rythme et sans date limite. Des parcours dans l'ordre conseillé, du débutant à l'avancé.</p></div>
+  <div class="fan" role="img" aria-label="Couvertures de cours : Power Query, Power BI, Tableaux croisés dynamiques et le cours gratuit sur le lien hypertexte">
+    <figure class="cv f1"><img src="miniature-216401.jpg" alt="" width="2592" height="1152" decoding="async"/></figure>
+    <figure class="cv f2"><img src="miniature-216471.jpg" alt="" width="2592" height="1152" decoding="async"/></figure>
+    <figure class="cv f3"><img src="miniature-177111.jpg" alt="" width="2592" height="1152" decoding="async"/></figure>
+    <figure class="cv f4"><img src="miniature-183391.jpg" alt="" width="2592" height="1152" decoding="async"/><span class="badge">Gratuit · 6 min</span><span class="play"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span></figure>
   </div>
-</section>
+</div></section>
+<section class="band2" id="essai"><div class="w">
+  <figure class="qc"><blockquote>« Tuto clair, net et précis. Super bien fait. »</blockquote><figcaption>Nathalie Le Grand, apprenante · Formation vidéo en ligne</figcaption></figure>
+  <figure class="qc"><blockquote>« Beaucoup de réponses à mes questions. Va falloir que je m'habitue. Merci encore. Excellent tutoriel. »</blockquote><figcaption>Patrick Daniel, apprenant · Formation vidéo en ligne</figcaption></figure>
+  <div class="fc"><p class="free-k">Gratuit · 6 min</p><p class="free-t">Regarde un cours avant d'acheter</p><p class="free-d">Créer un lien hypertexte avec une fonction Excel, avec un bouton cliquable en bonus.</p><p class="free-l">Un cours vidéo ne se rembourse pas une fois démarré : c'est pour cela que celui-ci est gratuit.</p><a class="btn btn-primary" href="https://fr.tuto.com/excel/tuto-gratuit-creer-lien-hypertexte-fonction,183391.html?cc=eugRnv" target="_blank" rel="noopener" data-umami-event="Clic tuto gratuit">Regarder le cours gratuit</a></div>
+</div></section>
 <section id="pedagogie" class="peda">
   <div class="peda-inner wrap">
     <div class="peda-right r d1">
