@@ -329,6 +329,8 @@ body:has(.drawer.open) .mbar{display:none!important}
 .pcard p{font-size:1rem;line-height:1.5;font-weight:600}
 .pcard .pwho{margin-top:auto;font-size:.8rem;color:var(--muted);line-height:1.45}.pcard .pwho b{display:block;color:var(--ink);font-size:.88rem}
 .proof-more{text-align:center;margin-top:1.6rem;font-size:.9rem}.proof-more a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px}.proof-more a:hover{color:var(--or1)}
+/* Transition haut de page / preuve : bord incliné dans l'angle du tableau de bord */
+@media(min-width:900px){.proof{margin-top:-56px;padding-top:calc(clamp(2.2rem,5vw,3.4rem) + 56px);clip-path:polygon(0 56px,100% 0,100% 100%,0 100%)}}
 @media(max-width:899px){.pcards{grid-template-columns:1fr}.plogos{justify-content:center;gap:1rem 1.8rem}.plogos li{width:30%;min-width:96px}.p-le{width:92px}.p-lu{width:62px}.p-st{width:100px}.p-al{width:60px}.p-db{width:104px}.p-cr{width:112px}.plogos li{width:auto}}
 </style>
 <link rel="stylesheet" href="site-chrome.css"/>
