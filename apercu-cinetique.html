@@ -403,6 +403,86 @@ h2.t em,.lv-h em{font-family:var(--serif);font-style:italic;font-weight:400;colo
   .lv-n{margin-left:0}
 }
 @media (prefers-reduced-motion:reduce){.lv-list li{transition:none}}
+
+/* ===== langue commune : chapitres, filets, rythme ===== */
+div[role=main]{counter-reset:ch}
+div[role=main] h2.t,div[role=main] .lv-h{counter-increment:ch}
+div[role=main] h2.t::before,div[role=main] .lv-h::before{content:counter(ch,decimal-leading-zero);display:block;font-size:.78rem;font-weight:700;letter-spacing:.16em;line-height:1;color:var(--pink);margin-bottom:1rem;font-style:normal;font-family:'Montserrat',sans-serif}
+div[role=main] .alt{background:transparent}
+div[role=main] > section{padding-block:clamp(3.2rem,7vw,6.5rem)}
+div[role=main] > section + section{border-top:1px solid var(--bd)}
+div[role=main] .sub{max-width:34rem}
+/* en-têtes asymétriques : titre à gauche, chapô à droite */
+div[role=main] :is(#comparatif,#parcours,#tarifs,#licence) > .wrap,div[role=main] section:has(> .wrap > .items) > .wrap{display:grid;grid-template-columns:5fr 7fr;gap:0 clamp(2rem,6vw,6rem);align-items:end}
+div[role=main] :is(#comparatif,#parcours,#tarifs,#licence) > .wrap > *,div[role=main] section:has(> .wrap > .items) > .wrap > *{grid-column:1/-1}
+div[role=main] :is(#comparatif,#parcours,#tarifs,#licence) > .wrap > h2.t,div[role=main] section:has(> .wrap > .items) > .wrap > h2.t{grid-column:1;grid-row:1}
+div[role=main] :is(#comparatif,#parcours,#tarifs,#licence) > .wrap > .sub,div[role=main] section:has(> .wrap > .items) > .wrap > .sub{grid-column:2;grid-row:1;margin-bottom:.3rem}
+/* avis : citations en serif, sans cartes */
+#retours .quotes{grid-template-columns:repeat(3,1fr);gap:0 clamp(1.5rem,4vw,3.5rem);align-items:start}
+#retours .quote{background:none;border:0;border-radius:0;border-top:2px solid var(--ink);padding:1.1rem 0 0;gap:1.6rem}
+#retours .quote:nth-child(2){margin-top:2.4rem}#retours .quote:nth-child(3){margin-top:4.8rem}
+#retours .quote blockquote{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(1.5rem,2.3vw,2.1rem);line-height:1.12;letter-spacing:-.01em}
+#retours .quote .av{width:44px;height:44px}
+/* comparatif : un tableau à filets, la licence soulignée de rose */
+.cmp-wrap{border:0;border-radius:0;background:none;border-top:2px solid var(--ink)}
+.cmp thead th,.cmp thead th.lic{background:none;color:var(--ink);box-shadow:none}
+.cmp thead th.lic{color:var(--pink);border-bottom:3px solid var(--pink)}
+.cmp tbody td,.cmp tbody th{background:none}
+/* parcours : grands chiffres en serif, décalés */
+#parcours .step{border-top:1px solid var(--bd)}
+#parcours .step .n{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(4.5rem,9vw,8rem);line-height:.85;letter-spacing:-.02em;margin-left:-.03em}
+#parcours .step:nth-child(2){margin-top:2.4rem}#parcours .step:nth-child(3){margin-top:4.8rem}
+/* grille tarifaire : prix en serif */
+.tablewrap{border:0;border-radius:0;background:none;border-top:2px solid var(--ink)}
+.tablewrap th{background:none;color:var(--ink);letter-spacing:.1em;text-transform:uppercase}
+#tarifs td.n{font-family:var(--serif);font-style:italic;font-weight:400;font-size:2.1rem;line-height:1;letter-spacing:-.01em}
+/* LE bloc sombre : l'essai gratuit, pleine largeur */
+#pilote{background:var(--ink);color:#fff;border-top:0!important}
+#pilote .pilot{background:none;border-radius:0;padding:0;gap:2rem clamp(2rem,7vw,7rem);grid-template-columns:7fr 5fr}
+#pilote .pilot h2{font-size:clamp(2.4rem,6vw,5.4rem);font-weight:900;letter-spacing:-.045em;line-height:.95;margin-bottom:1.4rem;color:#fff}
+#pilote .pilot h2 em{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.08em;letter-spacing:-.015em}
+#pilote .pilot p{font-size:1rem}
+#pilote .pilot > div + div{border-left:1px solid rgba(255,255,255,.18);padding-left:clamp(1.5rem,3vw,3rem)}
+/* savoir avant : trois colonnes inégales, filets */
+.cols{grid-template-columns:5fr 4fr 4fr;gap:0 clamp(1.5rem,4vw,3.5rem)}
+.cols > *{border-top:1px solid var(--bd);padding-top:1.1rem}
+.cols h3{font-size:1.05rem}
+/* faq : question à gauche, réponses à droite */
+#faq > .wrap{display:grid;grid-template-columns:4fr 8fr;gap:0 clamp(2rem,6vw,6rem);align-items:start}
+#faq > .wrap > h2.t{position:sticky;top:8.5rem;grid-column:1}
+#faq > .wrap > .faq{grid-column:2;max-width:none}
+/* appel final : sans bloc, très grand, sur filet */
+#final .final{background:none;color:var(--ink);border-radius:0;text-align:left;padding:2rem 0 0;border-top:2px solid var(--ink)}
+#final .final h2{font-size:clamp(2.4rem,7vw,6.2rem);font-weight:900;letter-spacing:-.05em;line-height:.92;max-width:14em;margin-bottom:1.6rem;text-wrap:balance}
+#final .final h2 em{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.08em;color:var(--pink);letter-spacing:-.02em}
+#final .final p{color:var(--ink2);margin:0 0 1.8rem;max-width:34rem;font-size:1rem}
+#final .final .cta{justify-content:flex-start}
+#final .final .btn-ghost{color:var(--ink);border-color:var(--ink)}
+#final .final :focus-visible{outline-color:#1a1714}
+@media (hover:hover) and (pointer:fine){#final .final .btn-ghost:hover{background:var(--ink);color:#fff}}
+
+/* corrections : la serif ne doit pas hériter du font-size-adjust d'origine */
+h2.t em,.lv-h em,.hero2 .ln.acc,.steps2 .snum,#parcours .step .n,#tarifs td.n,#pilote .pilot h2 em,#final .final h2 em,#retours .quote blockquote{font-size-adjust:none}
+#retours.compact .quote{padding:1.1rem 0 0}
+#retours .quote blockquote{font-size:clamp(1.7rem,2.9vw,2.6rem);line-height:1.08}
+div[role=main] .cmp-wrap{border:0;border-radius:0;border-top:2px solid var(--ink);background:none}
+div[role=main] .cmp thead th{background:none!important;color:var(--ink)!important}
+div[role=main] .cmp thead th.lic{color:var(--pink)!important;border-bottom:3px solid var(--pink)}
+div[role=main] .cmp tbody td,div[role=main] .cmp tbody th{background:none!important}
+div[role=main] :is(#comparatif,#parcours,#tarifs,#licence) > .wrap,div[role=main] section:has(> .wrap > .items) > .wrap{grid-template-columns:7fr 5fr}
+div[role=main] #retours.compact .quote blockquote{font-size:clamp(1.7rem,2.9vw,2.6rem);line-height:1.08;font-family:var(--serif);font-style:italic;font-weight:400}div[role=main] #retours.compact .quote{padding:1.1rem 0 0}div[role=main] #retours .quote blockquote p{font:inherit;letter-spacing:inherit;line-height:inherit;color:inherit;margin:0}
+div[role=main] .cmp thead th small{color:var(--ink2)!important;font-weight:500}
+#pilote .pilot > div:first-child{position:sticky;top:9rem;align-self:start}
+#final .final .cta{justify-content:flex-start!important}
+@media (max-width:760px){
+  div[role=main] :is(#comparatif,#parcours,#tarifs,#licence) > .wrap,div[role=main] section:has(> .wrap > .items) > .wrap,#faq > .wrap{display:block}
+  div[role=main] .sub{margin-bottom:1.6rem}
+  #faq > .wrap > h2.t{position:static;margin-bottom:1.4rem}
+  #retours .quotes{grid-template-columns:1fr;gap:2rem}#retours .quote:nth-child(2),#retours .quote:nth-child(3),#parcours .step:nth-child(2),#parcours .step:nth-child(3){margin-top:0}
+  #pilote .pilot{grid-template-columns:1fr}#pilote .pilot > div:first-child{position:static}#pilote .pilot > div + div{border-left:0;padding-left:0}
+  .cols{grid-template-columns:1fr;gap:1.6rem}
+  #tarifs td.n{font-size:1.5rem}
+}
 </style>
 <script>(function(){if(!matchMedia('(prefers-reduced-motion:reduce)').matches){document.documentElement.classList.add('mv');setTimeout(function(){document.documentElement.classList.add('mv-done')},2600)}})()</script>
 </head>
