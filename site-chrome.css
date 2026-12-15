@@ -315,3 +315,9 @@ h1,h2{font-weight:800!important}
 
 /* mobile : le menu de section signale qu'il défile ; texte 12 px minimum */
 @media(max-width:700px){.subnav-in{padding-right:2.5rem;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}.subnav a,.footer-copy{font-size:.75rem!important}}
+
+/* Barre mobile masquée devant le bloc final ; bulle d'aide et flèche reprennent leur place */
+body.cta-seen .mbar{display:none!important}
+body.cta-seen #aide-fab,body.cta-seen #totop{--fab-b:18px}
+/* Cibles tactiles : liens de fin de bloc au moins 44 px sur écran tactile */
+@media(pointer:coarse){.link,.t-learn,.micro a,.proof-more a{display:inline-flex;align-items:center;min-height:44px}}
