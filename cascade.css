@@ -1,0 +1,8 @@
+/* Rythme « cascade » : chaque bloc sous la ligne de flottaison entre au défilement.
+   Actif seulement avec JavaScript et sans « mouvement réduit » (cascade.js). */
+html.cs .cs-h{opacity:0!important}
+html.cs .rv:not(.cs-h),html.cs .r:not(.cs-h){opacity:1!important;transform:none!important}
+html.cs .cs-in{animation:cs-t .8s cubic-bezier(.22,1,.36,1) backwards;animation-delay:var(--cd,0s)}
+html.cs .cs-in.cs-card{animation-name:cs-c;animation-duration:.7s}
+@keyframes cs-t{from{opacity:0;translate:0 12px;filter:blur(4px)}to{opacity:1;translate:0 0;filter:blur(0)}}
+@keyframes cs-c{from{opacity:0;translate:0 26px;scale:.95;filter:blur(3px)}to{opacity:1;translate:0 0;scale:1;filter:blur(0)}}
