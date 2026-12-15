@@ -401,6 +401,7 @@ html.od-js .od-cl:not(.open){display:-webkit-box;-webkit-box-orient:vertical;-we
 <style>.facts .fact b{min-width:1.6rem;color:var(--pink)}.fact strong{display:block;color:var(--ink)}.facts .echange{font-size:.8rem;color:var(--ink2);border-top:1px solid var(--bd);padding-top:1rem}.facts{scroll-margin-top:8rem}
 h1{text-wrap:balance}#definition.compact{padding-block:2.4rem}#definition.compact h2.t{font-size:1.7rem;margin-bottom:.8rem}#definition.compact p+p{margin-top:.9rem;font-size:.92rem;color:var(--ink2)}#retours.compact{padding-block:2.4rem}#retours.compact h2.t{font-size:1.7rem}#retours.compact .sub{margin-bottom:1rem}#retours.compact .quote{padding:1rem 1.2rem}#retours.compact .quote blockquote p{font-size:.95rem}</style>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"/>
+<link rel="stylesheet" href="cascade.css"/>
 </head>
 <body>
 <div class="progress" aria-hidden="true"><i></i></div>
@@ -1250,5 +1251,6 @@ addEventListener('load',()=>{const c=location.hash.length>1&&document.getElement
 (function(){document.documentElement.classList.add('od-js');var bs=document.querySelectorAll('.od-more');function fit(){bs.forEach(function(b){var p=b.previousElementSibling;if(p.classList.contains('open')){b.hidden=false;return;}b.hidden=!(p.scrollHeight>p.clientHeight+1);});}
 bs.forEach(function(b){b.addEventListener('click',function(){var p=b.previousElementSibling,o=p.classList.toggle('open');b.textContent=o?'Réduire':'Lire la suite';b.setAttribute('aria-expanded',o);});});
 window.addEventListener('resize',fit);window.addEventListener('load',fit);fit();})();
-</script></body>
+</script><script src="cascade.js" defer></script>
+</body>
 </html>
