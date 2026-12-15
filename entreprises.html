@@ -247,6 +247,14 @@ body:has(.drawer.open) .mbar{display:none!important}
 .aside .btn{justify-self:start;margin-top:.4rem}
 .tests q{font-size:1.15rem;line-height:1.4}.rate b{font-size:2rem}
 @media(max-width:700px){.doors4{grid-template-columns:1fr}}
+/* Bande de preuve unifiée : logos blancs sur fond sombre (comme l'accueil) */
+.pband{background:#2b2724;padding:1.6rem 0 1.7rem;border-bottom:1px solid rgba(255,255,255,.14)}
+.pband .logos-lab{color:#d8d0c7;margin-bottom:1.1rem}
+.pband .plogos{list-style:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.2rem 1.6rem;padding:0;margin:0}
+.pband .plogos li{display:flex;align-items:center;justify-content:center;height:50px}
+.pband .plogos img{display:block;height:auto;max-width:100%;filter:brightness(0) invert(1);opacity:.92}
+.p-le{width:118px}.p-lu{width:84px}.p-st{width:132px}.p-al{width:78px}.p-db{width:146px}.p-cr{width:150px}
+@media(max-width:899px){.pband .plogos{justify-content:center;gap:1rem 1.8rem}.p-le{width:92px}.p-lu{width:62px}.p-st{width:100px}.p-al{width:60px}.p-db{width:104px}.p-cr{width:112px}}
 </style>
 <link rel="stylesheet" href="site-chrome.css"/>
 </head>
@@ -293,7 +301,7 @@ body:has(.drawer.open) .mbar{display:none!important}
     <aside class="aside"><b>Mesurez d'abord le niveau de vos stagiaires.</b><p>Le test de positionnement Excel dit d'où part chacun, avant la formation. Gratuit jusqu'à 15 stagiaires.</p><a class="btn btn-ghost" href="simulation-excel-organismes.html" data-umami-event="Entreprises : voir le test">Voir le test de positionnement</a></aside>
   </div>
 </section>
-<div class="logos-wrap"><div class="c"><p class="logos-lab">Ils m'ont fait confiance</p><ul class="logos"><li><img src="logos/leyton.svg" alt="Leyton" width="150" height="44" loading="lazy"/></li><li><img src="logos/luxembourg-stock-exchange.png" alt="Luxembourg Stock Exchange" width="150" height="44" loading="lazy"/></li><li><img src="logos/groupe-studi.svg" alt="Groupe STUDI" width="150" height="44" loading="lazy"/></li><li><img src="logos/alpro-danone.webp" alt="Alpro-Danone" width="150" height="44" loading="lazy"/></li><li><img src="logos/deutsche-bank.svg" alt="Deutsche Bank" width="150" height="44" loading="lazy"/></li><li><img src="logos/croix-rouge.svg" alt="La Croix-Rouge" width="150" height="44" loading="lazy"/></li></ul></div></div>
+<div class="pband"><div class="c"><p class="logos-lab">Ils m'ont fait confiance</p><ul class="plogos"><li><img class="p-le" src="logos/leyton.svg" alt="Leyton" width="150" height="44" loading="lazy"/></li><li><img class="p-lu" src="logos/luxembourg-stock-exchange-t.png" alt="Luxembourg Stock Exchange" width="150" height="44" loading="lazy"/></li><li><img class="p-st" src="logos/groupe-studi.svg" alt="Groupe STUDI" width="150" height="44" loading="lazy"/></li><li><img class="p-al" src="logos/alpro-danone.webp" alt="Alpro-Danone" width="150" height="44" loading="lazy"/></li><li><img class="p-db" src="logos/deutsche-bank.svg" alt="Deutsche Bank" width="150" height="44" loading="lazy"/></li><li><img class="p-cr" src="logos/croix-rouge.svg" alt="La Croix-Rouge française" width="150" height="44" loading="lazy"/></li></ul></div></div>
 
 <section class="band" id="parcours"><div class="c">
   <h2>Comment ça se passe</h2>
