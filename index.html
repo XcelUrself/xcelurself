@@ -329,6 +329,23 @@ body:has(.drawer.open) .mbar{display:none!important}
 .pcard p{font-size:1rem;line-height:1.5;font-weight:600}
 .pcard .pwho{margin-top:auto;font-size:.8rem;color:var(--muted);line-height:1.45}.pcard .pwho b{display:block;color:var(--ink);font-size:.88rem}
 .proof-more{text-align:center;margin-top:1.6rem;font-size:.9rem}.proof-more a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px}.proof-more a:hover{color:var(--or1)}
+/* Animations (transitions.dev) : apparition texte par paliers, inclinaison des avis, chevron au survol */
+:root{--stagger-dur:500ms;--stagger-distance:12px;--stagger-blur:3px;--stagger-ease:cubic-bezier(.22,1,.36,1);--tilt-perspective:1000px;--tilt-return:1000ms;--tilt-return-ease:cubic-bezier(.22,1,.36,1);--tilt-follow:400ms;--tilt-follow-ease:cubic-bezier(.22,1,.36,1);--tilt-glare-fade:300ms;--learn-shift:3px;--learn-spread:10deg;--learn-ease:cubic-bezier(.22,1,.36,1)}
+.js .rv{opacity:0;transform:translateY(var(--stagger-distance));filter:blur(var(--stagger-blur));transition:opacity var(--stagger-dur) var(--stagger-ease),transform var(--stagger-dur) var(--stagger-ease),filter var(--stagger-dur) var(--stagger-ease);transition-delay:calc(var(--i,0)*70ms);will-change:transform,opacity,filter}
+.js .rv.is-shown{opacity:1;transform:none;filter:none;will-change:auto}
+.t-tilt{touch-action:pan-y;display:flex}.t-tilt>.pcard{flex:1}
+.t-tilt-card{position:relative;overflow:hidden;transform:perspective(var(--tilt-perspective)) rotateX(var(--tilt-rx,0deg)) rotateY(var(--tilt-ry,0deg));transform-style:preserve-3d;transition:transform var(--tilt-return) var(--tilt-return-ease)}
+.t-tilt-card.is-tilting{transition:transform var(--tilt-follow) var(--tilt-follow-ease)}
+.t-tilt-glare{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle 120px at var(--tilt-gx,50%) var(--tilt-gy,50%),rgba(254,58,126,.16),rgba(254,58,126,0) 80%);transition:opacity var(--tilt-glare-fade) ease}
+.t-tilt.is-hover .t-tilt-glare{opacity:1}
+.t-learn{display:inline-flex;align-items:center;gap:.25rem}
+.t-learn-chevron{display:inline-flex;transition:transform 350ms var(--learn-ease)}
+.t-learn-arm{transform-box:view-box;transform-origin:10px 8px;vector-effect:non-scaling-stroke;transition:transform 350ms var(--learn-ease)}
+.t-learn:hover .t-learn-chevron{transform:translateX(var(--learn-shift))}
+.t-learn:hover .t-learn-arm-top{transform:rotate(var(--learn-spread))}
+.t-learn:hover .t-learn-arm-bot{transform:rotate(calc(var(--learn-spread)*-1))}
+.btn svg{transition:transform 350ms var(--learn-ease)}.btn:hover svg{transform:translateX(3px)}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}.t-tilt-card{transform:none!important;transition:none!important}.t-learn-chevron,.t-learn-arm,.btn svg{transition:none!important}}
 /* Transition haut de page / preuve : bord incliné dans l'angle du tableau de bord */
 @media(min-width:900px){.proof{margin-top:-56px;padding-top:calc(clamp(2.2rem,5vw,3.4rem) + 56px);clip-path:polygon(0 56px,100% 0,100% 100%,0 100%)}}
 @media(max-width:899px){.pcards{grid-template-columns:1fr}.plogos{justify-content:center;gap:1rem 1.8rem}.plogos li{width:30%;min-width:96px}.p-le{width:92px}.p-lu{width:62px}.p-st{width:100px}.p-al{width:60px}.p-db{width:104px}.p-cr{width:112px}.plogos li{width:auto}}
@@ -394,11 +411,11 @@ body:has(.drawer.open) .mbar{display:none!important}
 <p class="proof-sub">4,9 / 5 en formation en entreprise · plus de 2&nbsp;000 professionnels formés en direct</p>
 <ul class="plogos"><li><img class="p-le" src="logos/leyton.svg" alt="Leyton" width="118" height="44" loading="lazy"/></li><li><img class="p-lu" src="logos/luxembourg-stock-exchange-t.png" alt="Luxembourg Stock Exchange" width="84" height="44" loading="lazy"/></li><li><img class="p-st" src="logos/groupe-studi.svg" alt="Groupe STUDI" width="132" height="44" loading="lazy"/></li><li><img class="p-al" src="logos/alpro-danone.webp" alt="Alpro-Danone" width="78" height="44" loading="lazy"/></li><li><img class="p-db" src="logos/deutsche-bank.svg" alt="Deutsche Bank" width="146" height="44" loading="lazy"/></li><li><img class="p-cr" src="logos/croix-rouge.svg" alt="La Croix-Rouge française" width="150" height="44" loading="lazy"/></li></ul>
 <div class="pcards">
-<blockquote class="pcard"><p>Explications très claires, très pédagogue, s'adapte très bien au niveau du formé.</p><div class="pwho"><b>Cécile Naudot</b>Responsable RH, Valobat</div></blockquote>
-<blockquote class="pcard"><p>Formation sur mesure, quoi de mieux pour progresser à son rythme ? La méthode de Joffrey est parfaite.</p><div class="pwho"><b>Nathalie Rance</b>Contrôleuse de gestion, La Poste Groupe</div></blockquote>
-<blockquote class="pcard"><p>Joffrey est un formateur expert Excel, Power Query et Power BI.</p><div class="pwho"><b>Nicolas Parent</b>Microsoft MVP, formateur Excel certifié Expert, Morpheus Formation</div></blockquote>
+<div class="t-tilt"><blockquote class="pcard t-tilt-card"><p>Explications très claires, très pédagogue, s'adapte très bien au niveau du formé.</p><div class="pwho"><b>Cécile Naudot</b>Responsable RH, Valobat</div><div class="t-tilt-glare"></div></blockquote></div>
+<div class="t-tilt"><blockquote class="pcard t-tilt-card"><p>Formation sur mesure, quoi de mieux pour progresser à son rythme ? La méthode de Joffrey est parfaite.</p><div class="pwho"><b>Nathalie Rance</b>Contrôleuse de gestion, La Poste Groupe</div><div class="t-tilt-glare"></div></blockquote></div>
+<div class="t-tilt"><blockquote class="pcard t-tilt-card"><p>Joffrey est un formateur expert Excel, Power Query et Power BI.</p><div class="pwho"><b>Nicolas Parent</b>Microsoft MVP, formateur Excel certifié Expert, Morpheus Formation</div><div class="t-tilt-glare"></div></blockquote></div>
 </div>
-<p class="proof-more"><a href="avis.html" data-umami-event="Accueil : preuve tous les avis">Lire tous les avis</a></p>
+<p class="proof-more"><a class="t-learn" href="avis.html" data-umami-event="Accueil : preuve tous les avis">Lire tous les avis <span class="t-learn-chevron"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="t-learn-arm t-learn-arm-top" d="M6 4L10 8"/><path class="t-learn-arm t-learn-arm-bot" d="M10 8L6 12"/></svg></span></a></p>
 </div></section>
 
 <section class="band"><div class="c">
@@ -460,5 +477,21 @@ body:has(.drawer.open) .mbar{display:none!important}
 <script src="site-chrome.js" defer></script>
 <script src="site-legal.js" defer></script>
 <script src="site-aide.js" defer></script>
+<script>
+(function(){
+var S=['.hero .c>div:first-child>*','.proof h2','.proof-sub','.plogos li','.pcards .t-tilt','.proof-more','.band .c>h2','.band .entrees','.band .dres','.about','.band .q','.band .fq','.cta-band .c>*'];
+var els=[].slice.call(document.querySelectorAll(S.join(',')));
+els.forEach(function(e){e.classList.add('rv');var k=0,p=e.previousElementSibling;while(p&&p.classList.contains('rv')){k++;p=p.previousElementSibling}e.style.setProperty('--i',Math.min(k,6))});
+if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('is-shown')});}
+else{var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('is-shown');io.unobserve(x.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});els.forEach(function(e){io.observe(e)})}
+var reduce=matchMedia('(prefers-reduced-motion: reduce)'),MAX=10;
+[].forEach.call(document.querySelectorAll('.t-tilt'),function(t){
+var c=t.querySelector('.t-tilt-card');
+function reset(){t.classList.remove('is-hover');c.classList.remove('is-tilting');c.style.setProperty('--tilt-rx','0deg');c.style.setProperty('--tilt-ry','0deg')}
+t.addEventListener('pointermove',function(e){if(reduce.matches||e.pointerType!=='mouse')return;var r=t.getBoundingClientRect(),px=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),py=Math.min(1,Math.max(0,(e.clientY-r.top)/r.height));t.classList.add('is-hover');c.classList.add('is-tilting');c.style.setProperty('--tilt-ry',((px-.5)*MAX).toFixed(2)+'deg');c.style.setProperty('--tilt-rx',((.5-py)*MAX).toFixed(2)+'deg');c.style.setProperty('--tilt-gx',(px*100).toFixed(1)+'%');c.style.setProperty('--tilt-gy',(py*100).toFixed(1)+'%')});
+t.addEventListener('pointerleave',reset);});
+})();
+</script>
+
 </body>
 </html>
