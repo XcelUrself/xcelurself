@@ -300,8 +300,8 @@ html.js .fold{transition:max-height .5s cubic-bezier(.22,1,.36,1)}
   <p class="lead">Des professionnels aux expertises et aux besoins différents.</p>
   <div class="tabs" role="tablist" aria-label="Type d'avis">
     <button class="tab" role="tab" id="t-pro" aria-selected="true" aria-controls="p-pro">Formations en entreprise</button>
-    <button class="tab" role="tab" id="t-vid" aria-selected="false" aria-controls="p-vid">Formations vidéo</button>
-    <button class="tab" role="tab" id="t-test" aria-selected="false" aria-controls="p-test">Test de positionnement</button>
+    <button class="tab" role="tab" id="t-vid" tabindex="-1" aria-selected="false" aria-controls="p-vid">Formations vidéo</button>
+    <button class="tab" role="tab" id="t-test" tabindex="-1" aria-selected="false" aria-controls="p-test">Test de positionnement</button>
   </div>
   <p class="rate2" id="r-pro">4,9 / 5 aux évaluations de fin de formation · +2&nbsp;000 professionnels formés en direct, en présentiel et à distance</p>
   <p class="rate2" id="r-vid" hidden>4,7 / 5 sur 26 avis · Tuto.com · 474 cours vendus · 405 apprenants en ligne</p>
@@ -348,9 +348,9 @@ html.js .fold{transition:max-height .5s cubic-bezier(.22,1,.36,1)}
 <script src="site-legal.js" defer></script>
 <script>
 (function(){var T=[['t-pro','p-pro','r-pro'],['t-vid','p-vid','r-vid'],['t-test','p-test','r-test']];
-function show(k){T.forEach(function(p,i){var on=i===k;document.getElementById(p[0]).setAttribute('aria-selected',on);document.getElementById(p[1]).hidden=!on;document.getElementById(p[2]).hidden=!on;});fit();}
+function show(k){T.forEach(function(p,i){var on=i===k;var tb=document.getElementById(p[0]);tb.setAttribute('aria-selected',on);tb.tabIndex=on?0:-1;document.getElementById(p[1]).hidden=!on;document.getElementById(p[2]).hidden=!on;});fit();}
 T.forEach(function(p,i){var b=document.getElementById(p[0]);b.addEventListener('click',function(){show(i);});
- b.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){show((i+1)%3);document.getElementById(T[(i+1)%3][0]).focus();}if(e.key==='ArrowLeft'){show((i+2)%3);document.getElementById(T[(i+2)%3][0]).focus();}});});
+ b.addEventListener('keydown',function(e){var k={ArrowRight:(i+1)%3,ArrowLeft:(i+2)%3,Home:0,End:2}[e.key];if(k===undefined)return;e.preventDefault();show(k);document.getElementById(T[k][0]).focus();});});
 var f=document.querySelector('[data-fold]'),mb=document.querySelector('[data-morebtn]'),btn=mb&&mb.querySelector('button');
 function fit(){if(!f||f.classList.contains('open'))return;var c=f.querySelectorAll('.rc');if(c.length>3&&c[3].offsetParent){f.style.maxHeight=(c[3].offsetTop+92)+'px';}}
 if(btn){btn.addEventListener('click',function(){f.classList.add('open');f.style.maxHeight=f.scrollHeight+'px';btn.setAttribute('aria-expanded','true');mb.hidden=true;setTimeout(function(){f.style.maxHeight='none';},600);});}

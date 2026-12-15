@@ -95,3 +95,7 @@ var n=document.querySelector('nav');if(n)addEventListener('scroll',function(){n.
   Object.keys(map).forEach(function(id){io.observe(document.getElementById(id));});
 })();
 
+
+/* Barre mobile : masquée quand le bloc final affiche déjà les mêmes boutons */
+(function(){var c=document.querySelector('.cta-band');if(!c||!document.querySelector('.mbar')||!window.IntersectionObserver)return;
+new IntersectionObserver(function(es){es.forEach(function(e){document.body.classList.toggle('cta-seen',e.isIntersecting);});},{threshold:.15}).observe(c);})();
