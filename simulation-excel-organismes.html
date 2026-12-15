@@ -349,6 +349,31 @@ dialog.lb::backdrop{background:rgba(26,23,20,.82)}
 .quote-src{margin-top:1.2rem;font-size:.86rem}
 @media(max-width:900px){.quotes{grid-template-columns:1fr}}
 @media(max-width:700px){.quote blockquote{font-size:1.4rem}}
+/* Haut de page animé : captures réelles d'Excel qui s'ouvrent au clic */
+.q3{container-type:inline-size;margin:0}
+.q3stage{position:relative;aspect-ratio:1.1/1;perspective:245cqw}
+.q3scene{position:absolute;left:2%;top:5%;width:95%;aspect-ratio:1230/1031;transform-style:preserve-3d;transform-origin:0 50%;transform:rotateX(7deg) rotateY(-15deg);animation:q3cam 5.5s ease-in-out infinite alternate}
+@keyframes q3cam{0%{transform:rotateX(7deg) rotateY(-15deg)}100%{transform:rotateX(3deg) rotateY(-8deg) translate3d(2cqw,-.7cqw,0) scale(1.03)}}
+.q3scene>img{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:1.2cqw;display:block}
+.q3scene>img:first-child{box-shadow:0 .3cqw .5cqw rgba(0,0,0,.1),0 5cqw 10cqw -1.2cqw rgba(60,20,40,.4),0 11cqw 20cqw -4cqw rgba(60,20,40,.3)}
+.q3v2,.q3v3{opacity:0}.q3v2{animation:q3v2 11.0s ease-in-out infinite}.q3v3{animation:q3v3 11.0s ease-in-out infinite}
+.q3cur{position:absolute;left:0;top:0;z-index:5;animation:q3path 11.0s cubic-bezier(.5,0,.25,1) infinite;pointer-events:none}
+.q3cur svg{display:block;width:max(18px,3.4cqw);height:auto;margin:-.25cqw 0 0 -.37cqw;filter:drop-shadow(0 .5cqw .6cqw rgba(0,0,0,.35));animation:q3tap 11.0s linear infinite}
+@keyframes q3path{0.0%{transform:translate3d(55.21cqw,42.37cqw,.4cqw)}6.36%{transform:translate3d(55.21cqw,42.37cqw,.4cqw)}10.0%{transform:translate3d(71.89cqw,50.71cqw,.4cqw)}13.64%{transform:translate3d(81.65cqw,69.19cqw,.4cqw)}27.27%{transform:translate3d(81.65cqw,69.19cqw,.4cqw)}32.27%{transform:translate3d(38.52cqw,51.35cqw,.4cqw)}38.18%{transform:translate3d(3.98cqw,30.17cqw,.4cqw)}53.64%{transform:translate3d(3.98cqw,30.17cqw,.4cqw)}61.82%{transform:translate3d(4.5cqw,20.02cqw,.4cqw)}63.64%{transform:translate3d(4.5cqw,20.02cqw,.4cqw)}72.73%{transform:translate3d(26.96cqw,32.1cqw,.4cqw)}83.64%{transform:translate3d(55.21cqw,42.37cqw,.4cqw)}100.0%{transform:translate3d(55.21cqw,42.37cqw,.4cqw)}}@keyframes q3tap{0%,100%{transform:scale(1)}13.18%{transform:scale(1)}14.09%{transform:scale(.8)}15.64%{transform:scale(1)}37.73%{transform:scale(1)}38.64%{transform:scale(.8)}40.18%{transform:scale(1)}61.36%{transform:scale(1)}62.27%{transform:scale(.8)}63.82%{transform:scale(1)}}
+.q3rp{position:absolute;width:8.5cqw;height:8.5cqw;margin:-4.25cqw 0 0 -4.25cqw;border-radius:50%;border:max(2px,.5cqw) solid #FE3A7E;background:radial-gradient(circle,rgba(254,58,126,.35),rgba(254,58,126,0) 70%);opacity:0;pointer-events:none}
+@keyframes q3rp0{0%,13.64%{opacity:0;transform:translateZ(.5cqw) scale(.15)}13.82%{opacity:1;transform:translateZ(.5cqw) scale(.25)}20.0%,100%{opacity:0;transform:translateZ(.5cqw) scale(3)}}.q3rp0{left:85.95%;top:86.94%;animation:q3rp0 11.0s linear infinite}@keyframes q3rp1{0%,38.18%{opacity:0;transform:translateZ(.5cqw) scale(.15)}38.36%{opacity:1;transform:translateZ(.5cqw) scale(.25)}44.55%,100%{opacity:0;transform:translateZ(.5cqw) scale(3)}}.q3rp1{left:4.19%;top:37.9%;animation:q3rp1 11.0s linear infinite}@keyframes q3rp2{0%,61.82%{opacity:0;transform:translateZ(.5cqw) scale(.15)}62.0%{opacity:1;transform:translateZ(.5cqw) scale(.25)}68.18%,100%{opacity:0;transform:translateZ(.5cqw) scale(3)}}.q3rp2{left:4.73%;top:25.16%;animation:q3rp2 11.0s linear infinite}@keyframes q3v2{0%,14.09%{opacity:0}16.36%,41.82%{opacity:1}42.73%,100%{opacity:0}}@keyframes q3v3{0%,38.64%{opacity:0}40.91%,61.82%{opacity:1}64.09%,100%{opacity:0}}
+.q3ev{position:absolute;left:30%;top:70%;transform:translateZ(10cqw);display:flex;align-items:center;gap:1.7cqw;white-space:nowrap;background:#fff;border-radius:1.7cqw;padding:1.5cqw 2.2cqw 1.5cqw 1.5cqw;box-shadow:0 .4cqw 1cqw rgba(43,39,36,.18),0 3cqw 6cqw -1cqw rgba(43,39,36,.28);font-weight:800;font-size:max(11px,2cqw);line-height:1.2}
+.q3ev img{width:max(34px,7.8cqw);height:max(34px,7.8cqw);border-radius:50%;object-fit:cover}
+.q3ev small{display:block;font-weight:500;font-size:.8em;color:var(--muted)}
+.q3cap{font-size:.74rem;color:var(--muted);margin-top:.4rem}.q3cap b{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.q3scene,.q3v2,.q3v3,.q3cur,.q3cur svg,.q3rp{animation:none!important}.q3cur,.q3rp{display:none}}
+
+.steps3{padding-bottom:3rem}.steps3 .facts{grid-template-columns:repeat(3,1fr);gap:1.1rem 1.8rem}.steps3 .facts h2,.steps3 .facts .echange{grid-column:1/-1}.steps3 .facts .fact{align-self:start}
+.q3cap{font-size:.78rem;color:var(--ink2);margin-top:.5rem;line-height:1.45}.q3cap b{color:var(--ink)}
+@media(max-width:899px){.steps3 .facts{grid-template-columns:1fr}.hero .q3{max-width:560px}}
+.herodark{background:#2b2724;color:#fff;padding-bottom:5.5rem}.herodark .hero{padding-bottom:1rem}.herodark h1,.herodark .eyebrow,.herodark .reassure{color:#fff}.herodark .lead{color:#d8d0c7}.herodark .textlink{color:#fff}.herodark .btn-ghost{color:#fff;border-color:#fff}
+.herodark .hero .eyebrow{color:#ff8fb3}.herodark .q3cap{color:#d8d0c7}.herodark .q3cap b{color:#fff}
+.steps3.over{margin-top:-4.2rem;position:relative;z-index:2}.steps3.over .facts{box-shadow:0 24px 50px rgba(43,39,36,.22)}
 </style>
 <link rel="stylesheet" href="site-chrome.css"/>
 <style>.facts .fact b{min-width:1.6rem;color:var(--pink)}.fact strong{display:block;color:var(--ink)}.facts .echange{font-size:.8rem;color:var(--ink2);border-top:1px solid var(--bd);padding-top:1rem}.facts{scroll-margin-top:8rem}
@@ -386,7 +411,7 @@ h1{text-wrap:balance}#definition.compact{padding-block:2.4rem}#definition.compac
 <nav class="subnav" aria-label="Sur cette page"><div class="subnav-in"><a href="#essai-etapes">L'essai</a><a href="#retours">Avis</a><a href="#comparatif">Essai ou licence</a><a href="#apercu">La simulation</a><a href="#tdb">Tableau de bord</a><a href="#licence">Ma licence</a><a href="#faq">Questions</a></div></nav>
 
 <div role="main" id="contenu">
-<header class="wrap hero">
+<div class="herodark"><header class="wrap hero">
   <div>
     <p class="eyebrow">Pour les organismes de formation, formateurs, CFA, écoles et entreprises</p>
     <h1 class="rv">Test de positionnement Excel, <em>dès le premier jour.</em></h1>
@@ -398,14 +423,26 @@ h1{text-wrap:balance}#definition.compact{padding-block:2.4rem}#definition.compac
     <p class="reassure rv">Jusqu'à 15 stagiaires, sans engagement. Excel 2021 ou Microsoft 365, sous Windows.</p>
     <p class="reassure rv"><a class="textlink" href="#comparatif" data-umami-event="Orga : hero comparatif">Et la licence ? À partir de 125 € HT : voir la différence</a></p>
   </div>
-  <aside class="facts rv" id="essai-etapes" aria-label="L'essai gratuit en trois étapes">
+  <div><figure class="q3">
+      <div class="q3stage" role="img" aria-label="Capture animée du tableau de bord formateur : répartition de 22 stagiaires par niveau, liste classée par score, rapport de promotion.">
+        <div class="q3scene" aria-hidden="true">
+          <img src="img/q3-ma-promo.webp" width="1230" height="1031" alt="" fetchpriority="high"/>
+          <img class="q3v2" src="img/q3-stagiaires.webp" width="1230" height="1031" alt="" decoding="async"/>
+          <img class="q3v3" src="img/q3-rapport.webp" width="1230" height="1031" alt="" decoding="async"/>
+          <span class="q3rp q3rp0"></span><span class="q3rp q3rp1"></span><span class="q3rp q3rp2"></span>
+          <div class="q3cur"><svg viewBox="0 0 24 24"><path d="M3 2l7.5 19 2.6-8 8-2.6z" fill="#fff" stroke="#1a1714" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+          <div class="q3ev"><img src="joffrey-gros.webp" width="600" height="600" alt=""/><span>Je réponds personnellement<small>sous 48 h ouvrées</small></span></div>
+        </div>
+      </div>
+      <figcaption class="q3cap"><b>Captures réelles d'Excel, animées. Noms et données fictifs.</b> Tableau de bord entièrement réalisé avec Excel, sans macro ni VBA.</figcaption>
+    </figure></div></header></div>
+<div class="wrap steps3 over"><aside class="facts rv" id="essai-etapes" aria-label="L'essai gratuit en trois étapes">
     <h2>L'essai gratuit en 3 étapes</h2>
     <div class="fact"><b>1</b><span><strong>Vous demandez l'essai.</strong> Je réponds personnellement sous 48 h ouvrées. Vous recevez ensuite le test et son mode d'emploi.</span></div>
     <div class="fact"><b>2</b><span><strong>Vos stagiaires passent le test.</strong> Ils m'envoient ensuite leur code résultat (prénom, nom, score et réussite par question) par un formulaire Microsoft Forms.</span></div>
     <div class="fact"><b>3</b><span><strong>Vous recevez le compte rendu.</strong> Global, détaillé ou les deux, selon votre choix. Nous faisons le point, sans obligation.</span></div>
     <p class="echange">En échange : un retour d'usage court. Je supprime les codes à la fin de l'essai.</p>
-  </aside>
-</header>
+  </aside></div>
 
 <section id="definition" class="compact">
   <div class="wrap">
