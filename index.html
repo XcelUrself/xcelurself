@@ -373,6 +373,18 @@ body:has(.drawer.open) .mbar{display:none!important}
 .pd[data-on]:not([data-on="1"]) .win{animation:pdf 7s ease-in-out infinite alternate}
 @media(max-width:899px){.pd{grid-template-columns:1fr}.pd-stage{order:-1;aspect-ratio:1230/900;margin-bottom:.8rem}.ps2,.ps3,.ps4{display:none}.pd[data-on] .ps1{opacity:1;transform:none;filter:none}}
 @media(prefers-reduced-motion:reduce){.ps1 img,.win{animation:none!important}.ps{transition:none}}
+/* Présentation (carte de visite) et FAQ en cartes */
+.cc{display:grid;grid-template-columns:340px 1fr;gap:2.4rem 3rem;align-items:center}
+.cc-ph{position:relative;padding-bottom:7.4rem}.cc-ph>img{width:240px;height:240px;aspect-ratio:1;border-radius:50%;display:block;box-shadow:0 18px 38px rgba(43,39,36,.18)}
+.cc-q{position:absolute;right:0;bottom:0;width:300px;margin:0;background:#fff;border-radius:14px;padding:1.1rem 1.3rem;box-shadow:0 18px 36px rgba(43,39,36,.2)}
+.cc-q blockquote{margin:0;font-weight:700;font-size:.92rem;line-height:1.35}.cc-q figcaption{margin-top:.6rem;font-size:.75rem;color:var(--ink2);line-height:1.35}.cc-q figcaption b{display:block;color:var(--ink)}
+.cc-ey{font-weight:700;font-size:.85rem;color:var(--or3)}.cc-tx h2{font-size:clamp(2.2rem,4.6vw,3.2rem);line-height:1;letter-spacing:-.03em;margin:.3rem 0 1rem}
+.cc-ex{font-weight:800;font-size:1.3rem;line-height:1.2;letter-spacing:-.02em;margin:1.1rem 0;max-width:28ch;text-wrap:balance}
+.fc-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:1.4rem}
+.fc{border:1px solid var(--bd);border-radius:16px;padding:1.5rem;display:flex;flex-direction:column;gap:.6rem;background:#fff}
+.fc .fa-n{font-size:.8rem;font-weight:800;color:var(--or1)}.fc h3{font-size:1.15rem;line-height:1.25}.fc p{font-size:.92rem;color:var(--ink2)}
+.dot{margin:0 .6rem;color:var(--muted)}
+@media(max-width:899px){.cc,.fc-row{grid-template-columns:1fr}.cc-ph{width:auto;max-width:340px}}
 </style>
 <link rel="stylesheet" href="site-chrome.css"/>
 </head>
@@ -461,23 +473,10 @@ body:has(.drawer.open) .mbar{display:none!important}
   <p class="dres" style="margin-top:1.2rem;font-size:.92rem;color:var(--ink2)">Pour les organismes de formation : <a href="positionnement-entree-formation-excel.html" data-umami-event="Accueil : guide positionnement" style="font-weight:700;text-decoration:underline;text-underline-offset:3px">organiser le positionnement à l'entrée d'une formation Excel</a>.</p>
 </div></section>
 
-<section class="band alt"><div class="c">
-  <div class="about">
-    <img src="joffrey-gros.webp" width="128" height="128" alt="Joffrey Gros" loading="lazy"/>
-    <div>
-      <h2>Joffrey Gros, formateur sur les outils Microsoft</h2>
-      <p class="lead">Je forme depuis 2018 des entreprises, des particuliers et des organismes de formation, en présentiel, à distance et en vidéo. Certifié MOS PowerPoint et TOSA Excel (915/1000).</p>
-      <p class="ex">Je ne fais pas, je fais faire. Avec des fichiers uniques, conçus pour vous.</p>
-      <a class="link" href="a-propos.html" data-umami-event="Accueil : mon parcours">Mon parcours</a> <span style="margin:0 .6rem;color:var(--muted)">·</span> <a class="link" href="avis.html" data-umami-event="Accueil : tous les avis">Lire les avis</a>
-    </div>
-  <figure class="q"><blockquote>« J'ai apprécié la possibilité d'aborder les cas concrets de mon travail et de trouver les solutions en direct. »</blockquote><figcaption><b>Rémy Houttemane</b>Responsable Contrôle de Gestion, Damartex Healthcare</figcaption></figure>
-  </div>
-</div></section>
-
-<section class="band" id="faq"><div class="c">
-  <h2>Avant de choisir</h2>
-  <div style="margin-top:1.2rem;max-width:860px"><details class="fq"><summary>Que reçoit mon organisme ?</summary><div>À la fin de l'essai gratuit, un compte rendu de votre promo : global, sans noms, ou détaillé par stagiaire, au choix. Avec la licence, le tableau de bord formateur et la simulation d'entraînement.</div></details><details class="fq"><summary>Combien de temps dure le test ?</summary><div>Environ 40 minutes par stagiaire : 25 questions, dans Excel, sans macro. L'essai demande Excel 2021 ou Microsoft 365, sous Windows.</div></details><details class="fq"><summary>Et après l'essai gratuit ?</summary><div>Je vous propose la formule qui correspond à votre volume, à partir de 125 € HT. Vous n'êtes engagé à rien, et je supprime les codes résultat de vos stagiaires.</div></details></div>
-</div></section>
+<section class="band alt"><div class="c"><div class="cc">
+<div class="cc-ph"><img src="joffrey-gros-rose.webp" width="600" height="600" alt="Joffrey Gros"/><figure class="cc-q"><blockquote>« J'ai apprécié la possibilité d'aborder les cas concrets de mon travail et de trouver les solutions en direct. »</blockquote><figcaption><b>Rémy Houttemane</b>Responsable Contrôle de Gestion, Damartex Healthcare</figcaption></figure></div>
+<div class="cc-tx"><p class="cc-ey">Formateur sur les outils Microsoft</p><h2>Joffrey Gros</h2><p class="lead">Je forme depuis 2018 des entreprises, des particuliers et des organismes de formation, en présentiel, à distance et en vidéo. Certifié MOS PowerPoint et TOSA Excel (915/1000).</p><p class="cc-ex">Je ne fais pas, je fais faire. Avec des fichiers uniques, conçus pour vous.</p><p><a class="link" href="a-propos.html" data-umami-event="Accueil : mon parcours">Mon parcours</a> <span class="dot">·</span> <a class="link" href="avis.html" data-umami-event="Accueil : tous les avis">Lire les avis</a></p></div></div></div></section>
+<section class="band" id="faq"><div class="c"><h2>Avant de choisir</h2><div class="fc-row"><div class="fc"><span class="fa-n">01</span><h3>Que reçoit mon organisme ?</h3><p>À la fin de l'essai gratuit, un compte rendu de votre promo : global, sans noms, ou détaillé par stagiaire, au choix. Avec la licence, le tableau de bord formateur et la simulation d'entraînement.</p></div><div class="fc"><span class="fa-n">02</span><h3>Combien de temps dure le test ?</h3><p>Environ 40 minutes par stagiaire : 25 questions, dans Excel, sans macro. L'essai demande Excel 2021 ou Microsoft 365, sous Windows.</p></div><div class="fc"><span class="fa-n">03</span><h3>Et après l'essai gratuit ?</h3><p>Je vous propose la formule qui correspond à votre volume, à partir de 125 € HT. Vous n'êtes engagé à rien, et je supprime les codes résultat de vos stagiaires.</p></div></div></div></section>
 
 <section class="cta-band"><div class="c">
   <h2>Voyez où en sont vos stagiaires</h2>
@@ -516,7 +515,7 @@ body:has(.drawer.open) .mbar{display:none!important}
 <script src="site-aide.js" defer></script>
 <script>
 (function(){
-var S=['.hero .c>div:first-child>*','.proof h2','.proof-sub','.plogos li','.pcards .t-tilt','.proof-more','.band .c>h2','.pd','.band .dres','.about','.band .q','.band .fq','.cta-band .c>*'];
+var S=['.hero .c>div:first-child>*','.proof h2','.proof-sub','.plogos li','.pcards .t-tilt','.proof-more','.band .c>h2','.pd','.band .dres','.cc','.band .fc','.cta-band .c>*'];
 var els=[].slice.call(document.querySelectorAll(S.join(',')));
 els.forEach(function(e){e.classList.add('rv');var k=0,p=e.previousElementSibling;while(p&&p.classList.contains('rv')){k++;p=p.previousElementSibling}e.style.setProperty('--i',Math.min(k,6))});
 if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('is-shown')});}
