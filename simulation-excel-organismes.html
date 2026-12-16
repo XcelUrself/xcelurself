@@ -891,11 +891,16 @@ h1{text-wrap:balance}#definition.compact{padding-block:2.4rem}#definition.compac
     if(V>P.devisAuDela) why.push("Plus de "+P.devisAuDela+" stagiaires par an");
     if(why.length) return {devis:true,why:why};
     var opts=[], pk=packs(V);
-    opts.push({name:'Packs de stagiaires',price:pk.price,detail:pk.label+' · '+pk.cap+' stagiaires · valables 12 mois'});
-    opts.push({name:'Licence annuelle',price:P.annuelle,detail:'Jusqu\'à 100 stagiaires par an, un site · 12 mois'});
-    if((a.dur==='3')&&V<=P.sessionMax) opts.push({name:'Session de 3 mois',price:P.session,detail:'Une promotion, '+P.sessionMax+' stagiaires au plus'});
+    opts.push({name:'Packs de stagiaires',price:pk.price,months:12,detail:pk.label+' · '+pk.cap+' stagiaires · valables 12 mois'});
+    opts.push({name:'Licence annuelle',price:P.annuelle,months:12,detail:'Jusqu\'à 100 stagiaires par an, un site · 12 mois'});
+    if((a.dur==='3')&&V<=P.sessionMax) opts.push({name:'Session de 3 mois',price:P.session,months:3,detail:'Une promotion, '+P.sessionMax+' stagiaires au plus · valable 3 mois'});
     opts.sort(function(x,y){return x.price-y.price;});
-    return {devis:false,main:opts[0],other:opts[1]};
+    var want={'3':3,'6':6,'12':12}[a.dur], m0=opts[0], note='';
+    if(want&&m0.months>want){
+      note="Vous avez indiqué "+LBL.dur[a.dur]+" : cette formule dure "+m0.months+" mois. ";
+      note+=want===6?"Aucune formule ne dure 6 mois : les packs courent 12 mois.":(V<=P.sessionMax?"Elle coûte moins cher que la Session de 3 mois et elle couvre aussi vos 3 mois.":"Les packs courent 12 mois ; la Session de 3 mois est limitée à "+P.sessionMax+" stagiaires.");
+    }
+    return {devis:false,main:m0,other:opts[1],note:note};
   }
 
   /* récapitulatif en direct : on voit ses réponses et une première estimation dès le nombre de stagiaires */
@@ -966,6 +971,7 @@ h1{text-wrap:balance}#definition.compact{padding-block:2.4rem}#definition.compac
       w.appendChild(el('h3','',m.name));
       w.appendChild(el('p','price',fmt(m.price)+' €<small>HT</small>'));
       w.appendChild(el('p','',m.detail+'.'));
+      if(r.note) w.appendChild(el('p','warn',r.note));
       var ul=el('ul'); ['Licence au nom de votre organisme','Test complet de 35 questions (modes Examen et Entraînement) et tableau de bord formateur','Mises à jour et assistance par e-mail pendant la licence'].forEach(function(t){ul.appendChild(el('li','',t));}); w.appendChild(ul);
       if(r.other) w.appendChild(el('p','alt-line','Autre option : '+r.other.name+', '+fmt(r.other.price)+' € HT ('+r.other.detail.toLowerCase()+').'));
       var act2=el('div','actions'); act2.appendChild(cta('Demander cette licence','Orga : demande licence','Demande de licence : Simulation Excel',m.name+' ('+fmt(m.price)+' € HT)')); w.appendChild(act2);
