@@ -930,12 +930,14 @@ h1{text-wrap:balance}#definition.compact{padding-block:2.4rem}#definition.compac
       var chips=el('div','chips'); chips.setAttribute('aria-label','Valeurs courantes');
       [5,10,15,25,50,100].forEach(function(n){var c=el('button','chip',String(n)); c.type='button'; c.addEventListener('click',function(){inp.value=n; inp.focus();}); chips.appendChild(c);});
       w.appendChild(chips);
-      var go=function(){var v=parseInt(inp.value,10); if(!(v>=1)){inp.focus(); return;} A.vol=Math.min(v,5000); step++; step<Q.length?renderQ():renderRes(); setProg();};
+      var go=function(){var v=parseInt(inp.value,10); if(!(v>=1)){inp.focus(); return;} A.vol=Math.min(v,5000); if(A.vol>P.sessionMax&&A.dur==='3') delete A.dur; step++; step<Q.length?renderQ():renderRes(); setProg();};
       ok.addEventListener('click',go); inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault(); go();}});
     }else{
       var g=el('div','opts'); g.setAttribute('role','group'); g.setAttribute('aria-labelledby','pk-q');
       q.o.forEach(function(o){
-        var b=el('button','opt','<b>'+o[1]+'</b>'+(o[2]?'<small>'+o[2]+'</small>':'')); b.type='button'; b.setAttribute('aria-pressed',A[q.k]===o[0]?'true':'false');
+        var off=(q.k==='dur'&&o[0]==='3'&&A.vol>P.sessionMax), txt=off?"Indisponible pour "+A.vol+" stagiaires : la Session de 3 mois est limitée à "+P.sessionMax+". Choisissez 12 mois.":o[2];
+        var b=el('button','opt','<b>'+o[1]+'</b>'+(txt?'<small>'+txt+'</small>':'')); b.type='button'; b.setAttribute('aria-pressed',A[q.k]===o[0]?'true':'false');
+        if(off){b.disabled=true; b.style.opacity='.5'; b.style.cursor='not-allowed'; g.appendChild(b); return;}
         b.addEventListener('click',function(){A[q.k]=o[0]; step++; step<Q.length?renderQ():renderRes(); setProg();});
         g.appendChild(b);
       });
