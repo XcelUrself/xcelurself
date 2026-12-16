@@ -854,13 +854,13 @@ h1{text-wrap:balance}#definition.compact{padding-block:2.4rem}#definition.compac
   var main=document.getElementById('pk-main'); if(!main) return;
   var back=document.getElementById('pk-back'), bars=document.querySelectorAll('.prog i'), liveBox=document.getElementById('pk-live');
   var LBL={type:{ind:"Formateur indépendant",of:"Organisme de formation",cfa:"CFA ou école",ent:"Entreprise (formation interne)",res:"Réseau ou revendeur"},
-    dur:{'3':"3 mois",'6':"6 mois",'12':"12 mois",plus:"Plus de 12 mois"},
+    dur:{'3':"3 mois",'12':"12 mois",plus:"Plus de 12 mois"},
     cadre:{un:"Un seul site",multi:"Plusieurs sites",revente:"Mis à disposition d'autres structures"},
     xl:{pc:"Windows, Excel 2021 ou Microsoft 365",pc19:"Windows, Excel 2019",old:"Windows, Excel 2016 ou plus ancien",mac:"Mac",web:"Excel en ligne",nsp:"Je ne sais pas"}};
   var Q=[
     {k:'type',t:"Qui êtes-vous ?",o:[['ind',"Formateur indépendant",""],['of',"Organisme de formation",""],['cfa',"CFA ou école",""],['ent',"Entreprise","Formation interne"],['res',"Réseau ou revendeur","Plusieurs structures"]]},
     {k:'vol',t:"Combien de stagiaires souhaitez-vous évaluer sur la durée de la licence ?",num:true},
-    {k:'dur',t:"Sur quelle durée ?",o:[['3',"3 mois","Une promotion"],['6',"6 mois",""],['12',"12 mois","Une année de formation"],['plus',"Plus de 12 mois",""]]},
+    {k:'dur',t:"Sur quelle durée ?",o:[['3',"3 mois","Une seule promotion, 15 stagiaires au plus. Le test d'entrée et celui de fin de formation tiennent dans la période."],['12',"12 mois","Plusieurs promotions dans l'année. Les places non utilisées restent disponibles jusqu'à la fin."],['plus',"Plus de 12 mois","Au-delà d'un an : offre sur devis."]]},
     {k:'cadre',t:"Comment utiliserez-vous les fichiers ?",o:[['un',"Sur un seul site","Pour vos propres stagiaires"],['multi',"Sur plusieurs sites","Plusieurs lieux de formation"],['revente',"Mis à disposition d'autres structures","Revente ou partage"]]},
     {k:'xl',t:"Quelle version d'Excel utilisent vos stagiaires ?",o:[['pc',"Windows, Excel 2021 ou Microsoft 365",""],['pc19',"Windows, Excel 2019","Édition dédiée"],['old',"Windows, Excel 2016 ou plus ancien",""],['mac',"Mac",""],['web',"Excel en ligne",""],['nsp',"Je ne sais pas",""]]}
   ];
@@ -895,10 +895,10 @@ h1{text-wrap:balance}#definition.compact{padding-block:2.4rem}#definition.compac
     opts.push({name:'Licence annuelle',price:P.annuelle,months:12,detail:'Jusqu\'à 100 stagiaires par an, un site · 12 mois'});
     if((a.dur==='3')&&V<=P.sessionMax) opts.push({name:'Session de 3 mois',price:P.session,months:3,detail:'Une promotion, '+P.sessionMax+' stagiaires au plus · valable 3 mois'});
     opts.sort(function(x,y){return x.price-y.price;});
-    var want={'3':3,'6':6,'12':12}[a.dur], m0=opts[0], note='';
+    var want={'3':3,'12':12}[a.dur], m0=opts[0], note='';
     if(want&&m0.months>want){
       note="Vous avez indiqué "+LBL.dur[a.dur]+" : cette formule dure "+m0.months+" mois. ";
-      note+=want===6?"Aucune formule ne dure 6 mois : les packs courent 12 mois.":(V<=P.sessionMax?"Elle coûte moins cher que la Session de 3 mois et elle couvre aussi vos 3 mois.":"Les packs courent 12 mois ; la Session de 3 mois est limitée à "+P.sessionMax+" stagiaires.");
+      note+=V<=P.sessionMax?"Elle coûte moins cher que la Session de 3 mois et couvre aussi vos 3 mois.":"La Session de 3 mois est limitée à "+P.sessionMax+" stagiaires.";
     }
     return {devis:false,main:m0,other:opts[1],note:note};
   }
