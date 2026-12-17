@@ -119,6 +119,9 @@ h2.t em{color:var(--pink)}
 @media (hover:hover) and (pointer:fine){.opt:hover{border-color:var(--pink)}}
 .numrow{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem}
 .num{width:7.5rem;font:inherit;font-size:1.3rem;font-weight:800;padding:.6rem .9rem;border:1.5px solid var(--ink);border-radius:12px;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
+.qlead{font-size:.84rem;line-height:1.55;color:var(--ink2);margin:-.5rem 0 1rem;max-width:560px}
+.hint{font-size:.84rem;line-height:1.5;color:var(--ink);margin-top:.8rem;min-height:2.6em;max-width:560px}
+.chips-k{font-size:.76rem;color:var(--ink2);margin:.9rem 0 -.5rem}
 .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:.9rem 0 1.2rem}
 .chip{font:inherit;font-size:.82rem;font-weight:700;padding:.45rem .9rem;border:1.5px solid var(--bd);border-radius:100px;background:var(--bg);cursor:pointer;color:var(--ink)}
 @media (hover:hover) and (pointer:fine){.chip:hover{border-color:var(--pink)}}
@@ -131,6 +134,8 @@ h2.t em{color:var(--pink)}
 .res ul{list-style:none;margin:.8rem 0 .2rem;display:grid;gap:.3rem}
 .res li{font-size:.84rem;color:rgba(255,255,255,.86);padding-left:1.3rem;position:relative}
 .res li::before{content:"•";position:absolute;left:0;color:var(--pink);font-weight:800}
+.res .why-k{margin-top:1rem;font-size:.78rem;font-weight:700;color:#ffb3cc}
+.res .linkbtn{margin-top:.4rem}
 .alt-line{margin-top:.9rem;font-size:.82rem;color:rgba(255,255,255,.75)}
 .warn{margin-top:1rem;padding:.8rem 1rem;border-radius:10px;background:rgba(255,255,255,.1);font-size:.82rem;color:#fff}
 .res .actions{display:flex;flex-wrap:wrap;align-items:center;gap:.9rem 1.4rem;margin:1.2rem 0 .3rem}
@@ -859,10 +864,10 @@ h1{text-wrap:balance}#definition.compact{padding-block:2.4rem}#definition.compac
     xl:{pc:"Windows, Excel 2021 ou Microsoft 365",pc19:"Windows, Excel 2019",old:"Windows, Excel 2016 ou plus ancien",mac:"Mac",web:"Excel en ligne",nsp:"Je ne sais pas"}};
   var Q=[
     {k:'type',t:"Qui êtes-vous ?",o:[['ind',"Formateur indépendant",""],['of',"Organisme de formation",""],['cfa',"CFA ou école",""],['ent',"Entreprise","Formation interne"],['res',"Réseau ou revendeur","Plusieurs structures"]]},
-    {k:'vol',t:"Combien de stagiaires souhaitez-vous évaluer sur la durée de la licence ?",num:true},
-    {k:'dur',t:"Sur quelle durée ?",o:[['3',"3 mois","Une seule promotion, 15 stagiaires au plus. Le test d'entrée et celui de fin de formation tiennent dans la période."],['12',"12 mois","Plusieurs promotions dans l'année. Les places non utilisées restent disponibles jusqu'à la fin."],['plus',"Plus de 12 mois","Au-delà d'un an : offre sur devis."]]},
-    {k:'cadre',t:"Comment utiliserez-vous les fichiers ?",o:[['un',"Sur un seul site","Pour vos propres stagiaires"],['multi',"Sur plusieurs sites","Plusieurs lieux de formation"],['revente',"Mis à disposition d'autres structures","Revente ou partage"]]},
-    {k:'xl',t:"Quelle version d'Excel utilisent vos stagiaires ?",o:[['pc',"Windows, Excel 2021 ou Microsoft 365",""],['pc19',"Windows, Excel 2019","Édition dédiée"],['old',"Windows, Excel 2016 ou plus ancien",""],['mac',"Mac",""],['web',"Excel en ligne",""],['nsp',"Je ne sais pas",""]]}
+    {k:'vol',t:"Combien de stagiaires souhaitez-vous évaluer sur la durée de la licence ?",lead:"Saisissez le nombre exact, au total sur la période. Les places s'achètent par paquets : le prix est calculé sur le paquet le plus avantageux.",num:true},
+    {k:'dur',t:"Sur quelle durée ?",lead:"Vos places restent valables pendant cette durée. Elle change la formule proposée : une session de 3 mois pour une seule promotion, des packs valables 12 mois pour plusieurs. Je vous recommande la moins chère qui couvre votre besoin, sans vous l'imposer.",o:[['3',"3 mois","Une seule promotion, 15 stagiaires au plus. Le test d'entrée et celui de fin de formation tiennent dans la période."],['12',"12 mois","Plusieurs promotions dans l'année. Les places non utilisées restent disponibles jusqu'à la fin."],['plus',"Plus de 12 mois","Au-delà d'un an : offre sur devis."]]},
+    {k:'cadre',t:"Comment utiliserez-vous les fichiers ?",lead:"Un seul site : la grille standard s'applique. Plusieurs sites ou mise à disposition à d'autres structures : offre sur devis.",o:[['un',"Sur un seul site","Pour vos propres stagiaires"],['multi',"Sur plusieurs sites","Plusieurs lieux de formation"],['revente',"Mis à disposition d'autres structures","Revente ou partage"]]},
+    {k:'xl',t:"Quelle version d'Excel utilisent vos stagiaires ?",lead:"Cette réponse ne change pas le prix. Elle sert à vérifier que les fichiers fonctionnent chez vos stagiaires.",o:[['pc',"Windows, Excel 2021 ou Microsoft 365",""],['pc19',"Windows, Excel 2019","Édition dédiée"],['old',"Windows, Excel 2016 ou plus ancien",""],['mac',"Mac",""],['web',"Excel en ligne",""],['nsp',"Je ne sais pas",""]]}
   ];
   var A={}, step=0;
   function el(tag,cls,html){var e=document.createElement(tag); if(cls) e.className=cls; if(html!==undefined) e.innerHTML=html; return e;}
@@ -895,12 +900,18 @@ h1{text-wrap:balance}#definition.compact{padding-block:2.4rem}#definition.compac
     opts.push({name:'Licence annuelle',price:P.annuelle,months:12,detail:'Jusqu\'à 100 stagiaires par an, un site · 12 mois'});
     if((a.dur==='3')&&V<=P.sessionMax) opts.push({name:'Session de 3 mois',price:P.session,months:3,detail:'Une promotion, '+P.sessionMax+' stagiaires au plus · valable 3 mois'});
     opts.sort(function(x,y){return x.price-y.price;});
-    var want={'3':3,'12':12}[a.dur], m0=opts[0], note='';
-    if(want&&m0.months>want){
-      note="Vous avez indiqué "+LBL.dur[a.dur]+" : cette formule dure "+m0.months+" mois. ";
-      note+=V<=P.sessionMax?"Elle coûte moins cher que la Session de 3 mois et couvre aussi vos 3 mois.":"La Session de 3 mois est limitée à "+P.sessionMax+" stagiaires.";
-    }
-    return {devis:false,main:m0,other:opts[1],note:note};
+    opts.forEach(function(o){o.reasons=why2(o,a,pk);});
+    return {devis:false,main:opts[0],other:opts[1]};
+  }
+  /* « Pourquoi cette formule » : une ligne par réponse, dite avec les mots de l'utilisateur */
+  function why2(o,a,pk){
+    var V=a.vol, s=V>1?'s':'', want={'3':3,'12':12}[a.dur], r=[];
+    if(o.name==='Packs de stagiaires') r.push("Stagiaires : "+V+" stagiaire"+s+" demandé"+s+". Les places se vendent par paquets de 5, 10 ou 25 : le paquet le plus avantageux est "+pk.label+", soit "+pk.cap+" places."+(pk.cap>V?" Les "+(pk.cap-V)+" place"+(pk.cap-V>1?'s':'')+" en plus restent disponibles jusqu'à la fin des 12 mois (autres promotions, retards, remplacements).":""));
+    else if(o.name==='Session de 3 mois') r.push("Stagiaires : "+V+" stagiaire"+s+", une seule promotion de "+P.sessionMax+" au plus.");
+    else r.push("Stagiaires : "+V+" stagiaire"+s+". La licence annuelle couvre jusqu'à "+P.devisAuDela+" stagiaires sans compter les places.");
+    if(want&&want!==o.months) r.push("Durée : vous avez indiqué "+LBL.dur[a.dur]+", cette formule dure "+o.months+" mois, ce qui couvre aussi vos "+want+" mois. Aucune durée n'est imposée.");
+    else if(want) r.push("Durée : "+o.months+" mois, comme vous l'avez indiqué.");
+    return r;
   }
 
   /* récapitulatif en direct : on voit ses réponses et une première estimation dès le nombre de stagiaires */
@@ -914,7 +925,7 @@ h1{text-wrap:balance}#definition.compact{padding-block:2.4rem}#definition.compac
     if(A.vol){
       var r=plan(Object.assign({dur:'12',cadre:'un'},A));
       var est=r.devis?"Offre sur devis probable":"Estimation : "+fmt(r.main.price)+" € HT";
-      liveBox.appendChild(el('p','est',est+'<small>'+(r.devis?"Selon vos prochaines réponses.":"Affinée par les questions suivantes.")+'</small>'));
+      liveBox.appendChild(el('p','est',est+'<small>'+(r.devis?"Selon vos prochaines réponses.":(r.main.name==='Packs de stagiaires'?r.main.detail.split(' · ')[0]+". ":"")+"Affinée par les questions suivantes.")+'</small>'));
     }
   }
 
@@ -923,12 +934,22 @@ h1{text-wrap:balance}#definition.compact{padding-block:2.4rem}#definition.compac
     var w=el('div','pin');
     w.appendChild(el('p','qstep','Question '+(step+1)+' sur '+Q.length));
     var h=el('h3','qt',q.t); h.id='pk-q'; w.appendChild(h);
+    if(q.lead){h.style.marginBottom='.6rem'; w.appendChild(el('p','qlead',q.lead));}
     if(q.num){
       var row=el('div','numrow'), inp=el('input','num'); inp.type='number'; inp.min='1'; inp.max='5000'; inp.inputMode='numeric'; inp.id='pk-num'; inp.value=A.vol||'';
       inp.setAttribute('aria-labelledby','pk-q'); row.appendChild(inp);
       var ok=el('button','btn btn-primary','Continuer'); ok.type='button'; row.appendChild(ok); w.appendChild(row);
+      var hint=el('p','hint'); hint.setAttribute('aria-live','polite');
+      var upd=function(){var v=parseInt(inp.value,10);
+        if(!(v>=1)){hint.textContent=''; return;}
+        if(v>P.devisAuDela){hint.textContent="Au-delà de "+P.devisAuDela+" stagiaires par an : offre sur devis."; return;}
+        var pk=packs(v), sp=pk.cap-v;
+        hint.textContent=v+" stagiaire"+(v>1?'s':'')+" : "+pk.label+" ("+pk.cap+" places, "+fmt(pk.price)+" € HT)."+(sp?" "+sp+" place"+(sp>1?'s':'')+" de plus, qui restent disponibles.":" Aucune place en trop.");};
+      inp.addEventListener('input',upd); upd();
+      w.appendChild(hint);
+      w.appendChild(el('p','chips-k','Ou choisissez un volume courant :'));
       var chips=el('div','chips'); chips.setAttribute('aria-label','Valeurs courantes');
-      [5,10,15,25,50,100].forEach(function(n){var c=el('button','chip',String(n)); c.type='button'; c.addEventListener('click',function(){inp.value=n; inp.focus();}); chips.appendChild(c);});
+      [5,10,15,25,50,100].forEach(function(n){var c=el('button','chip',String(n)); c.type='button'; c.addEventListener('click',function(){inp.value=n; upd(); inp.focus();}); chips.appendChild(c);});
       w.appendChild(chips);
       var go=function(){var v=parseInt(inp.value,10); if(!(v>=1)){inp.focus(); return;} A.vol=Math.min(v,5000); if(A.vol>P.sessionMax&&A.dur==='3') delete A.dur; step++; step<Q.length?renderQ():renderRes(); setProg();};
       ok.addEventListener('click',go); inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault(); go();}});
@@ -960,8 +981,9 @@ h1{text-wrap:balance}#definition.compact{padding-block:2.4rem}#definition.compac
   function recap(reco){return "Bonjour Joffrey,\n\nVoici ma situation :\n- Structure : "+LBL.type[A.type]+"\n- Stagiaires : "+A.vol+"\n- Durée : "+LBL.dur[A.dur]+"\n- Utilisation : "+LBL.cadre[A.cadre]+"\n- Excel : "+LBL.xl[A.xl]+"\n- Formule recommandée : "+reco+"\n\nOrganisme : \nNom et fonction : \nTéléphone : \n\nMerci !";}
   function cta(label,evt,subject,reco){var a=el('a','btn btn-primary',label); a.href=dest(subject,recap(reco),{origine:'selecteur',structure:LBL.type[A.type],stagiaires:A.vol,duree:LBL.dur[A.dur],usage:LBL.cadre[A.cadre],excel:LBL.xl[A.xl],formule:reco}); openNew(a); a.setAttribute('data-umami-event',evt); return a;}
 
-  function renderRes(){
+  function renderRes(swap){
     var r=plan(A), w=el('div','res pin'); main.textContent='';
+    if(swap&&r.other){var t=r.main; r.main=r.other; r.other=t;}
     if(r.devis){
       w.appendChild(el('p','k','Ma recommandation'));
       w.appendChild(el('h3','','Une offre sur devis'));
@@ -969,13 +991,19 @@ h1{text-wrap:balance}#definition.compact{padding-block:2.4rem}#definition.compac
       var act=el('div','actions'); act.appendChild(cta('Demander un devis','Orga : demande devis','Demande de devis : Simulation Excel','Offre sur devis')); w.appendChild(act);
     }else{
       var m=r.main;
-      w.appendChild(el('p','k','Recommandé pour '+A.vol+' stagiaire'+(A.vol>1?'s':'')));
+      w.appendChild(el('p','k',(swap?'Votre choix':'Recommandé')+' pour '+A.vol+' stagiaire'+(A.vol>1?'s':'')));
       w.appendChild(el('h3','',m.name));
       w.appendChild(el('p','price',fmt(m.price)+' €<small>HT</small>'));
       w.appendChild(el('p','',m.detail+'.'));
-      if(r.note) w.appendChild(el('p','warn',r.note));
+      w.appendChild(el('p','why-k','Pourquoi cette formule'));
+      var wl=el('ul'); m.reasons.forEach(function(t){wl.appendChild(el('li','',t));});
+      if(r.other){var d=r.other.price-m.price; wl.appendChild(el('li','',d>0?"Prix : "+fmt(m.price)+" € HT, soit "+fmt(d)+" € de moins que "+r.other.name+".":"Prix : "+fmt(m.price)+" € HT, soit "+fmt(-d)+" € de plus que "+r.other.name+"."));}
+      w.appendChild(wl);
       var ul=el('ul'); ['Licence au nom de votre organisme','Test complet de 35 questions (modes Examen et Entraînement) et tableau de bord formateur','Mises à jour et assistance par e-mail pendant la licence'].forEach(function(t){ul.appendChild(el('li','',t));}); w.appendChild(ul);
-      if(r.other) w.appendChild(el('p','alt-line','Autre option : '+r.other.name+', '+fmt(r.other.price)+' € HT ('+r.other.detail.toLowerCase()+').'));
+      if(r.other){
+        w.appendChild(el('p','alt-line','Vous préférez une autre durée ou un autre volume ? <b>'+r.other.name+'</b>, '+fmt(r.other.price)+' € HT ('+r.other.detail.toLowerCase()+').'));
+        var sw=el('button','linkbtn','Choisir '+r.other.name+' à la place'); sw.type='button'; sw.addEventListener('click',function(){renderRes(!swap);}); w.appendChild(sw);
+      }
       var act2=el('div','actions'); act2.appendChild(cta('Demander cette licence','Orga : demande licence','Demande de licence : Simulation Excel',m.name+' ('+fmt(m.price)+' € HT)')); w.appendChild(act2);
     }
     var c=compat(); if(c) w.appendChild(el('p','warn',c));
